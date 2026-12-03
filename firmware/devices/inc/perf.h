@@ -18,6 +18,8 @@ void perf_stat_add(perf_stat_t *s, uint32_t cycles);
 
 uint32_t perf_cycles_to_us(uint32_t cycles, uint32_t hz);
 
+uint32_t perf_muldiv(uint32_t a, uint32_t b, uint32_t d);
+
 typedef struct {
     uint32_t last;
     uint32_t rem;

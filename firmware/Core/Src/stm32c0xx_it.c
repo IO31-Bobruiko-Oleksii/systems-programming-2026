@@ -23,7 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #if defined(USE_QP)
-#include "qp_app.h"
+#include "qp_boot.h"
 #elif defined(USE_FREERTOS)
 #include "rtos_app.h"
 #endif

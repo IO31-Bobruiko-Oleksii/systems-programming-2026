@@ -16,7 +16,7 @@ QP_LIB_OBJECTS := $(addprefix $(BUILD_DIR)/,$(notdir $(QP_LIB_SOURCES:.c=.o)))
 KERNEL_OBJECTS := $(addprefix $(BUILD_DIR)/,$(notdir $(KERNEL_SOURCES:.c=.o)))
 
 vpath %.c $(sort $(dir $(QP_APP_SOURCES) $(QP_LIB_SOURCES) $(KERNEL_SOURCES)))
-C_DEFS += -DUSE_FREERTOS -DUSE_QP
+C_DEFS += -DUSE_FREERTOS -DUSE_QP -DPERF_NO_INT64
 ifeq ($(QP_SDPROBE),1)
 C_DEFS += -DQP_SDPROBE
 endif
@@ -26,6 +26,7 @@ OBJECTS += $(QP_APP_OBJECTS) $(QP_LIB_OBJECTS) $(KERNEL_OBJECTS)
 $(BUILD_DIR)/$(TARGET).elf: $(QP_APP_OBJECTS) $(QP_LIB_OBJECTS) $(KERNEL_OBJECTS)
 
 $(QP_APP_OBJECTS): CFLAGS += -Wextra -Werror
+$(BUILD_DIR)/tinylibc.o: CFLAGS += -fno-lto -fno-builtin -fno-tree-loop-distribute-patterns
 
 ifeq ($(QP_LTO),1)
 CFLAGS += -flto

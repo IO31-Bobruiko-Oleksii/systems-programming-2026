@@ -32,6 +32,21 @@ for entry in "${TESTS[@]}"; do
   "./$OUT/$name" || failed=$((failed + 1))
 done
 
+echo "== test_perf with PERF_NO_INT64 (the 32-bit arithmetic of the QP build)"
+# shellcheck disable=SC2086
+$CC $CFLAGS -DPERF_NO_INT64 test_perf.c ../firmware/devices/src/perf.c ../firmware/devices/src/fmt.c \
+  -o "$OUT/test_perf_int32"
+"./$OUT/test_perf_int32" || failed=$((failed + 1))
+
+echo "== test_tinylibc (the string functions of the QP build, under other names)"
+# shellcheck disable=SC2086
+$CC $CFLAGS -fno-builtin '-DTL_NAME(n)=tl_##n' -DTL_NO_ERRNO test_tinylibc.c \
+  ../firmware/qp/src/tinylibc.c -o "$OUT/test_tinylibc"
+"./$OUT/test_tinylibc" || failed=$((failed + 1))
+
+echo "== test_qp_ao (the QP active objects on the host)"
+bash ./run_qp.sh || failed=$((failed + 1))
+
 if [ "$failed" -ne 0 ]; then
   echo "TEST FAILED: $failed test program(s)"
   exit 1

@@ -147,6 +147,21 @@ void logger_failed(logger_t *lg, uint32_t now_ms)
     lg->retry_ms = now_ms + LOGGER_RETRY_MS;
 }
 
+void logger_flushed(logger_t *lg)
+{
+    if (lg == NULL) {
+        return;
+    }
+    lg->retry_wait = 0U;
+    lg->saved = lg->count;
+    if (lg->count >= LOGGER_RECORDS_PER_BLOCK) {
+        lg->blocks++;
+        lg->count = 0U;
+        lg->saved = 0U;
+        memset(lg->buf, 0, sizeof lg->buf);
+    }
+}
+
 plat_status_t logger_flush(logger_t *lg, const sdcard_t *sd, uint32_t now_ms)
 {
     plat_status_t st;

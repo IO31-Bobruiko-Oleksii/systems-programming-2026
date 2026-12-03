@@ -1,4 +1,5 @@
 #include <stdint.h>
+#include <stdio.h>
 #include <string.h>
 #include "minitest.h"
 #include "perf.h"
@@ -149,6 +150,84 @@ static void test_format_rejects_bad_arguments(void)
     CHECK_EQ(strcmp(text, "STAT name=? n=0 min_us=0 avg_us=0 max_us=0"), 0);
 }
 
+static uint32_t ref_us(uint32_t cycles, uint32_t hz)
+{
+    return (hz == 0U) ? 0U : (uint32_t)(((uint64_t)cycles * 1000000U + hz / 2U) / hz);
+}
+
+static uint32_t lcg(uint32_t *x)
+{
+    *x = *x * 1664525U + 1013904223U;
+    return *x;
+}
+
+static void test_cycles_to_us_equals_the_64_bit_formula(void)
+{
+    static const uint32_t hzs[] = { 12000000U, 1000000U, 48000000U, 3000000U, 1500000U, 7U,
+                                    1000003U, 999999U, 48000001U, 2000000U, 5000000U };
+    uint32_t seed = 12345U;
+    unsigned h;
+    uint32_t c;
+    unsigned i;
+
+    for (h = 0U; h < sizeof hzs / sizeof hzs[0]; h++) {
+        for (c = 0U; c < 400U; c++) {
+            CHECK_EQ(perf_cycles_to_us(c, hzs[h]), ref_us(c, hzs[h]));
+            CHECK_EQ(perf_cycles_to_us(UINT32_MAX - c, hzs[h]), ref_us(UINT32_MAX - c, hzs[h]));
+        }
+        for (i = 0U; i < 3000U; i++) {
+            c = lcg(&seed);
+            CHECK_EQ(perf_cycles_to_us(c, hzs[h]), ref_us(c, hzs[h]));
+            c >>= (lcg(&seed) >> 27);
+            CHECK_EQ(perf_cycles_to_us(c, hzs[h]), ref_us(c, hzs[h]));
+        }
+    }
+    CHECK_EQ(perf_cycles_to_us(5U, 0U), 0U);
+}
+
+static void test_muldiv_equals_the_64_bit_formula(void)
+{
+    uint32_t seed = 777U;
+    unsigned i;
+
+    CHECK_EQ(perf_muldiv(5U, 7U, 0U), 0U);
+    CHECK_EQ(perf_muldiv(0U, 7U, 3U), 0U);
+    CHECK_EQ(perf_muldiv(1000U, 1000U, 1000U), 1000U);
+    CHECK_EQ(perf_muldiv(UINT32_MAX, UINT32_MAX, UINT32_MAX), UINT32_MAX);
+    CHECK_EQ(perf_muldiv(UINT32_MAX, 1000U, UINT32_MAX), 1000U);
+    CHECK_EQ(perf_muldiv(123456789U, 1000U, 987654321U), 124U);
+    for (i = 0U; i < 20000U; i++) {
+        uint32_t a = lcg(&seed) >> (lcg(&seed) >> 27);
+        uint32_t b = (i % 3U == 0U) ? 1000U : (lcg(&seed) >> (lcg(&seed) >> 27));
+        uint32_t d = lcg(&seed) >> (lcg(&seed) >> 27);
+
+        if (d == 0U) {
+            d = 1U;
+        }
+        CHECK_EQ(perf_muldiv(a, b, d), (uint32_t)(((uint64_t)a * b) / d));
+    }
+}
+
+static void test_format_average_uses_the_whole_64_bit_sum(void)
+{
+    perf_stat_t s;
+    char text[80];
+    char want[80];
+    uint32_t avg;
+
+    perf_stat_init(&s, "big");
+    s.count = 7U;
+    s.min = 100U;
+    s.max = 9000000U;
+    s.sum = 0x500000000ULL + 12345U;
+    avg = (uint32_t)(s.sum / s.count);
+    CHECK(perf_stat_format(&s, HZ, text, sizeof text) > 0);
+    (void)snprintf(want, sizeof want, "STAT name=big n=7 min_us=%lu avg_us=%lu max_us=%lu",
+                   (unsigned long)ref_us(100U, HZ), (unsigned long)ref_us(avg, HZ),
+                   (unsigned long)ref_us(9000000U, HZ));
+    CHECK_EQ(strcmp(text, want), 0);
+}
+
 static void test_clock_counts_milliseconds_and_keeps_the_remainder(void)
 {
     perf_clock_t c;
@@ -219,6 +298,9 @@ int main(void)
     RUN(test_stat_sum_does_not_overflow_32_bits);
     RUN(test_stat_ignores_a_null_pointer);
     RUN(test_cycles_to_us_rounds_to_nearest);
+    RUN(test_cycles_to_us_equals_the_64_bit_formula);
+    RUN(test_muldiv_equals_the_64_bit_formula);
+    RUN(test_format_average_uses_the_whole_64_bit_sum);
     RUN(test_format_matches_the_documented_stat_line);
     RUN(test_format_of_an_empty_stat_shows_zeros);
     RUN(test_format_reports_the_needed_length_when_the_buffer_is_small);

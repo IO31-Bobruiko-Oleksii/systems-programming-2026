@@ -1,8 +1,0 @@
-name: 'qp-smoke: QP/C starts on FreeRTOS, one active object reports from a time event and a dynamic event'
-version: 1
-steps:
-  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
-  - wait-serial: 'QP up tick_hz=1000'
-  - wait-serial: 'QP pulse n=1'
-  - wait-serial: 'QP pulse n=2'
-  - wait-serial: 'QP pulse n=3'

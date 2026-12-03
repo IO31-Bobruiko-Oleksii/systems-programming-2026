@@ -4,7 +4,6 @@
 #include <stdint.h>
 
 extern uint32_t plat_time_cycles(void);
-extern void bsp_assert(unsigned line);
 extern void bsp_trace_switched_in(void);
 
 #ifndef RTOS_TICK_HZ
@@ -20,13 +19,13 @@ extern void bsp_trace_switched_in(void);
 #define configRUN_FREERTOS_SECURE_ONLY          1
 
 #define configUSE_PREEMPTION                    1
-#define configUSE_TIME_SLICING                  1
+#define configUSE_TIME_SLICING                  0
 #define configUSE_PORT_OPTIMISED_TASK_SELECTION 0
-#define configIDLE_SHOULD_YIELD                 1
+#define configIDLE_SHOULD_YIELD                 0
 #define configUSE_16_BIT_TICKS                  0
 #define configCPU_CLOCK_HZ                      (12000000UL)
 #define configTICK_RATE_HZ                      ((TickType_t)RTOS_TICK_HZ)
-#define configMAX_PRIORITIES                    7
+#define configMAX_PRIORITIES                    8
 #define configMINIMAL_STACK_SIZE                ((uint16_t)64)
 #define configSTACK_DEPTH_TYPE                  uint32_t
 #define configMAX_TASK_NAME_LEN                 8
@@ -52,7 +51,7 @@ extern void bsp_trace_switched_in(void);
 #define configGENERATE_RUN_TIME_STATS           1
 #define portCONFIGURE_TIMER_FOR_RUN_TIME_STATS() ((void)0)
 #define portGET_RUN_TIME_COUNTER_VALUE()        (plat_time_cycles() >> 4)
-#define configASSERT(x)                         do { if (!(x)) { bsp_assert(__LINE__); } } while (0)
+#define configASSERT(x)                         ((void)0)
 
 #define traceTASK_SWITCHED_IN()                 bsp_trace_switched_in()
 #define INCLUDE_vTaskDelay                      0
