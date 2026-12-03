@@ -7,6 +7,7 @@ KERNEL_SOURCES := rtos/kernel/tasks_lr4.c $(KERNEL)/queue.c $(KERNEL)/list.c \
                   $(KERNEL)/portable/GCC/ARM_CM0/port.c $(KERNEL)/portable/GCC/ARM_CM0/portasm.c
 
 QP_LTO ?= 1
+QP_SDPROBE ?= 0
 
 include build.mk
 
@@ -16,6 +17,9 @@ KERNEL_OBJECTS := $(addprefix $(BUILD_DIR)/,$(notdir $(KERNEL_SOURCES:.c=.o)))
 
 vpath %.c $(sort $(dir $(QP_APP_SOURCES) $(QP_LIB_SOURCES) $(KERNEL_SOURCES)))
 C_DEFS += -DUSE_FREERTOS -DUSE_QP
+ifeq ($(QP_SDPROBE),1)
+C_DEFS += -DQP_SDPROBE
+endif
 C_INCLUDES += -Iqp/inc -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 \
               -I$(QPC)/include -I$(QPC)/ports/freertos
 OBJECTS += $(QP_APP_OBJECTS) $(QP_LIB_OBJECTS) $(KERNEL_OBJECTS)

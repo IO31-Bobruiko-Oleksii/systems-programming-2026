@@ -124,6 +124,10 @@ void QF_onCleanup(void)
 {
 }
 
+#ifdef QP_SDPROBE
+void qp_sdprobe(void);
+#endif
+
 void qp_start(app_t *app)
 {
     char buf[64];
@@ -131,6 +135,9 @@ void qp_start(app_t *app)
 
     (void)app;
     (void)l_keep[0];
+#ifdef QP_SDPROBE
+    qp_sdprobe();
+#endif
     QF_init();
     QF_poolInit(l_smallPool, sizeof l_smallPool, sizeof l_smallPool[0]);
     QActive_psInit(l_subscrSto, Q_DIM(l_subscrSto));

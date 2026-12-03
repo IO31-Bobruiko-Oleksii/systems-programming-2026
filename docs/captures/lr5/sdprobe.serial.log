@@ -1,0 +1,39 @@
+Heliostat boot OK
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0PROBE BEGIN core_hz=12000000
+PROBE init run=1 st=0 type=3 us=3853
+PROBE init run=2 st=0 type=3 us=3864
+PROBE init run=3 st=0 type=3 us=3858
+PROBE read run=1 st=0 sig=55AA us=10152
+PROBE read run=2 st=0 sig=55AA us=10157
+PROBE read run=3 st=0 sig=55AA us=10151
+PROBE read run=4 st=0 sig=55AA us=10151
+PROBE read run=5 st=0 sig=55AA us=10157
+PROBE wblock run=1 st=0 us=11333
+PROBE wblock run=2 st=0 us=11342
+PROBE wblock run=3 st=0 us=11333
+PROBE write mode=tight16 run=1 st=0 start_us=9928 busy_us=1470 polls=18 steps=2 step_max_us=1203 pace_us=0
+PROBE write mode=tight16 run=2 st=0 start_us=9922 busy_us=1466 polls=18 steps=2 step_max_us=1199 pace_us=0
+PROBE write mode=tight16 run=3 st=0 start_us=9928 busy_us=1466 polls=18 steps=2 step_max_us=1199 pace_us=0
+PROBE write mode=paced16 run=1 st=0 start_us=9927 busy_us=2490 polls=18 steps=2 step_max_us=1199 pace_us=1000
+PROBE write mode=paced16 run=2 st=0 start_us=9928 busy_us=2487 polls=18 steps=2 step_max_us=1199 pace_us=1000
+PROBE write mode=paced16 run=3 st=0 start_us=9924 busy_us=2490 polls=18 steps=2 step_max_us=1203 pace_us=1000
+PROBE write mode=paced1 run=1 st=0 start_us=9928 busy_us=19235 polls=18 steps=18 step_max_us=159 pace_us=1000
+PROBE write mode=paced1 run=2 st=0 start_us=9928 busy_us=19234 polls=18 steps=18 step_max_us=159 pace_us=1000
+PROBE write mode=paced1 run=3 st=0 start_us=9921 busy_us=19235 polls=18 steps=18 step_max_us=159 pace_us=1000
+PROBE range op=read block=8192 st=0 us=10158
+PROBE range op=read block=16000 st=0 us=10152
+PROBE range op=read block=16383 st=0 us=10157
+PROBE range op=read block=16384 st=3 us=467
+PROBE range op=read block=20000 st=3 us=466
+PROBE range op=read block=32768 st=3 us=470
+PROBE range op=read block=65536 st=3 us=471
+PROBE range op=write block=20000 st=3 us=10000
+PROBE range op=write block=16000 st=0 us=11337
+PROBE uart8 n=216 min_us=693 avg_us=727 max_us=736
+PROBE DONE

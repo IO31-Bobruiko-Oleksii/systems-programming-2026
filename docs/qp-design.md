@@ -160,6 +160,7 @@ report has to.
 | Clients | Logger (flush a block, read a record for `log get`), Console (`sd init`, `sd read`, `sd write`, the selftest) |
 | Protocol | `BUS_REQ` with `replyTo`, one request at a time; a request that arrives while a write is in progress is deferred (`QActive_defer`) and recalled when the Bus is `Ready` again; the answer is `BUS_DONE` (status, elapsed microseconds, a 32-byte window and the two signature bytes of the block just read) |
 | Owner priority | 5, above both clients, below Sensor and Controller |
+| Simulated card (Wokwi) | 16 384 blocks (8 MiB), type V2HC. A read beyond the last block fails after 0.47 ms (the command is answered with an error), a write beyond it fails after the whole 10 ms transfer (data response not accepted); the card keeps working afterwards. Both give `PLAT_ERR_BUS` (status 3) |
 | Failure | a failed operation is answered with `status`; three failures in a row move the Bus to `Fault`: it publishes `BUS_FAULT`, answers every request at once with an error and retries `INIT` every second (`BUS_RETRY`); a success publishes `BUS_OK` and returns to `Ready` |
 
 ### 5.4 UART TX: Uart
@@ -225,24 +226,29 @@ an event to the same AO. Where a hardware access is polled it is bounded and lis
 |---|---|---|---|
 | ADC, 4 channels | 0.6 ms max | one `Sensor` step | none (within the budget) |
 | Track update, servo write, log note | under 0.3 ms | one `Controller` step | none |
-| UART line, 13 to 130 characters | 1.1 to 11 ms polled (87 us per byte) | slices of 8 bytes, 0.7 ms each | **E-1**: each slice is a bounded busy wait on the USART flag (87 us per byte) inside `plat_uart_write`; no OS call, no `HAL_Delay`; Uart is below Sensor, Controller and Bus |
-| SD read of a block | not measured yet, 1 to 2 ms expected (512 bytes at 6 MHz plus the HAL overhead) | one `Bus` step | **E-2**: bounded polled SPI transfer, about 1 to 2 ms, Bus is below Sensor and Controller |
-| SD write of a block | 13.5 to 19 ms | command and 512 bytes in one step (about 1 ms), then busy release in `BUS_POLL` steps of 16 bytes | none for the busy phase; the first step is within **E-2** |
-| SD init | not measured yet | one step | **E-3**: runs once per card (boot, retry in `Fault`); polled; to be measured and listed with its maximum in step 5; Bus is below Sensor and Controller |
+| UART line, 13 to 130 characters | 1.1 to 11 ms polled (87 us per byte) | slices of 8 bytes, 0.69 to 0.74 ms each (probe, 216 slices) | **E-1**: each slice is a bounded busy wait on the USART flag (87 us per byte) inside `plat_uart_write`; no OS call, no `HAL_Delay`; Uart is below Sensor, Controller and Bus |
+| SD read of a block | 10.2 ms (probe: 10.151 to 10.158 ms; the simulator costs about 20 us per byte of the 512-byte transfer) | one `Bus` step | **E-2**: bounded polled SPI transfer, 10.2 ms measured; Bus is below Sensor and Controller, so it holds up only Uart, Console, Logger and Capture |
+| SD write of a block | 11.3 ms in all (probe: 9.92 to 9.93 ms for command, 512 bytes and data response, then 18 busy-poll bytes in 1.47 ms); 13.5 to 19 ms in LR4 with its other load | start in one step (9.9 ms), then the busy phase in `BUS_POLL` steps of 16 bytes (1.20 ms each, two steps for this card) | none for the busy phase; the first step is within **E-2** |
+| SD init | 3.86 ms (probe: 3.853 to 3.864 ms) | one step | **E-3**: runs once per card (boot, retry in `Fault`); polled; 3.9 ms measured; Bus is below Sensor and Controller |
 | `load us` (up to 50 ms per pass) | one burn | slices of at most 0.5 ms | none |
 | `time` (20 000 read pairs) | one loop | slices of 100 pairs | none |
 | UART RX drain | per byte | at most 64 bytes per step | none |
 
 For E-1 to E-3 the report needs the measured maximum of the step (the `Bus` and `Uart` step
 maxima are collected in `qstat`) and the proof that E1 and T1 are not delayed (the S3 run:
-27 of 30 presses fall inside an SD write). The cut of the SD write into `BUS_POLL` steps needs
-`sdcard_write_start` and `sdcard_write_poll` next to the unchanged `sdcard_write_block` (which
-becomes `start` plus a loop on `poll`, so LR3 and LR4 builds and the host tests do not change).
+27 of 30 presses fall inside an SD write). The cut of the SD write into `BUS_POLL` steps uses
+`sdcard_write_start` and `sdcard_write_poll` (added in step 2 with six host tests);
+`sdcard_write_block` is now `start` plus one `poll` of the full length, so the LR3 and LR4
+builds and the earlier host tests do not change.
 
-Open until step 2 (a short Wokwi test decides it): whether the simulated card counts its busy
-time in clocked bytes or in simulated time. If it counts bytes, `BUS_POLL` stays a self post
-(as written above). If it counts time, a one-tick time event can pace the polls and the CPU is
-free between them. The state chart is the same either way.
+Decided in step 2 (probe, `docs/captures/lr5/sdprobe.serial.log`): the simulated card counts its
+busy phase in clocked bytes, not in simulated time. The same write polled with 16 bytes per step
+back to back, with 16 bytes per step and a 1 ms pause, and with 1 byte per step and a 1 ms pause
+always needed 18 polls (17 busy bytes, ready on the 18th), while the busy phase took 1.47, 2.49
+and 19.2 ms. A time event that paces the polls would not shorten the CPU work (the card needs
+the clocked bytes either way); it would stretch a write from 11 ms to 20 ms and give the lower
+AOs only the 1.5 ms of the busy phase. So `BUS_POLL` stays a self post, in two steps of
+1.2 ms and 0.15 ms for this card. The state chart does not change.
 
 ## 8. Memory plan
 
@@ -353,15 +359,28 @@ that E-1 to E-3 name; they contain no OS call.
 
 The grep check of section 12 covers `firmware/qp/src`, so all seven AO files are inside it.
 
-## 14. Open points for step 2
+## 14. Step 2 results and what stays open
 
-1. Card busy model (bytes or time) decides the pacing of `BUS_POLL` (section 7). One short
-   Wokwi run.
-2. Whether `qstat` also needs the UART RX ring maximum (it exists in `STAT rx`, so probably
-   not).
-3. Which analyzer pins show the AO timeline for the video. The LR3 wiring stays for all
+1. Card busy model: decided, clocked bytes (section 7). `BUS_POLL` stays a self post.
+2. `qstat` does not need the UART RX ring maximum: `STAT rx` already reports it.
+3. Analyzer pins for the AO timeline: open until step 5. The LR3 wiring stays for all
    measurements; a separate diagram file with one pin per AO (set in `bsp_trace_switched_in`)
    is used only for the timeline capture.
-4. Whether a `nosd-log` run prints the new `EVT bus fault` line and the host scripts ignore it
-   (check in `tools/lr3_*.py` before step 3 ends; if they do not, the line is printed only
-   when `inject` is used).
+4. The new lines `EVT bus fault`, `EVT bus ok`, `EVT sensor fault`, `EVT sensor ok`: checked,
+   safe. `tools/lr3_*.py` match only `EVT stow t_us=... lat_us=...` and `EVT load done`; every
+   other `EVT` line is ignored. The one trap is `lr3_stats.py`, which counts every record that is
+   not a `SELFTEST` line and contains the text `FAIL`; the new lines therefore say `fault` and
+   `ok`. They are printed once per state change, not once per retry.
+5. Measured in step 2 (Wokwi, `docs/captures/lr5/sdprobe.serial.log`): SD init 3.85 to 3.86 ms
+   (E-3); block read 10.15 to 10.16 ms (E-2); write start 9.92 to 9.93 ms (E-2) plus 1.47 ms of
+   busy phase; UART slice of 8 bytes 0.69 to 0.74 ms, 216 slices (E-1). Step 5 repeats these
+   with `qstat` inside the finished firmware.
+6. Bus failure counter (decision for step 3): a read or write beyond the card (status 3) counts
+   like any other failed operation, so three of them in a row put the Bus into `Fault`; it
+   leaves `Fault` by itself with the next successful `INIT` (at most 1 s later) and publishes
+   `BUS_OK`. This gives a bus-failure scenario for 9.3 without cutting a wire: three times
+   `sd write 20000`.
+
+The first probe run (`docs/captures/lr5/sdprobe-run1-block20000.serial.log`) wrote at block
+20000 and every write failed with status 3 after 10 ms: the card has 16 384 blocks. It is kept
+as a problem-log entry.

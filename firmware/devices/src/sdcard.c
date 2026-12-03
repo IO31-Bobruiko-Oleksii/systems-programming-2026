@@ -286,7 +286,7 @@ plat_status_t sdcard_read_block(const sdcard_t *sd, uint32_t block, uint8_t *buf
     return (st != PLAT_OK) ? st : end;
 }
 
-static plat_status_t write_block_selected(uint32_t arg, const uint8_t *buf)
+static plat_status_t write_data_selected(uint32_t arg, const uint8_t *buf)
 {
     static const uint8_t crc[2] = { IDLE_BYTE, IDLE_BYTE };
     uint8_t r1 = 0U;
@@ -328,35 +328,72 @@ static plat_status_t write_block_selected(uint32_t arg, const uint8_t *buf)
     if ((b & TOKEN_DATA_MASK) != TOKEN_DATA_ACCEPTED) {
         return PLAT_ERR_BUS;
     }
-    for (i = 0U; i < SDCARD_BUSY_POLLS; i++) {
-        st = xfer_byte(IDLE_BYTE, &b);
-        if (st != PLAT_OK) {
-            return st;
-        }
-        if (b == IDLE_BYTE) {
-            return PLAT_OK;
-        }
-    }
-    return PLAT_ERR_TIMEOUT;
+    return PLAT_OK;
 }
 
-plat_status_t sdcard_write_block(const sdcard_t *sd, uint32_t block, const uint8_t *buf)
+plat_status_t sdcard_write_start(const sdcard_t *sd, uint32_t block, const uint8_t *buf,
+                                 sdcard_write_t *w)
 {
     uint32_t arg;
     plat_status_t st;
-    plat_status_t end;
 
-    if (sd == NULL || buf == NULL || sd->type == SD_TYPE_NONE) {
+    if (sd == NULL || buf == NULL || w == NULL || sd->type == SD_TYPE_NONE) {
         return PLAT_ERR_ARG;
     }
     if (block_address(sd, block, &arg) != 0) {
         return PLAT_ERR_ARG;
     }
 
+    w->polls = 0U;
+    w->done = 0U;
     plat_spi_cs(1U);
-    st = write_block_selected(arg, buf);
-    end = release();
-    return (st != PLAT_OK) ? st : end;
+    st = write_data_selected(arg, buf);
+    if (st != PLAT_OK) {
+        (void)release();
+    }
+    return st;
+}
+
+plat_status_t sdcard_write_poll(const sdcard_t *sd, sdcard_write_t *w, unsigned max_polls)
+{
+    uint8_t b = IDLE_BYTE;
+    plat_status_t st = PLAT_OK;
+    plat_status_t end;
+
+    if (sd == NULL || w == NULL || max_polls == 0U || w->done != 0U) {
+        return PLAT_ERR_ARG;
+    }
+    while (max_polls != 0U && w->polls < SDCARD_BUSY_POLLS) {
+        st = xfer_byte(IDLE_BYTE, &b);
+        if (st != PLAT_OK) {
+            break;
+        }
+        w->polls++;
+        max_polls--;
+        if (b == IDLE_BYTE) {
+            w->done = 1U;
+            break;
+        }
+    }
+    if (st == PLAT_OK && w->done == 0U && w->polls >= SDCARD_BUSY_POLLS) {
+        st = PLAT_ERR_TIMEOUT;
+    }
+    if (st != PLAT_OK || w->done != 0U) {
+        end = release();
+        return (st != PLAT_OK) ? st : end;
+    }
+    return PLAT_OK;
+}
+
+plat_status_t sdcard_write_block(const sdcard_t *sd, uint32_t block, const uint8_t *buf)
+{
+    sdcard_write_t w;
+    plat_status_t st = sdcard_write_start(sd, block, buf, &w);
+
+    if (st == PLAT_OK) {
+        st = sdcard_write_poll(sd, &w, SDCARD_BUSY_POLLS);
+    }
+    return st;
 }
 
 int sdcard_boot_signature_ok(const uint8_t *block)

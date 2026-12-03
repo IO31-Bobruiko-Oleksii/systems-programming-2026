@@ -1,0 +1,5 @@
+name: 'qp-sdprobe: busy model of the simulated SD card, SD init and read time, UART slice time'
+version: 1
+steps:
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - wait-serial: 'PROBE DONE'
