@@ -25,6 +25,8 @@ build-rtos: image
 		--user $$(id -u):$$(id -g) $(IMAGE) \
 		make -C firmware -f build_rtos.mk all BUILD_DIR=build/rtos
 
+-include qp.mk
+
 .PHONY: test
 test:
 	@tests/run.sh

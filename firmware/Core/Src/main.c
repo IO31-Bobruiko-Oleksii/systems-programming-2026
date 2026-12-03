@@ -24,7 +24,9 @@
 #include "plat_uart.h"
 #include "plat_mem.h"
 #include "app.h"
-#ifdef USE_FREERTOS
+#if defined(USE_QP)
+#include "qp_app.h"
+#elif defined(USE_FREERTOS)
 #include "rtos_app.h"
 #endif
 /* USER CODE END Includes */
@@ -113,7 +115,9 @@ int main(void)
   app_init(&app);
   (void)app_selftest(&app);
   app_start(&app);
-  #ifdef USE_FREERTOS
+  #if defined(USE_QP)
+    qp_start(&app);
+  #elif defined(USE_FREERTOS)
     rtos_start(&app);
   #endif
   /* USER CODE END 2 */
