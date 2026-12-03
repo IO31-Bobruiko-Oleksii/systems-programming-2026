@@ -1,0 +1,35 @@
+sequenceDiagram
+    autonumber
+    participant H as Host (wokwi-cli)
+    participant RX as USART2 ISR
+    participant CON as Console (3)
+    participant BUS as Bus (5)
+    participant BTN as EXTI ISR
+    participant CTRL as Controller (6)
+    participant UART as Uart (4)
+    participant LOG as Logger (2)
+
+    H->>RX: "sd write 16000" + newline (14 bytes, 1.2 ms)
+    RX-)CON: RX_NOTIFY (static, FromISR)
+    Note over CON: Idle: drain ring, line complete, t_ready
+    CON-)BUS: BUS_REQ write-fill block 16000, replyTo Console
+    Note over CON: WaitReply, CONSOLE_TMO armed
+    Note over BUS: Ready to Writing: fill block, command, 512 bytes (about 1 ms)
+    BUS-)BUS: BUS_POLL (16 busy-poll bytes per step)
+    BTN-)CTRL: BTN_EDGE (static, FromISR), first-edge stamp kept by plat_button
+    Note over CTRL,BUS: Controller (6) preempts Bus (5) in the middle of a poll step
+    Note over CTRL: handler: lockout check, Stowed entry, servo update, probe EVENT low, stow_latency
+    CTRL-)LOG: LOG_NOTE (stow flag)
+    CTRL-)UART: PRINT "EVT stow t_us= lat_us=" (done_to NULL)
+    Note over BUS: Controller is idle again, Bus continues, Uart, Console and Logger wait below it
+    BUS-)BUS: BUS_POLL, BUS_POLL, ... (about 13 ms in all)
+    BUS-)CON: BUS_DONE ok, us=13xxx
+    Note over BUS: Writing to Ready, deferred requests recalled
+    Note over UART: Bus idle, Uart (4) runs: sends the EVT stow line in 8-byte slices
+    UART-)UART: TX_STEP ... line sent
+    Note over CON: BUS_DONE in WaitReply: format CMD sd-write OK
+    CON-)UART: PRINT "CMD sd-write OK block= us=" (done_to Console, last)
+    UART-)UART: TX_STEP ... line sent
+    UART-)CON: PRINT_DONE last
+    Note over CON: WaitReply to Idle, cmd statistic closed
+    Note over LOG: Logger (2) runs last: logger_add for the stow note, due check on the next LOGGER_POLL

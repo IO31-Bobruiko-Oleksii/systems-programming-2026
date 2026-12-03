@@ -1,0 +1,19 @@
+flowchart LR
+    BTN([EXTI4_15 ISR]) -- "BTN_EDGE" --> CTRL
+    RXI([USART2 ISR]) -- "RX_NOTIFY" --> CON
+    SEN["Sensor (7)"] -- "SAMPLE_READY" --> CTRL["Controller (6)"]
+    CTRL -- "LOG_NOTE" --> LOGR["Logger (2)"]
+    LOGR -- "BUS_REQ" --> BUS["Bus (5)"]
+    CON["Console (3)"] -- "BUS_REQ" --> BUS
+    BUS -- "BUS_DONE" --> LOGR
+    BUS -- "BUS_DONE" --> CON
+    CON -- "ADC_REQ" --> SEN
+    CON -- "CTRL_REQ" --> CTRL
+    CON -- "LOG_REQ" --> LOGR
+    CON -- "LOAD_REQ" --> CAP["Capture (1)"]
+    CAP -- "LOAD_DONE" --> CON
+    SEN & CTRL & LOGR & CAP & CON -- "PRINT" --> UART["Uart (4)"]
+    UART -- "PRINT_DONE" --> CON
+    SEN -- "SENSOR_FAULT, SENSOR_OK" --> PS(("publish"))
+    BUS -- "BUS_FAULT, BUS_OK" --> PS
+    PS -.-> CTRL & CON & LOGR

@@ -1,0 +1,9 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Idle
+        Idle --> Sending : PRINT / copy text to txbuf, TX_STEP
+        Sending --> Sending : TX_STEP [bytes left] / send next 8 bytes, TX_STEP
+        Sending --> Idle : TX_STEP [line sent] / PRINT_DONE to done_to
+        Sending --> Sending : PRINT / defer
+    }

@@ -1,0 +1,11 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Ok
+        Ok --> Degraded : SENSOR_TICK [read failed] / fails = 1
+        Degraded --> Degraded : SENSOR_TICK [read failed, fails = 1] / fails = 2
+        Degraded --> Ok : SENSOR_TICK [read ok] / SAMPLE_READY
+        Degraded --> Fault : SENSOR_TICK [read failed, fails = 2] / fails = 3, publish SENSOR_FAULT
+        Fault --> Ok : SENSOR_TICK [read ok] / publish SENSOR_OK, SAMPLE_READY
+        Ok --> Ok : SENSOR_TICK [read ok] / SAMPLE_READY
+    }

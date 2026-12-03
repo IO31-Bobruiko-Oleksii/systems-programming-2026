@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Idle
+        Idle --> Idle : LOG_NOTE [log on] / logger_add
+        Idle --> Flushing : LOGGER_POLL [log on, block due] / BUS_REQ write-data
+        Idle --> Flushing : LOG_REQ flush [records pending] / BUS_REQ write-data
+        Idle --> Reading : LOG_REQ get [n below stored] / BUS_REQ read
+        Idle --> Backoff : BUS_FAULT
+        Flushing --> Flushing : LOG_NOTE / defer
+        Flushing --> Flushing : LOG_REQ get, flush / defer
+        Flushing --> Idle : BUS_DONE [ok] / bookkeeping, measure log_flush
+        Flushing --> Backoff : BUS_DONE [error] / logger_failed
+        Reading --> Idle : BUS_DONE / decode window, PRINT log-get line
+        Reading --> Reading : LOG_NOTE [log on] / logger_add
+        Backoff --> Backoff : LOG_NOTE [log on] / logger_add
+        Backoff --> Idle : LOGGER_RETRY or BUS_OK
+    }

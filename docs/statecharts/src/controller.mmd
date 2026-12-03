@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Auto
+        state Auto {
+            [*] --> Tracking
+            Tracking --> Parked : SAMPLE_READY [parked_now] / servos to zero, LOG_NOTE park
+            Parked --> Tracking : SAMPLE_READY [light seen] / tracker_update, servos, LOG_NOTE
+        }
+        state resume_choice <<choice>>
+        Auto --> Stowed : BTN_EDGE [accepted] or CTRL_REQ stow
+        Fault --> Stowed : BTN_EDGE [accepted] or CTRL_REQ stow
+        Stowed --> resume_choice : CTRL_REQ resume
+        resume_choice --> Auto : [sensor ok]
+        resume_choice --> Fault : [sensor down]
+        Auto --> Fault : SENSOR_FAULT
+        Fault --> Auto : SENSOR_OK
+    }
