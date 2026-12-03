@@ -1,0 +1,114 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD adc OK raw=1025,2050,3074,4095
+CMD servo OK ch=1 angle=45 pulse_us=1250
+CMD track OK az=53 tilt=31 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=59 missed=0 errors=0
+CMD deadband OK value=50
+CMD zero OK az=90 tilt=90
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0
+CMD selftest OK failed=0
+CMD sd-init OK type=V2HC
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd-write FAIL reason=protected
+CMD sd-write OK block=16000 us=12430
+CMD foo FAIL reason=unknown
+CMD ? FAIL reason=too-long
+CMD stow OK az=90 tilt=90
+CMD resume OK
+EVT stow t_us=8195508 lat_us=300
+EVT stow t_us=8605566 lat_us=293
+CMD button OK edges=117 accepted=2 ignored=115
+CMD resume OK
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=194 min_us=483 avg_us=483 max_us=483
+STAT name=track n=194 min_us=905 avg_us=926 max_us=942
+STAT name=late n=194 min_us=175 avg_us=198 max_us=226
+STAT name=period n=193 min_us=49950 avg_us=50000 max_us=50051
+STAT name=cmd n=16 min_us=2624 avg_us=10190 max_us=46383
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=2 min_us=293 avg_us=297 max_us=300
+STAT load window_ms=9703 busy_ms=517 load_pm=53
+STAT count runs=195 missed=0 rx_bytes=201 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=61 errors=0 isr_n=201 isr_avg=208 isr_max=742
+STAT mem ram=12288 static=10112 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1648
+CMD stats OK
+STAT task name=Sensor prio=7 run_us=217068 cpu_pm=17 stack=512 peak=372
+STAT task name=Control prio=6 run_us=108845 cpu_pm=8 stack=576 peak=412
+STAT task name=Bus prio=5 run_us=54037 cpu_pm=4 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=213781 cpu_pm=17 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=53701 cpu_pm=4 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=40108 cpu_pm=3 stack=896 peak=668
+STAT task name=IDLE prio=0 run_us=11419952 cpu_pm=943 stack=256 peak=72
+STAT os tick_hz=1000 ticks=12095 switches=1113 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8
+CMD heap OK total=0 free=0 used=0
+CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0
+CMD inject OK target=sensor count=3
+EVT sensor fault
+EVT sensor ok
+CMD track OK az=180 tilt=0 band=50 zero=90,90 parked=0 stowed=0 dark=0 runs=314 missed=0 errors=0
+CMD inject OK target=bus count=3
+CMD sd-read FAIL step=read status=3
+CMD sd-read FAIL step=read status=3
+CMD sd-read FAIL step=read status=3
+EVT bus fault
+CMD sd-read FAIL step=read status=3
+EVT bus ok
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+EVT bus fault
+EVT bus ok
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+STAT task name=Sensor prio=7 run_us=482896 cpu_pm=17 stack=512 peak=372
+STAT task name=Control prio=6 run_us=216292 cpu_pm=7 stack=576 peak=412
+STAT task name=Bus prio=5 run_us=120650 cpu_pm=4 stack=576 peak=416
+STAT task name=Uart prio=4 run_us=371800 cpu_pm=13 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=89794 cpu_pm=3 stack=512 peak=376
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=74781 cpu_pm=2 stack=896 peak=668
+STAT task name=IDLE prio=0 run_us=26652604 cpu_pm=951 stack=256 peak=72
+STAT os tick_hz=1000 ticks=27997 switches=2365 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=587 min_us=483 avg_us=483 max_us=483
+STAT name=track n=587 min_us=905 avg_us=925 max_us=1213
+STAT name=late n=590 min_us=175 avg_us=199 max_us=235
+STAT name=period n=589 min_us=49943 avg_us=50000 max_us=50051
+STAT name=cmd n=33 min_us=2624 avg_us=18178 max_us=96763
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=2 min_us=293 avg_us=297 max_us=300
+STAT load window_ms=29505 busy_ms=1474 load_pm=49
+STAT count runs=591 missed=0 rx_bytes=368 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=61 errors=0 isr_n=368 isr_avg=211 isr_max=742
+STAT mem ram=12288 static=10112 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1648
+CMD stats OK
+STAT task name=Sensor prio=7 run_us=533248 cpu_pm=17 stack=512 peak=372
+STAT task name=Control prio=6 run_us=235828 cpu_pm=7 stack=576 peak=412
+STAT task name=Bus prio=5 run_us=120650 cpu_pm=3 stack=576 peak=416
+STAT task name=Uart prio=4 run_us=524701 cpu_pm=16 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=95406 cpu_pm=3 stack=512 peak=376
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=101896 cpu_pm=3 stack=896 peak=668
+STAT task name=IDLE prio=0 run_us=29397606 cpu_pm=948 stack=256 peak=72
+STAT os tick_hz=1000 ticks=30997 switches=2627 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8

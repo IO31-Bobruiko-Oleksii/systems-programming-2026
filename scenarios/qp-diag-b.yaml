@@ -1,0 +1,129 @@
+name: "qp-diag-b: the commands of qp-3b with fixed delays instead of waits, then tasks and stats"
+version: 1
+steps:
+  - delay: 1500ms
+  - delay: 300ms
+  - write-serial: "tasks\n"
+  - delay: 400ms
+  - delay: 400ms
+  - delay: 400ms
+  - delay: 400ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 400ms
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "log\n"
+  - delay: 400ms
+  - write-serial: "log frob\n"
+  - delay: 400ms
+  - write-serial: "log on\n"
+  - delay: 400ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 400ms
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - write-serial: "log get 0\n"
+  - delay: 400ms
+  - delay: 400ms
+  - write-serial: "log get 1\n"
+  - delay: 400ms
+  - write-serial: "log\n"
+  - delay: 400ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 400ms
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "inject bus 1\n"
+  - delay: 400ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 400ms
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "inject bus 3\n"
+  - delay: 400ms
+  - write-serial: "sd read 0\n"
+  - delay: 400ms
+  - write-serial: "sd read 0\n"
+  - delay: 400ms
+  - write-serial: "sd read 0\n"
+  - delay: 400ms
+  - delay: 400ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - delay: 400ms
+  - write-serial: "log flush\n"
+  - delay: 400ms
+  - write-serial: "log\n"
+  - delay: 400ms
+  - write-serial: "log off\n"
+  - delay: 400ms
+  - write-serial: "load\n"
+  - delay: 400ms
+  - write-serial: "load 100 0\n"
+  - delay: 400ms
+  - write-serial: "load 40 300\n"
+  - delay: 400ms
+  - write-serial: "load\n"
+  - delay: 400ms
+  - delay: 400ms
+  - delay: 400ms
+  - delay: 30ms
+  - write-serial: "load\n"
+  - delay: 400ms
+  - write-serial: "load 100 3000\n"
+  - delay: 400ms
+  - write-serial: "time\n"
+  - delay: 400ms
+  - write-serial: "load 1 20\n"
+  - delay: 400ms
+  - delay: 400ms
+  - delay: 30ms
+  - write-serial: "time\n"
+  - delay: 400ms
+  - delay: 400ms
+  - write-serial: "tasks\n"
+  - delay: 400ms
+  - delay: 100ms
+  - delay: 6000ms
+  - write-serial: "tasks\n"
+  - delay: 1500ms
+  - write-serial: "stats\n"
+  - delay: 1500ms
+  - write-serial: "tasks\n"
+  - delay: 1500ms
