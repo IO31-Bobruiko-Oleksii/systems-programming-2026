@@ -67,22 +67,32 @@ STAT name=loop n=0
 [rep-overlap: help and adc, the next command starts while the long reply is still going out] Expected text matched: "STAT name=loop n=0"
  min_us=0 avg_us=0 max_us=0
 STAT name=sense n=10 min_us=483 avg_us=483 max_us=483
-STAT name=track n=10 min_us=927 avg_us=935 max_us=942
-STAT name=late n=10 min_us=173 avg_us=197 max_us=230
-STAT name=period n=9 min_us=49952 avg_us=50006 max_us=50055
-STAT name=cmd n=16 min_us=5584 avg_us=9046 max_us=13368
+STAT name=track n=10 min_us=932 avg_us=944 max_us=978
+STAT name=late n=10 min_us=177 avg_us=202 max_us=228
+STAT name=period n=9 min_us=49949 avg_us=50004 max_us=50046
+STAT name=cmd n=16 min_us=5572 avg_us=9080 max_us=13395
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=502 busy_ms=211 load_pm=421
+STAT load window_ms=503 busy_ms=212 load_pm=422
 STAT count runs=11 missed=0 rx_bytes=78 rx_errors=0 passes=0
-STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=78 isr_avg=229 isr_max=733
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=78 isr_avg=155 isr_max=175
 STAT mem ram=
 [rep-overlap: help and adc, the next command starts while the long reply is still going out] Expected text matched: "STAT mem ram="
-12288 static=10112 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1648
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
 CMD stats OK
 [rep-overlap: help and adc, the next command starts while the long reply is still going out] Expected text matched: "CMD stats OK"
-STAT task name=Sensor prio=7 run_us=31557 cpu_pm=52 stack=512 peak=380
-STAT task name=Control prio=6 run_us=5940 cpu_pm=9 stack=576 peak=380
-CMD tasks FAIL reason=timeout
-
-Timeout: simulation did not finish in 15000ms
+STAT task name=Sensor prio=7 run_us=31644 cpu_pm=52 stack=512 peak=372
+STAT task name=Control prio=6 run_us=6004 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=25 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=224184 cpu_pm=374 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=2 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=31334 cpu_pm=52 stack=896 peak=644
+STAT task name=IDLE prio=0
+[rep-overlap: help and adc, the next command starts while the long reply is still going out] Expected text matched: "STAT task name=IDLE prio=0"
+ run_us=291212 cpu_pm=486 stack=256 peak=72
+STAT os tick_hz=1000 ticks=590 switches=130 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8
+[rep-overlap: help and adc, the next command starts while the long reply is still going out] Expected text matched: "CMD tasks OK count=8"
+[rep-overlap: help and adc, the next command starts while the long reply is still going out] Scenario completed successfully

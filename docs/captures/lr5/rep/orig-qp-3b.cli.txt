@@ -15,28 +15,28 @@ SELFTEST servo2 OK pulse_us=1500
 SELFTEST END total=5 passed=5 failed=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 300ms
-STAT task name=Sensor prio=7 run_us=17286 cpu_pm=48 stack=512 peak=372
-STAT task name=Control prio=6 run_us=3868 cpu_pm=10 stack=576 peak=380
-STAT task name=Bus prio=5 run_us=15066 cpu_pm=42 stack=576 peak=352
-STAT task name=Uart prio=4 run_us=25016 cpu_pm=70 stack=384 peak=256
+STAT task name=Sensor prio=7 run_us=17292 cpu_pm=48 stack=512 peak=372
+STAT task name=Control prio=6 run_us=3880 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=42 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=25077 cpu_pm=70 stack=384 peak=256
 STAT task name=Logger prio=2
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "STAT task name=Logger prio=2"
- run_us=1576 cpu_pm=4 stack=512 peak=164
+ run_us=1574 cpu_pm=4 stack=512 peak=164
 STAT task name=Capture prio=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "STAT task name=Capture prio=1"
  run_us=145 cpu_pm=0 stack=448 peak=112
-STAT task name=Console prio=3 run_us=2812 cpu_pm=7 stack=896 peak=532
+STAT task name=Console prio=3 run_us=2854 cpu_pm=8 stack=896 peak=528
 STAT task name=IDLE prio=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "STAT task name=IDLE prio=0"
- run_us=290542 cpu_pm=821 stack=256 peak=72
-STAT os tick_hz=1000 ticks=345 switches=49 log_dropped=0
+ run_us=291212 cpu_pm=821 stack=256 peak=72
+STAT os tick_hz=1000 ticks=346 switches=49 log_dropped=0
 STAT qp print_dropped=0
 CMD tasks OK count=8
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD tasks OK count=8"
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 10ms
-441618 lat_us=272
+442346 lat_us=270
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 300ms
 CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0"
@@ -47,11 +47,11 @@ CMD log OK on=1
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 10ms
-775437 lat_us=242
+775571 lat_us=323
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 300ms
 CMD log-flush OK stored=1 blocks=0 us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush OK stored=1 blocks=0 us="
-11849
+11872
 CMD log-flush OK stored=1 blocks=0 us=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush OK stored=1 blocks=0 us=0"
 CMD log-get OK n=0 t_ms=
@@ -62,11 +62,11 @@ CMD log-get FAIL reason=range stored=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-get FAIL reason=range stored=1"
 CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1"
- flush_max_us=12414
+ flush_max_us=12480
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 10ms
-1152433 lat_us=293
+1154551 lat_us=286
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 300ms
 CMD inject OK target=bus count=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD inject OK target=bus count=1"
@@ -74,35 +74,22 @@ CMD log-flush FAIL status=3
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush FAIL status=3"
 CMD log-flush OK stored=2 blocks=0 us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush OK stored=2 blocks=0 us="
-11901
+11926
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 10ms
-1498619 lat_us=308
+1500756 lat_us=375
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] delay 300ms
 CMD inject OK target=bus count=3
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD inject OK target=bus count=3"
 CMD sd-read FAIL step=read status=3
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD sd-read FAIL step=read status=3"
-CMD sd-read FAIL step=read status=3
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD sd-read FAIL step=read status=3"
-CMD sd-read FAIL step=read status=3
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD sd-read FAIL step=read status=3"
+CMD sd FAIL reason=timeout
 EVT bus fault
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT bus fault"
-CMD log-flush FAIL status=3
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush FAIL status=3"
+CMD sd-read FAIL step=read status=3
+[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD sd-read FAIL step=read status=3"
 EVT bus ok
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "EVT bus ok"
-CMD log-flush OK stored=3 blocks=0 us=
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log-flush OK stored=3 blocks=0 us="
-11842
-CMD log OK on=1 seq=3 stored=3 blocks=0 dropped=0 errors=2 flushes=3
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log OK on=1 seq=3 stored=3 blocks=0 dropped=0 errors=2 flushes=3"
- flush_max_us=12517
-CMD log OK on=0
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD log OK on=0"
-CMD load OK us=0 active=0
-[qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time)] Expected text matched: "CMD load OK us=0 active=0"
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd FAIL reason=timeout
 
 Timeout: simulation did not finish in 25000ms

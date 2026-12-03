@@ -23,20 +23,20 @@ STAT name=sense n=
 7 min_us=483 avg_us=483 max_us=483
 STAT name=track n=
 [rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
-7 min_us=934 avg_us=937 max_us=942
-STAT name=late n=7 min_us=175 avg_us=195 max_us=221
-STAT name=period n=6 min_us=49954 avg_us=50001 max_us=50046
+7 min_us=936 avg_us=939 max_us=944
+STAT name=late n=7 min_us=177 avg_us=197 max_us=223
+STAT name=period n=6 min_us=49954 avg_us=50000 max_us=50046
 STAT name=cmd n=0 min_us=0 avg_us=0 max_us=0
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
 STAT load window_ms=
 [rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
-353 busy_ms=63 load_pm=179
+354 busy_ms=63 load_pm=179
 STAT count runs=8 missed=0 rx_bytes=6 rx_errors=0 passes=0
-STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=6 isr_avg=257 isr_max=733
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=6 isr_avg=164 isr_max=175
 STAT mem ram=
 [rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
-12288 static=10112 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1648
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
 CMD stats OK
 [rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
 STAT name=loop n=0
@@ -44,7 +44,140 @@ STAT name=loop n=0
  min_us=0 avg_us=0 max_us=0
 STAT name=sense n=
 [rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
-108 min_us=483 avg_us=483 max_us=483
-CMD stats FAIL reason=timeout
+8 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+9 min_us=934 avg_us=938 max_us=944
+STAT name=late n=9 min_us=177 avg_us=197 max_us=223
+STAT name=period n=8 min_us=49954 avg_us=50000 max_us=50046
+STAT name=cmd n=1 min_us=92762 avg_us=92762 max_us=92762
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+447 busy_ms=156 load_pm=350
+STAT count runs=10 missed=0 rx_bytes=12 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=12 isr_avg=160 isr_max=175
+STAT mem ram=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
+CMD stats OK
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
+STAT name=loop n=0
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
+10 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+10 min_us=934 avg_us=937 max_us=944
+STAT name=late n=11 min_us=177 avg_us=196 max_us=223
+STAT name=period n=10 min_us=49954 avg_us=50000 max_us=50046
+STAT name=cmd n=2 min_us=92762 avg_us=93878 max_us=94995
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+542 busy_ms=251 load_pm=464
+STAT count runs=11 missed=0 rx_bytes=18 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=18 isr_avg=158 isr_max=175
+STAT mem ram=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
+CMD stats OK
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
+STAT name=loop n=0
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
+12 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+12 min_us=934 avg_us=937 max_us=944
+STAT name=late n=13 min_us=177 avg_us=196 max_us=223
+STAT name=period n=12 min_us=49954 avg_us=50000 max_us=50046
+STAT name=cmd n=3 min_us=92762 avg_us=94443 max_us=95573
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+638 busy_ms=347 load_pm=544
+STAT count runs=13 missed=0 rx_bytes=24 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=24 isr_avg=158 isr_max=175
+STAT mem ram=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
+CMD stats OK
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
+STAT name=loop n=0
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
+14 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+14 min_us=934 avg_us=937 max_us=944
+STAT name=late n=14 min_us=177 avg_us=197 max_us=223
+STAT name=period n=14 min_us=49954 avg_us=50000 max_us=50046
+STAT name=cmd n=4 min_us=92762 avg_us=94715 max_us=95573
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+734 busy_ms=443 load_pm=603
+STAT count runs=15 missed=0 rx_bytes=30 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=30 isr_avg=157 isr_max=175
+STAT mem ram=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
+CMD stats OK
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
+STAT name=loop n=0
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
+16 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+16 min_us=934 avg_us=937 max_us=944
+STAT name=late n=16 min_us=177 avg_us=197 max_us=223
+STAT name=period n=15 min_us=49954 avg_us=50002 max_us=50046
+STAT name=cmd n=5 min_us=92762 avg_us=94815 max_us=95573
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+829 busy_ms=538 load_pm=649
+STAT count runs=17 missed=0 rx_bytes=36 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=36 isr_avg=157 isr_max=175
+STAT mem ram=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT mem ram="
+12288 static=10120 heap_used=0 heap_res=512 stack_used=528 stack_res=1024 stack_free=1640
+CMD stats OK
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "CMD stats OK"
+STAT name=loop n=0
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=sense n="
+18 min_us=483 avg_us=483 max_us=483
+STAT name=track n=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT name=track n="
+18 min_us=933 avg_us=936 max_us=944
+STAT name=late n=18 min_us=177 avg_us=197 max_us=223
+STAT name=period n=17 min_us=49954 avg_us=50002 max_us=50046
+STAT name=cmd n=6 min_us=92762 avg_us=94927 max_us=95573
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=
+[rep-stats10: stats ten times in a row, each command right after the last reply] Expected text matched: "STAT load window_ms="
+925 busy_ms=634 load_pm=685
+STAT count runs=19 missed=0 rx_bytes=42 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=42 isr_avg=157 isr_max=175
+STAT mem ramFATAL QP error module=qf_port id=630
 
 Timeout: simulation did not finish in 20000ms

@@ -5,16 +5,75 @@ SELFTEST spi OK
 SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
-SELFTEST END total=5 passed=5 failed=0STAT task name=Sensor prio=7 run_us=17286 cpu_pm=48 stack=512 peak=372
-STAT task name=Control prio=6 run_us=3868 cpu_pm=10 stack=576 peak=380
-STAT task name=Bus prio=5 run_us=15066 cpu_pm=42 stack=576 peak=352
-STAT task name=Uart prio=4 run_us=25016 cpu_pm=70 stack=384 peak=256
-STAT task name=Logger prio=2 run_us=1576 cpu_pm=4 stack=512 peak=164
+SELFTEST END total=5 passed=5 failed=0STAT task name=Sensor prio=7 run_us=17292 cpu_pm=48 stack=512 peak=372
+STAT task name=Control prio=6 run_us=3880 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=42 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=25077 cpu_pm=70 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=4 stack=512 peak=164
 STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
-STAT task name=Console prio=3 run_us=2812 cpu_pm=7 stack=896 peak=532
-STAT task name=IDLE prio=0 run_us=290542 cpu_pm=821 stack=256 peak=72
-STAT os tick_hz=1000 ticks=345 switches=49 log_dropped=0
+STAT task name=Console prio=3 run_us=2854 cpu_pm=8 stack=896 peak=528
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=821 stack=256 peak=72
+STAT os tick_hz=1000 ticks=346 switches=49 log_dropped=0
 STAT qp print_dropped=0
-CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=18958 cpu_pm=43 stack=512 peak=372
-STAT task name=Control prio=6 run_us=4712 cpu_pm=10 stack=576 peak=380
-CMD tasks FAIL reason=timeout
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=18965 cpu_pm=43 stack=512 peak=372
+STAT task name=Control prio=6 run_us=4726 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=34 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=95724 cpu_pm=217 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=3 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=15296 cpu_pm=34 stack=896 peak=528
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=661 stack=256 peak=72
+STAT os tick_hz=1000 ticks=432 switches=77 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=20636 cpu_pm=39 stack=512 peak=372
+STAT task name=Control prio=6 run_us=5560 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=28 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=166758 cpu_pm=316 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=2 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=28186 cpu_pm=53 stack=896 peak=528
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=552 stack=256 peak=72
+STAT os tick_hz=1000 ticks=518 switches=105 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=22300 cpu_pm=36 stack=512 peak=372
+STAT task name=Control prio=6 run_us=6390 cpu_pm=10 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=24 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=238174 cpu_pm=388 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=2 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=40842 cpu_pm=66 stack=896 peak=548
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=474 stack=256 peak=72
+STAT os tick_hz=1000 ticks=605 switches=133 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=23138 cpu_pm=33 stack=512 peak=372
+STAT task name=Control prio=6 run_us=6810 cpu_pm=9 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=21 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=309288 cpu_pm=442 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=2 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=53766 cpu_pm=76 stack=896 peak=548
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=416 stack=256 peak=72
+STAT os tick_hz=1000 ticks=690 switches=158 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=24809 cpu_pm=31 stack=512 peak=372
+STAT task name=Control prio=6 run_us=7645 cpu_pm=9 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=19 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=380544 cpu_pm=484 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=2 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=66710 cpu_pm=84 stack=896 peak=548
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=370 stack=256 peak=72
+STAT os tick_hz=1000 ticks=777 switches=187 log_dropped=0
+STAT qp print_dropped=0
+CMD tasks OK count=8STAT task name=Sensor prio=7 run_us=26472 cpu_pm=30 stack=512 peak=372
+STAT task name=Control prio=6 run_us=8432 cpu_pm=9 stack=576 peak=380
+STAT task name=Bus prio=5 run_us=15050 cpu_pm=17 stack=576 peak=352
+STAT task name=Uart prio=4 run_us=451950 cpu_pm=518 stack=384 peak=256
+STAT task name=Logger prio=2 run_us=1574 cpu_pm=1 stack=512 peak=164
+STAT task name=Capture prio=1 run_us=145 cpu_pm=0 stack=448 peak=112
+STAT task name=Console prio=3 run_us=79468 cpu_pm=91 stack=896 peak=556
+STAT task name=IDLE prio=0 run_us=291212 cpu_pm=333 stack=256 peak=72
+STAT os tick_hz=1000 ticks=863 switches=215 log_dropped=2
+STAT qp print_dropped=0
+CMD tasks OK count=8FATAL QP error module=qf_port id=130
+FATAL QP error module=qf_port id=630

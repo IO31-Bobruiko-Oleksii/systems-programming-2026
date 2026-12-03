@@ -76,6 +76,8 @@ static const QEvt      l_btnEdge = QEVT_INITIALIZER(BTN_EDGE_SIG);
 static const QEvt      l_rxNotify = QEVT_INITIALIZER(RX_NOTIFY_SIG);
 static volatile uint8_t l_btnPending;
 static volatile uint8_t l_rxPending;
+static volatile uint32_t l_rxSeq;
+static uint32_t        l_rxSeen;
 
 typedef struct {
     QActive    *ao;
@@ -135,8 +137,16 @@ void vApplicationGetIdleTaskMemory(StaticTask_t **tcb, StackType_t **stack, uint
 void vApplicationTickHook(void)
 {
     BaseType_t woken = pdFALSE;
+    uint32_t seq = l_rxSeq;
 
     QTIMEEVT_TICK_FROM_ISR(0U, &woken, (void *)0);
+    if (seq != l_rxSeen) {
+        l_rxSeen = seq;
+        if (l_rxPending == 0U) {
+            l_rxPending = 1U;
+            QACTIVE_POST_FROM_ISR(AO_Console, &l_rxNotify, &woken, (void *)0);
+        }
+    }
     portYIELD_FROM_ISR(woken);
 }
 
@@ -178,13 +188,7 @@ static void btn_notify(void)
 
 static void rx_notify(void)
 {
-    BaseType_t woken = pdFALSE;
-
-    if (l_rxPending == 0U) {
-        l_rxPending = 1U;
-        QACTIVE_POST_FROM_ISR(AO_Console, &l_rxNotify, &woken, (void *)0);
-    }
-    portYIELD_FROM_ISR(woken);
+    l_rxSeq++;
 }
 
 plat_status_t bsp_btn_start(void)
