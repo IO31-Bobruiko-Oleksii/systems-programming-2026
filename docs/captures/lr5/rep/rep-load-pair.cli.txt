@@ -1,0 +1,25 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+Heliostat boot OK
+QP up tick_hz=1000
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "QP up tick_hz=1000"
+ core_hz=12000000 active=7
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "active=7"
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] delay 300ms
+CMD load OK us=0 active=0
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "CMD load OK us=0 active=0"
+CMD load FAIL reason=range
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "CMD load FAIL reason=range"
+CMD load OK us=0 active=0
+[rep-load-pair: load, load 100 0, five times (the pair that went silent in qp-3b)] Expected text matched: "CMD load OK us=0 active=0"
+
+Timeout: simulation did not finish in 15000ms

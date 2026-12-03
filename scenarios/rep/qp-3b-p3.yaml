@@ -1,0 +1,147 @@
+name: 'qp-3b: Logger and Capture as active objects (log on/off/flus [pause 3ms before each command]'
+version: 1
+steps:
+  - wait-serial: 'QP up tick_hz=1000'
+  - wait-serial: 'active=7'
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 300ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Logger prio=2'
+  - wait-serial: 'STAT task name=Capture prio=1'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'CMD tasks OK count=8'
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - wait-serial: 'EVT stow t_us='
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "log\n"
+  - wait-serial: 'CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0'
+  - delay: 3ms
+  - write-serial: "log frob\n"
+  - wait-serial: 'CMD log FAIL reason=usage'
+  - delay: 3ms
+  - write-serial: "log on\n"
+  - wait-serial: 'CMD log OK on=1'
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - wait-serial: 'EVT stow t_us='
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush OK stored=1 blocks=0 us='
+  - delay: 3ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush OK stored=1 blocks=0 us=0'
+  - delay: 3ms
+  - write-serial: "log get 0\n"
+  - wait-serial: 'CMD log-get OK n=0 t_ms='
+  - wait-serial: 'ok=1'
+  - delay: 3ms
+  - write-serial: "log get 1\n"
+  - wait-serial: 'CMD log-get FAIL reason=range stored=1'
+  - delay: 3ms
+  - write-serial: "log\n"
+  - wait-serial: 'CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1'
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - wait-serial: 'EVT stow t_us='
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "inject bus 1\n"
+  - wait-serial: 'CMD inject OK target=bus count=1'
+  - delay: 3ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush FAIL status=3'
+  - delay: 3ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush OK stored=2 blocks=0 us='
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - wait-serial: 'EVT stow t_us='
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "inject bus 3\n"
+  - wait-serial: 'CMD inject OK target=bus count=3'
+  - delay: 3ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - delay: 3ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - delay: 3ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - wait-serial: 'EVT bus fault'
+  - delay: 3ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush FAIL status=3'
+  - wait-serial: 'EVT bus ok'
+  - delay: 3ms
+  - write-serial: "log flush\n"
+  - wait-serial: 'CMD log-flush OK stored=3 blocks=0 us='
+  - delay: 3ms
+  - write-serial: "log\n"
+  - wait-serial: 'CMD log OK on=1 seq=3 stored=3 blocks=0 dropped=0 errors=2 flushes=3'
+  - delay: 3ms
+  - write-serial: "log off\n"
+  - wait-serial: 'CMD log OK on=0'
+  - delay: 3ms
+  - write-serial: "load\n"
+  - wait-serial: 'CMD load OK us=0 active=0'
+  - delay: 3ms
+  - write-serial: "load 100 0\n"
+  - wait-serial: 'CMD load FAIL reason=range'
+  - delay: 3ms
+  - write-serial: "load 40 300\n"
+  - wait-serial: 'CMD load OK us=40 ms=300'
+  - delay: 3ms
+  - write-serial: "load\n"
+  - wait-serial: 'CMD load OK us=40 active=1'
+  - wait-serial: 'STAT load window_ms='
+  - wait-serial: 'EVT load done us=40 ms='
+  - delay: 30ms
+  - write-serial: "load\n"
+  - wait-serial: 'CMD load OK us=40 active=0'
+  - delay: 3ms
+  - write-serial: "load 100 3000\n"
+  - wait-serial: 'CMD load OK us=100 ms=3000'
+  - delay: 3ms
+  - write-serial: "time\n"
+  - wait-serial: 'CMD time FAIL reason=busy'
+  - delay: 3ms
+  - write-serial: "load 1 20\n"
+  - wait-serial: 'CMD load OK us=1 ms=20'
+  - wait-serial: 'EVT load done us=1 ms='
+  - delay: 30ms
+  - write-serial: "time\n"
+  - wait-serial: 'CMD time OK hz='
+  - wait-serial: 'backsteps=0'
+  - delay: 3ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'CMD tasks OK count=8'
+  - delay: 100ms

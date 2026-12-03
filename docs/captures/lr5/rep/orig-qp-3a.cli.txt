@@ -1,0 +1,82 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+Heliostat boot OK
+QP up tick_hz=1000
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "QP up tick_hz=1000"
+ core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST BEGIN version=1"
+SELFTEST adc OK raw=1025,2050,3074,4095
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST adc OK raw=1025,2050,3074,4095"
+SELFTEST spi OK
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST spi OK"
+SELFTEST sd OK type=V2HC sig=55AA
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST sd OK type=V2HC sig=55AA"
+SELFTEST servo1 OK pulse_us=1500
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST servo1 OK pulse_us=1500"
+SELFTEST servo2 OK pulse_us=1500
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST servo2 OK pulse_us=1500"
+SELFTEST END total=5 passed=5 failed=0
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] delay 300ms
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load"
+CMD adc OK raw=1025,2050,3074,4095
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD adc OK raw=1025,2050,3074,4095"
+CMD servo OK ch=1 angle=45 pulse_us=1250
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD servo OK ch=1 angle=45 pulse_us=1250"
+CMD track OK az=
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD track OK az="
+45 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=7 missed=0 errors=0
+CMD deadband OK value=50
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD deadband OK value=50"
+CMD zero OK az=90 tilt=90
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD zero OK az=90 tilt=90"
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+CMD selftest OK failed=0
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD selftest OK failed=0"
+CMD sd-init OK type=V2HC
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD sd-init OK type=V2HC"
+CMD sd-read OK block=0 sig=55AA
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD sd-read OK block=0 sig=55AA"
+ first16=00000000000000000000000000000000
+CMD sd-write FAIL reason=protected
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD sd-write FAIL reason=protected"
+CMD sd-write OK block=16000 us=
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD sd-write OK block=16000 us="
+12430
+CMD foo FAIL reason=unknown
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD foo FAIL reason=unknown"
+CMD ? FAIL reason=too-long
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD ? FAIL reason=too-long"
+CMD stow OK az=90 tilt=90
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD stow OK az=90 tilt=90"
+CMD resume OK
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD resume OK"
+EVT stow t_us=
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "EVT stow t_us="
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] delay 10ms
+523530 lat_us=295
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] delay 300ms
+CMD button OK edges=
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD button OK edges="
+100 accepted=1 ignored=99
+CMD resume OK
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "CMD resume OK"
+STAT name=loop n=0
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "STAT name=loop n=0"
+ min_us=0 avg_us=0 max_us=0
+STAT name=sense n=
+[qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults)] Expected text matched: "STAT name=sense n="
+116 min_us=483 avg_us=484 max_us=593
+CMD stats FAIL reason=timeout
+
+Timeout: simulation did not finish in 25000ms

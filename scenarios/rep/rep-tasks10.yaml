@@ -1,0 +1,64 @@
+name: 'rep-tasks10: tasks ten times in a row'
+version: 1
+steps:
+  - wait-serial: 'QP up tick_hz=1000'
+  - wait-serial: 'active=7'
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 300ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT mem ram='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'CMD tasks OK count=8'

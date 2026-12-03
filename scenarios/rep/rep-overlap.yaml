@@ -1,0 +1,46 @@
+name: 'rep-overlap: help and adc, the next command starts while the long reply is still going out'
+version: 1
+steps:
+  - wait-serial: 'QP up tick_hz=1000'
+  - wait-serial: 'active=7'
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 300ms
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help'
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT mem ram='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'CMD tasks OK count=8'

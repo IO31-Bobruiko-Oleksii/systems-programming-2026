@@ -1,0 +1,35 @@
+name: 'rep-resume-stats: resume then stats, three times, no button'
+version: 1
+steps:
+  - wait-serial: 'QP up tick_hz=1000'
+  - wait-serial: 'active=7'
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 300ms
+  - write-serial: "resume\n"
+  - wait-serial: 'CMD resume OK'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT name=sense n='
+  - wait-serial: 'STAT name=track n='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "resume\n"
+  - wait-serial: 'CMD resume OK'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT name=sense n='
+  - wait-serial: 'STAT name=track n='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "resume\n"
+  - wait-serial: 'CMD resume OK'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT name=sense n='
+  - wait-serial: 'STAT name=track n='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT mem ram='
+  - wait-serial: 'CMD stats OK'
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'CMD tasks OK count=8'
