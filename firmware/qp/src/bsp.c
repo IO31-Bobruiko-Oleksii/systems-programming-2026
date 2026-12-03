@@ -160,8 +160,12 @@ void bsp_trace_switched_in(void)
     }
 }
 
+void qp_pmprobe(void);
+void qp_pmprobe_tick(void);
+
 void qp_systick(void)
 {
+    qp_pmprobe_tick();
     if (xTaskGetSchedulerState() != taskSCHEDULER_NOT_STARTED) {
         xPortSysTickHandler();
     }
@@ -380,6 +384,9 @@ void qp_start(void)
     char buf[64];
     int n;
 
+    qp_pmprobe();
+    for (;;) {
+    }
 #ifdef QP_SDPROBE
     qp_sdprobe();
 #endif

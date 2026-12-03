@@ -1,0 +1,726 @@
+name: 'pmprobe: does the Wokwi core take an interrupt while PRIMASK is set (UART RX, button, SysTick)'
+version: 1
+steps:
+  - wait-serial: 'PMPROBE BEGIN'
+  - delay: 50ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - write-serial: "\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+  - delay: 8ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 4ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 20ms
+  - wait-serial: 'PMPROBE DONE'

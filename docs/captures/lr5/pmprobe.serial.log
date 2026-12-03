@@ -1,0 +1,7 @@
+Heliostat boot OK
+PMPROBE BEGIN core_hz=12000000
+PMPROBE main windows=1706 usart_cb=6000 usart_cb_in_masked=4476 usart_cb_pm1=5589
+PMPROBE main usart_hit=161 usart_pm_cleared=0 tick_hit=1706 tick_pm_cleared=0
+PMPROBE main exti_hit=157 exti_pm_cleared=0
+PMPROBE in_systick windows=4001 usart_hit=561 usart_pm_cleared=0
+PMPROBE DONE
