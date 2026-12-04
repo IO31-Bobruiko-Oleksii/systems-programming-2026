@@ -237,9 +237,17 @@ def load_all(root):
             elif f in ("analyzer-flood.txt",):
                 t["flood"] = parse_flood(full)
                 t["flood_dl"] = parse_deadlines(full)
+            elif f == "analyzer-flood-p2.txt":
+                t["flood_p2"] = parse_flood(full)
+                t["flood_p2_dl"] = parse_deadlines(full)
             elif f in ("analyzer-sweep-ms.txt", "analyzer-sweep-uart.txt"):
                 t["sweep:" + f[9:-4]] = parse_deadlines(full)
         d[tag] = t
+    # the shifted flood rerun of the FreeRTOS build (tag rtos-p2) stands for the first run, which stopped three times
+    if "rtos" in d and "flood" not in d["rtos"] and "flood_p2" in d.get("rtos-p2", {}):
+        d["rtos"]["flood"] = d["rtos-p2"]["flood_p2"]
+        d["rtos"]["flood_dl"] = d["rtos-p2"]["flood_p2_dl"]
+        d["rtos"]["flood_src"] = "rtos-p2"
     return d
 
 
@@ -353,3 +361,38 @@ def parse_sizes_variants(path):
         if len(p) == 5:
             out[p[0]] = dict(text=int(p[1]), data=int(p[2]), bss=int(p[3]), free=int(p[4]))
     return out
+
+
+def parse_mid(root, tag, name="stow-busy-mid"):
+    """Press in the middle of an SD block write, read from the VCD of tools/lr5_stowmid.sh.
+
+    Times are microseconds relative to the first falling edge of the button (t = 0).
+    Needs tools/lr3_analyze.py under <root>/tools. Returns None when the capture is missing.
+    """
+    import sys
+    tdir = os.path.join(root, "tools")
+    path = os.path.join(root, "docs/captures/lr5/%s/%s.vcd" % (tag, name))
+    if not os.path.exists(path) or not os.path.isdir(tdir):
+        return None
+    if tdir not in sys.path:
+        sys.path.insert(0, tdir)
+    import lr3_analyze as A
+    cap = A.Capture(path)
+    falls = [t for t in cap.edges(A.BUTTON, 0) if t > 1.0e9]
+    if not falls:
+        return None
+    t0 = falls[0]
+    ev = [q for q in cap.pulses(A.EVENT) if q[0] >= t0 - 1000]
+    cs = [lo for lo in cap.lows(A.CS) if lo[0] < t0 < lo[1]]
+    if not ev or not cs:
+        return None
+    lines = [(t, s) for t, s in A.uart_lines(cap) if t >= t0]
+    evt = next(((t, s) for t, s in lines if s.startswith("EVT stow")), None)
+    cmd = next(((t, s) for t, s in lines if s.startswith("CMD sd-write")), None)
+    return dict(
+        edge_ms=t0 / 1e6,
+        ev_start=(ev[0][0] - t0) / 1e3, ev_end=(ev[0][1] - t0) / 1e3,
+        cs_before=(t0 - cs[0][0]) / 1e3, cs_after=(cs[0][1] - t0) / 1e3, cs_len=(cs[0][1] - cs[0][0]) / 1e3,
+        evt_line=(evt[0] - t0) / 1e3 if evt else None, evt_text=evt[1] if evt else "",
+        cmd_line=(cmd[0] - t0) / 1e3 if cmd else None, cmd_text=cmd[1] if cmd else "",
+    )

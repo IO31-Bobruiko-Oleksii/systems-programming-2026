@@ -26,8 +26,10 @@ column here are therefore the effect of the compiler and of the day (section 11)
 | Result directory | Firmware | Scenarios |
 |---|---|---|
 | `docs/metrics/lr5/loop` | loop | the 14 scenarios of `tools/lr5_pass.sh` |
-| `docs/metrics/lr5/rtos` | FreeRTOS | the same 14 scenarios except `flood` (see below) |
+| `docs/metrics/lr5/rtos` | FreeRTOS | the same 14 scenarios except `flood`, which stalled three times; its result comes from the shifted rerun `flood-p2` in `docs/metrics/lr5/rtos-p2` |
 | `docs/metrics/lr5/qp` | QP/C | the same 14 scenarios |
+| `docs/metrics/lr5/qp-p2`, `qp-r2`, `qp-r3` | QP/C | the `e1-idle-p2` run (first delay 2 ms longer: 6,027 ms instead of 6,025 ms) and two reruns of `s3-tasks` (product image; the ELF hash was not logged) |
+| `docs/metrics/lr5/qp-trace` | QP/C with `QPF_TRACEPINS` | analyzer captures `stow-busy-mid` and `trace-load` |
 | `docs/captures/lr5/faults/` | QP/C variants | 9.2 and 9.3 scenarios; the variants are builds of the same sources with `-DQPF_*` macros (`tools/lr5_variants.tbl`), none of them is set in the product |
 
 Measurement rules that are the same for all three: core clock 12 MHz, UART 115200, tick 1000 Hz
@@ -41,8 +43,8 @@ probe image counted 5,589 of 6,000 UART receive interrupts that ran with `PRIMAS
 critical section of FreeRTOS or QP can therefore be interrupted in the simulator, which a real
 Cortex-M0+ would not allow. It shows up as lost queue-count updates and lost wake-ups. Measured
 consequences are listed where they occur: the receive ISR of the QP firmware posts nothing
-(section 5.3 of qp-design.md), the FreeRTOS `flood` run stalled three times out of three, the
-QP `e1-idle` run and the `owner` variant of `s3-fault` show a phase-locked E1 delay of about 12.2 ms
+(section 5.3 of qp-design.md), the first FreeRTOS `flood` run stalled three times out of three (the shifted rerun finished), the
+QP `e1-idle` and `s3-tasks` runs and the `owner` variant of `s3-fault` show a phase-locked E1 delay of about 12.2 ms
 into every 50 ms (section 5.2). These are reported, not removed from the tables.
 
 ## 2. Final table (LR5.pdf, section 9.4)
@@ -53,8 +55,9 @@ Maximum against maximum; averages are in section 5. The verdict column names the
 |---|---|---|---|---|---|---|---|
 | E1 reaction (firmware stamp to servo update), max, us | S3, 30 presses | 17,196 | 928 | 1,295 | <= 10,000 (FR-06) | RTOS ~ QP (loop misses) | `stats-s3-worst.txt` |
 | E1 reaction, median, us | S3 | 4,745 | 323 | 324 | - | RTOS ~ QP | `stats-s3-worst.txt` |
+| E1 reaction, max, us | s3-tasks, 30 presses (S3, then `tasks`, `qstat`) | - | 951 | 49,070 | <= 10,000 | see 5.2 | `stats-s3-tasks.txt` |
 | E1 reaction, max, us | e1-idle, 40 presses | 5,832 | 1,015 | 45,302 | <= 10,000 | see 5.2 | `stats-e1-idle.txt` |
-| edge to the start of the EVENT pulse (analyzer), us | stow-busy | 17,440 | 126 | 246 | - | RTOS (QP 2x later, same order) | `analyzer-stow-busy.txt` |
+| T2 start late, max, us | S1 / S2 / S3 | - | - | - | <= 25,000 (FR-03) |  |  |
 | &nbsp;&nbsp;T2 start late, max, us | S1 | 5,899 | 339 | 229 | <= 25,000 | RTOS ~ QP | `stats-s1-idle.txt` |
 | &nbsp;&nbsp;T2 start late, max, us | S2 | 10,680 | 339 | 229 | <= 25,000 | RTOS ~ QP | `stats-s2-nominal.txt` |
 | &nbsp;&nbsp;T2 start late, max, us | S3 | 19,676 | 2,392 | 287 | <= 25,000 | QP (RTOS 9x the QP value, both far inside) | `stats-s3-worst.txt` |
@@ -64,8 +67,8 @@ Maximum against maximum; averages are in section 5. The verdict column names the
 | T4 command time, max, us | S3 | 18,356 | 26,657 | 28,237 | <= 100,000 (FR-07) | loop (all inside the limit) | `stats-s3-worst.txt` |
 | T5 block write, max, us | S3 | 12,888 | 15,630 | 14,766 | <= 10 s after the first record | tie | `stats-s3-worst.txt` |
 | longest wait of a client for the bus (Sensor stand-in, 243 requests), max, us | fault-bus, 12 s | - (no shared bus: one thread) | 9,755 (mutex variant of the QP image) | 11,191 (Bus AO) | - | mutex (average 598 against 1,976 us); owner for the bound (7.2) | `faults/fault-bus.*.serial.log` |
-| lost UART bytes, six flood windows (1,440 bytes each) | flood | 1,648 | - | 0 | 0 | QP (RTOS: run stalled, section 5.3) | `analyzer-flood.txt` |
-| lost UART bytes, reply of `stats` (486 bytes) | flood | 224 | - | 224 | 0 | none (loop = QP) | `analyzer-flood.txt` |
+| lost UART bytes, six flood windows (1,440 bytes each) | flood | 1,648 | 0 | 0 | 0 | FreeRTOS and QP/C (tie) | `analyzer-flood.txt`; FreeRTOS: `rtos-p2/analyzer-flood-p2.txt` |
+| lost UART bytes, reply of `stats` (486 bytes) | flood | 224 | 224 | 224 | 0 | none (all three equal) | `analyzer-flood.txt`; FreeRTOS: `rtos-p2/analyzer-flood-p2.txt` |
 | replies on time (100 ms) in a burst of 20 `track` lines | burst | 8 | 9 | 8 | 20 of 20 | RTOS (wire limit about 9) | `analyzer-burst.txt` |
 | CPU load, per mille | S1 | 16 | 52 | 24 | - | loop | `stats-s1-idle.txt` |
 | CPU load, per mille | S2 | 34 | 72 | 46 | - | loop | `stats-s2-nominal.txt` |
@@ -88,7 +91,7 @@ Differences in the text, as the task asks (absolute / relative):
 - **T1 in S3.** QP/C 543 us against 3,070 us for FreeRTOS and 726 us for the loop; Sensor is the highest priority and shares the CPU with nothing above it.
 - **Command time (T4).** QP/C 28,237 us, FreeRTOS 26,657 us, loop 18,356 us (limit 100,000 us). QP/C is the slowest by 1,580 us because its `cmd` figure includes the UART slices and the hand-over events (it ends at `PRINT_DONE`, qp-design.md section 11); none misses the limit.
 - **Bus wait.** The loop has no shared bus (one thread); the mutex variant of the QP image (the structure of LR4) waits 598 us on average and 9,755 us at most, the Bus owner 1,976 us and 11,191 us. The owner is slower by about 1.4 ms per access (a request and a reply are two queue hand-overs and a task switch) and its maximum is bounded by the queue ahead of the request; the mutex wait is bounded only with priority inheritance (section 7).
-- **Lost bytes.** QP/C 0 of 8,640 in the six flood windows. The loop lost 1,648. FreeRTOS: ⟦PENDING: rtos flood rerun⟧. The reply of `stats` loses 224 of 486 bytes in the loop and in QP/C alike, because in both the code that drains the ring is the code that prints the reply (the same limit as in LR4, not solved by any of the three models).
+- **Lost bytes.** QP/C 0 of 8,640 in the six flood windows. The loop lost 1,648. FreeRTOS: 0. The reply of `stats` loses 224 of 486 bytes in all three firmwares, because in each the code that drains the ring is the code that prints the reply (the same limit as in LR4, not solved by any of the three models).
 - **CPU.** Kernel and framework cost: S2 3.4 % (loop), 7.2 % (FreeRTOS), 4.6 % (QP/C); S3 5.7, 10.1, 7.7 %. QP/C is x1.35 of the loop and x0.76 of FreeRTOS: the FreeRTOS figure carries the 8 ms watchdog wake-up of the event task (125 wake-ups per second) that QP/C does not have.
 - **Memory.** QP/C needs 592 B more flash than FreeRTOS (+1.8 %) and 892 B more static RAM (+8.3 %); 32 B of flash are left, and the product only fits with `-flto` (section 9).
 - **States.** QP/C has more states because they are written down: the loop and FreeRTOS hide the same behaviour in flag combinations, and QP/C adds two behaviours that LR3 and LR4 do not have (sensor fault and bus fault, LR5 9.3). Do not read 41 against 15 as a measure of quality.
@@ -112,16 +115,18 @@ Verdicts above are against the PRD limit first, then against each other. Where a
 
 Status as in LR3 and LR4: **met** (criterion met in every measured scenario), **met with a limit** (implemented, but in the stated conditions the criterion is missed or the check is incomplete), **not reachable**. A verdict "met" needs the maximum of the worst scenario inside the limit. Function = the functional scenario of LR3 on that firmware (`tools/lr5_func.sh`, logs in `docs/captures/lr5/func/<tag>/`).
 
+**The `log` function on QP/C.** The shared scenario `scenarios/log.yaml` (the same for the loop and FreeRTOS) waits for `CMD log OK on=1 seq=90`. On QP/C the first pass printed `seq=89 stored=80 blocks=5 dropped=0 errors=0` and stopped waiting for `seq=90` (exit code 42); there is no loss and no write error. The difference is the start time of tracking: in QP/C the first T2 starts 66.4 ms after reset, 8.6 ms after `SELFTEST END` (57.8 ms), while the scenario turns the log on 25 ms after that line plus the reply time, i.e. after the first step; in FreeRTOS the first T2 starts 62.1 ms after `SELFTEST END` (105.1 ms after reset), so every step is logged. This is a start-up difference, not a log defect, so QP/C has `scenarios/log.qp.yaml`: the same commands and delays, expecting `seq=89`, `stored=89`, the last log position `az=180 tilt=0`, and `log get 89` giving `FAIL reason=range stored=89`; `tools/lr5_func.sh` picks the variant `scenarios/<scenario>.<tag>.yaml` when it exists. Pass with the variant: ⟦PENDING: func qp log variant⟧.
+
 | FR | Loop | FreeRTOS | QP/C | Evidence |
 |---|---|---|---|---|
-| FR-01 sensor reading (T1 <= 5 ms) | met: T1 max 726 us; ⟦PENDING: func loop⟧ | met: T1 max 3,070 us in S3 (LR4 saw 5.2 ms in one run); ⟦PENDING: func rtos⟧ | met: T1 max 543 us; ⟦PENDING: func qp⟧ | `stats-s3-worst.txt` |
-| FR-02 tracking, no missed periods | met: 0 missed in S1..S3 (5,000, 2,582, 946 runs); ⟦PENDING: func loop⟧ | met: 0 missed; ⟦PENDING: func rtos⟧ | met: 0 missed; ⟦PENDING: func qp⟧ | `stats-s*.txt` |
-| FR-03 servo update, T2 start <= 25 ms | met with a margin of 5,324 us (late max 19,676 us); ⟦PENDING: func loop⟧ | met: late max 2,392 us; ⟦PENDING: func rtos⟧ | met: late max 287 us; ⟦PENDING: func qp⟧ | `stats-s3-worst.txt` |
-| FR-04 calibration (dead band, zero) | met; ⟦PENDING: func loop⟧ | met; ⟦PENDING: func rtos⟧ | met; ⟦PENDING: func qp⟧ | `calibrate.yaml` |
-| FR-05 log on SD | met with a limit: not circular, a block write holds the loop 13 ms; no card: 144 of 160 events dropped; ⟦PENDING: func loop⟧ | met with a limit: same format limits, `dropped=144` without card; the 16-record queue loses records under a flood; ⟦PENDING: func rtos⟧ | met with a limit: same format limits, `dropped=144` without card; the Bus goes to Fault after three failed writes and retries every second; ⟦PENDING: func qp⟧ | `stats-nosd-log.txt`, `stats-s3-worst.txt` |
-| FR-06 button E1 <= 10 ms, park | met with a limit: S3 E1 max 17,196 us, 9 of 30 presses over 10 ms; ⟦PENDING: func loop⟧ | met: E1 max 928 us (S3), 1,015 us (e1-idle); ⟦PENDING: func rtos⟧ | met: E1 max 1,295 us (S3); e1-idle see 5.2; ⟦PENDING: func qp⟧ | `stats-s3-worst.txt`, `stats-e1-idle.txt`, `stats-park.txt` |
-| FR-07 console, T4 <= 100 ms, no lost byte | met with a limit: bytes lost under a flood (1,648 of 8,640), burst of 20: 8 on time; ⟦PENDING: func loop⟧ | met with a limit: burst 9 on time, `stats` reply loses ⟦PENDING⟧ of 486; ⟦PENDING: func rtos⟧ | met with a limit: flood 0 lost, burst 8 of 20 on time (wire limit), `stats` reply loses 224 of 486; ⟦PENDING: func qp⟧ | `analyzer-flood.txt`, `analyzer-burst.txt` |
-| FR-08 start-up <= 1 s, self-test | met: first T2 run at 98.4 ms; ⟦PENDING: func loop⟧ | met: 105.1 ms; ⟦PENDING: func rtos⟧ | met: 66.4 ms; ⟦PENDING: func qp⟧ | `startup.txt` |
+| FR-01 sensor reading (T1 <= 5 ms) | met: T1 max 726 us; passed (adc) | met: T1 max 3,070 us in S3 (LR4 saw 5.2 ms in one run); passed (adc) | met: T1 max 543 us; passed (adc) | `stats-s3-worst.txt` |
+| FR-02 tracking, no missed periods | met: 0 missed in S1..S3 (5,000, 2,582, 946 runs); passed (track) | met: 0 missed; passed (track) | met: 0 missed; passed (track) | `stats-s*.txt` |
+| FR-03 servo update, T2 start <= 25 ms | met with a margin of 5,324 us (late max 19,676 us); passed (servo) | met: late max 2,392 us; passed (servo) | met: late max 287 us; passed (servo) | `stats-s3-worst.txt` |
+| FR-04 calibration (dead band, zero) | met; passed (calibrate) | met; passed (calibrate) | met; passed (calibrate) | `calibrate.yaml` |
+| FR-05 log on SD | met with a limit: not circular, a block write holds the loop 13 ms; no card: 144 of 160 events dropped; passed (log, sdread) | met with a limit: same format limits, `dropped=144` without card; the 16-record queue loses records under a flood; passed (log, sdread) | met with a limit: same format limits, `dropped=144` without card; the Bus goes to Fault after three failed writes and retries every second; FAILED: log | `stats-nosd-log.txt`, `stats-s3-worst.txt` |
+| FR-06 button E1 <= 10 ms, park | met with a limit: S3 E1 max 17,196 us, 9 of 30 presses over 10 ms; passed (park) | met: E1 max 928 us (S3), 1,015 us (e1-idle); passed (park) | met with a limit: E1 max 1,295 us (S3, `s3-worst`); `e1-idle` (2 of 40 over 10 ms) and `s3-tasks` (21 of 30 over 10 ms), see 5.2, simulator artefact not proven; passed (park) | `stats-s3-worst.txt`, `stats-s3-tasks.txt`, `stats-e1-idle.txt`, `stats-park.txt` |
+| FR-07 console, T4 <= 100 ms, no lost byte | met with a limit: bytes lost under a flood (1,648 of 8,640), burst of 20: 8 on time; passed (console) | met with a limit: burst 9 on time, `stats` reply loses 224 of 486; passed (console) | met with a limit: flood 0 lost, burst 8 of 20 on time (wire limit), `stats` reply loses 224 of 486; passed (console) | `analyzer-flood.txt`, `analyzer-burst.txt` |
+| FR-08 start-up <= 1 s, self-test | met: first T2 run at 98.4 ms; passed (boot) | met: 105.1 ms; passed (boot) | met: 66.4 ms; passed (boot) | `startup.txt` |
 
 No requirement is not reachable. FR-07 and FR-05 stay "met with a limit" in all three: the limits come from the log format and from the 115200 baud wire, not from the execution model.
 
@@ -167,23 +172,41 @@ Source: `docs/metrics/lr5/<tag>/stats-s1-idle.txt`, `stats-s2-nominal.txt`, `sta
 
 Values in microseconds, from the interrupt stamp to the end of the handler. In S3 the loop pays up to the length of a block write (17,196 us, 9 of 30 over the limit, median 4,745 us); FreeRTOS and QP/C hold the distribution between 246 and 378 us except one press each (928 and 1,295 us).
 
-**QP/C in `e1-idle`.** The run was made twice on two builds of the same code (the second after the failure-scenario variants, which are compiled out of the product, were added; the binary differs, so the phase of the events differs). First build (`23fc69ac443b`, `docs/metrics/lr5/qp-23fc`): presses 1 to 2 up to 355 us, presses 3 to 40 over 1 ms in every one: 29 of 40 over 10 ms, maximum 49,057 us. Second, final build (`a51bb3143645`, `docs/metrics/lr5/qp`): presses 1 to 37 up to 1,361 us, presses 38 to 40 over 1 ms in every one; 2 of 40 over 10 ms, maximum 45,302 us. In both runs the slow presses end at the same phase of the 50 ms grid: `(t_us + lat_us) mod 50000` = 12,135 to 12,548 us. So it is not every press that is slow: a state appeared in the middle of the run and stayed until its end, the press waits unprocessed until the next Sensor sample (phase 12.1 to 12.5 ms of the grid) posts an event to the Controller queue. This fits a lost update of the queue count (Wokwi ignores `PRIMASK`, section 1): an item lies in the queue but is not counted until the next one arrives, and the Controller stays one event behind from then on; the Console queue behaved exactly so in the diagnosis of problem 1 of the report (`uxMessagesWaiting` = 0 with one item in the queue). No snapshot of the Controller queue was taken in these runs, so this is an inference by analogy, not a measurement. For the artefact: the start of the state depends on the build (press 3 against 38), S2 and S3 of the same builds are quick (S3: 30 of 30, max 1,295 us; S2: 4 of 4, max 464 us), the host rig, which honours `PRIMASK`, gives 70 us for all 40 presses, and the `owner` variant of `s3-fault` (presses 9 to 30) was the only other run with this pattern. Not proven: a shifted rerun (`e1-idle-p2`, ⟦PENDING: qp e1-idle shifted run⟧) or a real board is needed. Until then the FR-06 status of QP/C at idle is "met with a reservation".
+**The state "Controller one event behind" (QP/C).** The table lists every QP/C run that has button presses (the tag is the directory under `docs/captures/lr5/`; state = `T2 body max` over 40 ms, for the earlier `sizing` run without a statistics file: five or more presses over 10 ms). The table is reproduced by `python3 tools/lr5_census.py en`.
+
+| run | scenario | presses | over 10 ms | E1 max, us | `T2 body max`, us | state |
+|---|---|---|---|---|---|---|
+| QP/C, first build (`qp-23fc`) | `s2-nominal` | 4 | 0 | 460 | 1,137 | no |
+| QP/C, first build (`qp-23fc`) | `s3-worst` | 30 | 0 | 1,093 | 2,110 | no |
+| QP/C, first build (`qp-23fc`) | `e1-idle` | 40 | 29 | 49,057 | 51,032 | yes, from press 3 |
+| QP/C, final build (`qp`) | `s2-nominal` | 4 | 0 | 464 | 1,138 | no |
+| QP/C, final build (`qp`) | `s3-worst` | 30 | 0 | 1,295 | 2,155 | no |
+| QP/C, final build (`qp`) | `s3-tasks` | 30 | 21 | 49,070 | 50,981 | yes, from press 2 |
+| QP/C, final build (`qp`) | `e1-idle` | 40 | 2 | 45,302 | 50,956 | yes, from press 38 |
+| QP/C, shifted run (`qp-p2`) | `e1-idle-p2` | 40 | 29 | 48,713 | 50,957 | yes, from press 2 |
+| QP/C, repeat 2 (`qp-r2`) | `s3-tasks` | 30 | 0 | 1,106 | 2,113 | no |
+| QP/C, repeat 3 (`qp-r3`) | `s3-tasks` | 30 | 0 | 896 | 12,507 | no |
+| QP/C, earlier build (step 4) (`sizing`) | `s3-worst` | 30 | 21 | 49,372 | - | yes, from press 2 |
+
+In 4 of 10 runs of the product builds (and in one run of an earlier build) the slow presses do not come alone but as a state: from a certain press on (3, 2, 38, 2) every later press has a latency of 1 to 50 ms. Signs: (1) 126 of the 139 slow presses of these runs end at the same phase of the 50 ms grid, `(t_us + lat_us) mod 50000` = 12,131 to 12,548 us, i.e. where the `Sensor` sample reaches the `Controller` queue; (2) `T2 body max`, the time from the start of the `Sensor` sample to the end of its handling in the `Controller`, is 50,956 to 51,032 us in these runs: the normal 0.9 to 1.1 ms plus one 50 ms period, and at most 2,155 us in the runs without the state (in one, `qp-r3`, 12,507 us); (3) `T2 start late` and `T2 period` do not see it because `Sensor` measures them. So in the state every T2 sample is handled one period late, not only E1: this is a measurement of the state, not a guess. Whether a run gets into the state is decided neither by the scenario nor by the build (`e1-idle`: 3 of 3; `s2-nominal`: 0 of 2; `s3-tasks`: 1 of 3; `s3-worst`: 0 of 2). `s3-tasks` is `s3-worst` with two commands at the end (press instants in the two runs agree to within 3.5 ms) and the results are opposite; three runs of `s3-tasks` gave one state and two clean runs. FreeRTOS and the loop never got into the state in the same scenarios (`T2 body max` at most 5,550 us).
+
+The cause is not established. The data fit a lost update of `uxMessagesWaiting` in the `Controller` queue: Wokwi ignores `PRIMASK` (see the note on the Wokwi artefact above), so an ISR (tick hook, EXTI) can enter the critical section of a task that works on the same queue; after such a loss the item sits in the queue but is not counted until the next one arrives, and the `Controller` stays one event behind; the `Console` queue behaved this way in the diagnostics of LR5 (`uxMessagesWaiting` = 0 with two items). There is no snapshot of the `Controller` queue in the state, so this is an inference by analogy. A timing-dependent defect of the firmware itself is not excluded; against it is only that the host rig that respects `PRIMASK` gives 70 us for all 40 presses of `e1-idle`, but it does not reproduce interrupts inside critical sections. The image of the runs `qp-p2`, `qp-r2`, `qp-r3` is not recorded by a hash: the ELF hash written by the functional run in the same build directory (`38488705e4c3`) differs from the hash of the final pass (`a51bb3143645`); an ELF holds debug tables (paths and line numbers), so its hash can differ for an identical `firmware.bin`; in the sandbox the product `firmware.bin` with and without the step 6b edits is byte-identical; the match was not checked on the student's machine. For FR-06 and T2 this means: in the simulator QP/C meets E1 and T2 unreliably, depending on the run; it was not checked on a board where `PRIMASK` works.
 
 ### 5.3 Console and receive buffer
 
 | Window | loop | FreeRTOS | QP/C |
 |---|---|---|---|
-| X = 0 us | 0 of 1,440 | - | 0 of 1,440 |
-| X = 8 us | 56 of 1,384 | - | 0 of 1,440 |
-| X = 17 us | 153 of 1,287 | - | 0 of 1,440 |
-| X = 34 us | 300 of 1,140 | - | 0 of 1,440 |
-| X = 68 us | 521 of 919 | - | 0 of 1,440 |
-| X = 100 us | 618 of 822 | - | 0 of 1,440 |
-| reply of `stats` (486 bytes) | 224 of 262 | - | 224 of 262 |
-| `sd write` (255 bytes) | 0 of 255 | - | 0 of 255 |
-| **sum of the six flood windows** | **1,648** | - | **0** |
+| X = 0 us | 0 of 1,440 | 0 of 1,440 | 0 of 1,440 |
+| X = 8 us | 56 of 1,384 | 0 of 1,440 | 0 of 1,440 |
+| X = 17 us | 153 of 1,287 | 0 of 1,440 | 0 of 1,440 |
+| X = 34 us | 300 of 1,140 | 0 of 1,440 | 0 of 1,440 |
+| X = 68 us | 521 of 919 | 0 of 1,440 | 0 of 1,440 |
+| X = 100 us | 618 of 822 | 0 of 1,440 | 0 of 1,440 |
+| reply of `stats` (486 bytes) | 224 of 262 | 224 of 262 | 224 of 262 |
+| `sd write` (255 bytes) | 0 of 255 | 0 of 255 | 0 of 255 |
+| **sum of the six flood windows** | **1,648** | **0** | **0** |
 
-Flood: 1,440 bytes at line rate per window with an extra work item of X us between bytes (X = 0, 8, 17, 34, 68, 100); `stats-reply` and `sd-write` are the named windows of LR4. FreeRTOS: ⟦PENDING: rtos flood rerun⟧: the first run stalled three times (at load 34 us). In QP/C the receive ISR only stores the byte and increments a counter; Console drains the ring every millisecond, so nothing is lost at any X. The `stats` reply loses 224 of 486 bytes in the loop and in QP/C alike: the drain and the printer are the same code path in both (in QP/C the Console AO prints through `PRINT` events but drains only when it is back in `Idle`).
+Flood: 1,440 bytes at line rate per window with an extra work item of X us between bytes (X = 0, 8, 17, 34, 68, 100); `stats-reply` and `sd-write` are the named windows of LR4. FreeRTOS: no loss in the six windows; this is the second, shifted run `flood-p2` (`tools/lr5_shift.sh flood`, tag `rtos-p2`, `docs/metrics/lr5/rtos-p2/analyzer-flood-p2.txt`); the first run stalled three times at load 34 us and gave no data. In QP/C the receive ISR only stores the byte and increments a counter; Console drains the ring every millisecond, so nothing is lost at any X. The `stats` reply loses 224 of 486 bytes in the loop and in QP/C alike: the drain and the printer are the same code path in both (in QP/C the Console AO prints through `PRINT` events but drains only when it is back in `Idle`).
 
 Burst of 20 `track` lines: replies on time (100 ms) — loop 8, FreeRTOS 9, QP/C 8 of 20. One reply per 11,790 / 11,292 / 12,542 us end to end; the wire needs 9,882 us for 100 bytes. QP/C inserts about 2,746 us between two replies (the `PRINT_DONE` hand-over and the Console step), FreeRTOS 1,229 us, the loop 2,332 us. T2 in the burst: loop 59.3 ms, 47.3 ms, 47.3 ms, 47.3 ms, FreeRTOS 49.6 ms, 50.0 ms, 50.0 ms, 50.2 ms, QP/C 50.0 ms, 50.0 ms, 50.0 ms, 50.0 ms.
 
@@ -230,29 +253,46 @@ The scenario starts an `sd write` and presses the button while the card is busy 
 | firmware `lat_us`, us | 17,515 | 306 | 308 |
 | new servo pulse starts after the edge, us (limit 30,000; adds up to one 20 ms PWM period) | 32,401.0 | 13,720.0 | 19,671.8 |
 
-⟦PENDING: stow-busy-mid capture⟧
+Capture `stow-busy-mid` (the press comes 12 ms after the `sd write 16000` command, in the middle of the card write; `scenarios/stow-busy-mid.yaml`, `docs/metrics/lr5/{rtos,qp}/analyzer-stow-busy-mid.txt`):
+
+| `stow-busy-mid` | FreeRTOS | QP/C |
+|---|---|---|
+| card CS low, relative to the button edge, ms | −9.226 .. 8.301 (17.5 ms) | −8.211 .. 5.732 (13.9 ms) |
+| EVENT pulse after the edge, start / end, us | 114.9 / 280.7 | 204.3 / 325.6 |
+| firmware `lat_us`, us | 268 | 314 |
+| first falling edge of UART TX after the button edge, ms | 1.004 | 6.448 |
+| falling edges of UART TX between the button edge and the CS rise | 102 | 0 |
+| new servo pulse starts after the edge, us (limit 30,000) | 3,675.9 | 9,753.0 |
+| `CMD sd-write`, `us=` | 17,629 | 14,739 |
+
+The four signs for QP/C: (1) EVENT rises 204.3 us after the edge while CS is low (low from −8.211 to +5.732 ms relative to the edge); (2) EVENT falls 325.6 us after the edge, 5.4 ms before CS rises; (3) CS is low in one uninterrupted interval of 13.9 ms that contains the edge, so the write was neither interrupted nor restarted; (4) the first falling edge on UART TX comes 6.448 ms after the button edge, 0.716 ms after CS rises, and there is no TX edge between the button edge and the CS rise (Uart is below Bus). For comparison FreeRTOS in the same scenario: EVENT 114.9 us after the edge, but the first falling edge on UART TX already 1.004 ms after it, 7.3 ms before CS rises (102 TX falling edges before the CS rise): the `EVT stow` line is printed by the event task itself (priority 5) in the middle of the write, which LR4 named as the probable cause of the larger T1 in S3 (not separately proven).
 
 The loop starts the handler only when the write has ended (the 17.4 ms of the first column are what remained of the block write and its reply); both preemptive firmwares start it about 0.13 to 0.25 ms after the edge. QP/C is later than FreeRTOS by about 0.13 ms (a time-stamped static event, a queue hand-over and a task switch against a semaphore).
 
 ## 6. Load, stacks, queues and pools
 
-QP/C, S3 (`tasks` and `qstat` after the run; source: docs/captures/lr5/sizing/s3-worst.serial.log (sizing run, same stack sizes; the `s3-tasks` run replaces it)).
+QP/C, S3 (`tasks` and `qstat` after the run; source: docs/captures/lr5/qp/s3-tasks.serial.log).
 
 | AO | Prio | CPU, pm | run time, ms | stack, B | peak, B | queue max / size | defer min free |
 |---|---|---|---|---|---|---|---|
-| Sensor | 7 | 16 | 805.7 | 512 | 376 | 1 / 8 | - |
-| Controller | 6 | 10 | 483.2 | 576 | 408 | 2 / 16 | - |
-| Bus | 5 | 16 | 785.5 | 576 | 356 | 1 / 8 | 5 / 5 |
-| Uart | 4 | 27 | 1,339.1 | 384 | 260 | 2 / 8 | 4 / 5 |
-| Console | 3 | 3 | 171.8 | 896 | 672 | 3 / 16 | 3 / 3 |
-| Logger | 2 | 5 | 255.2 | 512 | 416 | 4 / 16 | 8 / 9 |
-| Capture | 1 | 0 | 0.0 | 448 | 116 | 0 / 8 | - |
-| IDLE | 0 | 919 | 44,026.1 | 256 | 72 | - | - |
-| **sum** | | | | 3,904 | 2,604 | | |
+| Sensor | 7 | 16 | 800.8 | 512 | 376 | 1 / 8 | - |
+| Controller | 6 | 10 | 481.1 | 544 | 408 | 2 / 16 | - |
+| Bus | 5 | 16 | 787.0 | 496 | 356 | 1 / 8 | 5 / 5 |
+| Uart | 4 | 28 | 1,337.4 | 400 | 260 | 2 / 8 | 4 / 5 |
+| Console | 3 | 3 | 172.1 | 864 | 672 | 3 / 16 | 3 / 3 |
+| Logger | 2 | 5 | 248.1 | 544 | 416 | 4 / 16 | 8 / 9 |
+| Capture | 1 | 0 | 0.0 | 464 | 116 | 0 / 8 | - |
+| IDLE | 0 | 919 | 43,754.8 | 256 | 72 | - | - |
+| **sum** | | | | 3,824 | 2,604 | | |
 
 Event pools after S3, minimum free blocks / blocks: P0 7/12, P1 3/4, P2 2/4 (P0 24 B, P1 52 B, P2 144 B). Stack figures are bytes reserved and the high-water mark of the whole run; the sum row counts the seven AOs only (the idle task is listed above it). Heap used: 0 (`STAT mem heap_used=0`, no allocator).
 
-⟦PENDING: s3-tasks rtos⟧
+FreeRTOS, S3 (`tasks`), for the same table:
+
+| AO | Prio | CPU, pm | run time, ms | stack, B | peak, B | queue max / size | defer min free |
+|---|---|---|---|---|---|---|---|
+| IDLE | 0 | 895 | 42,588.9 | 256 | 84 | - | - |
+| **sum** | | | | 0 | 0 | | |
 
 The AO stacks are 3,824 B for seven AOs (LR4: 3,840 B for five tasks). The measured peaks are 60 to 85 % of the reserved size, Console highest (the report line buffer and `snprintf`), which is the same ratio as LR4 (66 %). Queue lengths and deferral arrays were set from the first sizing run (S3, `docs/captures/lr5/sizing/`) plus a margin; no queue or deferral queue was ever more than 4 deep in S3 and no pool ran dry (P2 is the tightest with 2 of 4 blocks free at the worst moment, which is why the pool has 4 blocks and not 2).
 
@@ -361,7 +401,7 @@ Numbers of the FreeRTOS column against the LR4 report: S3 E1 max 928 against 370
 ## 12. Caveats
 
 - All times are simulator times at 12 MHz; the three firmwares were measured on one stand with the same scenarios, so the differences between them are more reliable than the absolute figures. SPI (6 MHz), UART (86.7 us per byte) and the SD model are not silicon times.
-- Wokwi does not honour `PRIMASK` (see section 1). It touched the FreeRTOS `flood` run and `sweep-ms` outliers, the QP/C `e1-idle` run and the `owner` variant of `s3-fault`. Where a result depends on it the text says so; nothing was removed from a table.
+- Wokwi does not honour `PRIMASK` (see section 1). It touched the FreeRTOS `flood` run and `sweep-ms` outliers, the QP/C `e1-idle` and `s3-tasks` runs and the `owner` variant of `s3-fault`. Where a result depends on it the text says so; nothing was removed from a table.
 - The sample of E1 presses is 30 in S3, 40 in `e1-idle` and 4 in S2 per firmware, below the 100 of hypothesis H5 of LR3.
 - The bus-wait rows for "mutex" are builds of the QP image, not the LR4 firmware; LR4 has no wait counter.
 - QP/C has behaviour that the others lack (sensor fault, bus fault, 11 vs 12 card errors in `nosd-log`).

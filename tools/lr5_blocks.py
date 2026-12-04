@@ -91,7 +91,7 @@ def block_flood(d, lang):
                 cells.append("-")
                 continue
             lost = r.get("lost")
-            cells.append("%s of %s" % (g(lost, lang), g(r.get("rx"), lang)) if lost is not None else "-")
+            cells.append("%s %s %s" % (g(lost, lang), {"en": "of", "uk": "з"}[lang], g(r.get("rx"), lang)) if lost is not None else "-")
             if nm == "" and lost is not None:
                 tot[t] += lost
         label = ("X = %d us" % x) if nm == "" else {"stats-reply": {"en": "reply of `stats` (486 bytes)", "uk": "відповідь `stats` (486 байтів)"}, "sd-write": {"en": "`sd write` (255 bytes)", "uk": "`sd write` (255 байтів)"}}[nm][lang]
