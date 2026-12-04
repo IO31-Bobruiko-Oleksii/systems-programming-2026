@@ -59,5 +59,9 @@ The wiring of LR3 is kept (probe pins `T2`, `EVENT`, `BUSY`, SPI lines, UART TX)
 4. The first UART TX byte of the `EVT stow` line comes after chip select has risen (Uart is below
    Bus), then the `CMD sd-write OK` line follows without a gap longer than one slice.
 
-The AO timeline of the video uses the same capture with one pin per AO from the task-switch
-hook (a separate diagram file, open point 3 in `docs/qp-design.md`).
+The AO timeline of the video comes from the same scenario on the trace image
+(`QPF_TRACEPINS`, `tools/lr5_trace.sh`): the three channels `D0`, `D1` and `D7` carry the priority
+of the task that runs, `tools/lr5_timeline.py` draws one lane per AO next to the button, `EVENT`,
+chip select, `TX` and the servo PWM. Control (6) has to appear inside the chip-select-low interval
+of Bus (5), and Uart (4) only after Bus has finished (point 4 above); see decision 3 in
+`docs/qp-design.md`, section 14.

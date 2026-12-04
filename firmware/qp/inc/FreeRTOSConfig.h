@@ -5,6 +5,9 @@
 
 extern uint32_t plat_time_cycles(void);
 extern void bsp_trace_switched_in(void);
+#ifdef QPF_TRACEPINS
+extern void bsp_trace_prio(unsigned prio);
+#endif
 extern void bsp_trace_queue_rx(const void *q, unsigned n);
 
 #ifndef RTOS_TICK_HZ
@@ -58,7 +61,11 @@ extern void bsp_trace_queue_rx(const void *q, unsigned n);
 #define portGET_RUN_TIME_COUNTER_VALUE()        (plat_time_cycles() >> 4)
 #define configASSERT(x)                         ((void)0)
 
+#ifdef QPF_TRACEPINS
+#define traceTASK_SWITCHED_IN()                 bsp_trace_prio((unsigned)pxCurrentTCB->uxPriority)
+#else
 #define traceTASK_SWITCHED_IN()                 bsp_trace_switched_in()
+#endif
 #define traceQUEUE_RECEIVE(pxQueue)             bsp_trace_queue_rx((pxQueue), (unsigned)(pxQueue)->uxMessagesWaiting)
 #if defined(QPF_HOG) || defined(QPF_BUS_DELAY_MS) || defined(QPF_BUS_POLL_BLOCK)
 #define INCLUDE_vTaskDelay                      1

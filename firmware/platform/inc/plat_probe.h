@@ -14,4 +14,8 @@ void plat_probe_set(plat_probe_t probe);
 
 void plat_probe_clear(plat_probe_t probe);
 
+#ifdef QPF_TRACEPINS
+void plat_probe_code(unsigned code);
+#endif
+
 #endif /* PLAT_PROBE_H */

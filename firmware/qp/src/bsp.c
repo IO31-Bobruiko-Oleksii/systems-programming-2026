@@ -586,3 +586,11 @@ void qp_start(void)
     for (;;) {
     }
 }
+
+#ifdef QPF_TRACEPINS
+void bsp_trace_prio(unsigned prio)
+{
+    l_switches++;
+    plat_probe_code(prio);
+}
+#endif

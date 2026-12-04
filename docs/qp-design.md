@@ -217,11 +217,10 @@ line formats of the replies are the LR4 strings, produced by the AO that knows t
 | `stats`, `stats reset` | Console | none (reads the measurement counters; reset calls `meter_reset`) | Console |
 | `load`, `load us ms` | Capture | `LOAD_REQ(STATUS)` or `LOAD_REQ(LOAD)`, plus `SENSOR_RESYNC` and `meter_reset` for the second | Capture; the end is `LOAD_DONE` to Console |
 | `tasks` | Console | none (data from the BSP function that reads the run-time statistics) | Console, same `STAT task` lines as LR4 |
-| `heap` | Console | none | `CMD heap OK total=0 free=0 used=0` (no heap in this build; stated in the report) |
 | `qstat` (new) | Console | none | `QUEUE <ao> max_used=n/len` (7 lines), `DEFER <ao> min_free=n/cap` (4), `POOL <n> min_free=n/blocks` (3), `LOST lines= logs=`, then `CMD qstat OK count=14` |
 | `inject sensor n`, `inject bus n` (new, test only) | Sensor, Bus | `INJECT` | Console |
 
-Not carried over: `inv`, `starve`, `qflood`, `ctx`. They exist only in the LR4 diagnostic build
+Not carried over: `heap`, `inv`, `starve`, `qflood`, `ctx`. `heap` reported the FreeRTOS heap of LR4, which this build does not have (the line `STAT mem` of `stats` shows `heap_used=0` and `heap_res=512`, the linker-script reserve); the command answers `CMD heap FAIL reason=unknown`. It is the one LR4 command that is dropped, and the only reader of it was the LR4 memory script. They exist only in the LR4 diagnostic build
 variants of `rtos_app.c` (`RTOS_INV`, `RTOS_STARVE`, `RTOS_QFLOOD`, `RTOS_BENCH`) and have no
 meaning without that code. The QP failure scenarios of section 9.3 have their own build
 switches instead.
@@ -274,7 +273,7 @@ AOs only the 1.5 ms of the busy phase. So `BUS_POLL` stays a self post, in two s
 | Stacks | 96+160+160+96+256+128+96 words for the seven AOs, 64 for idle, about 4.2 KB | 128+136+124+100+216+136+116 words = 3 824 B for the AOs plus 256 B idle = 4 080 B |
 | Event queues | 8+16+8+8+16+16+8 entries, 4 B each, plus 20 deferral entries | 80 entries = 320 B; deferral arrays 4+4+2+8 = 18 entries = 72 B |
 | Event pools | 1 040 B | P0 12 x 24 = 288 B, P1 4 x 52 = 208 B, P2 4 x 144 = 576 B: 1 072 B |
-| QP structures | seven `QActive` with queue and task control block (about 220 B each), time events, pools | static, inside the AO structs; no heap (`heap` answers zeros) |
+| QP structures | seven `QActive` with queue and task control block (about 220 B each), time events, pools | static, inside the AO structs; no heap (`STAT mem` shows `heap_used=0` and `heap_res=512`, the linker-script reserve) |
 
 The measured stack peaks, queue maxima and pool minima of the S3 run, and the comparison with the
 other two firmwares, are in `docs/comparison.md`.
@@ -313,7 +312,7 @@ variant of 9.2 is the same build with the tick constant changed.
 | `xQueueReceive` with 100 ms time-out in `logger` | `LOGGER_POLL` time event |
 | `vTaskDelay` in `load` | `LOAD_PASS` time event |
 | 8 ms watchdog wake of the `event` task (lost wake-up mitigation) | none; the kernel fix `tasks_lr4.c` stays; the e1-idle run (40 presses) is discussed in the report, section 9.5 |
-| heap_1, 6 144 B array, `CMD heap` | static allocation, pools; `heap` answers zeros |
+| heap_1, 6 144 B array, `CMD heap` | static allocation, pools; no `heap` command (`STAT mem`: `heap_used=0`) |
 | `app_os_t` hook table | removed |
 | shared `app_t` | state inside the AOs; only measurement counters are shared |
 | `xTaskGetStackHighWaterMark`, `STAT task` | same, through one BSP function; AO names through `QActive_setAttr(TASK_NAME_ATTR)` |
@@ -379,8 +378,10 @@ that E-1 to E-3 name; they contain no OS call.
 | `firmware/qp/src/sensor.c`, `controller.c`, `bus.c`, `uart.c`, `console.c`, `logger_ao.c`, `capture.c` | one AO each: constructor, state handlers named `<AO>_<state>` (the buffer logic of `logger.c` stays in `firmware/devices`) |
 | `firmware/qp/src/bsp.c` | the only file that calls FreeRTOS (besides `main.c`): task start, pools, hooks, ISR glue, the meter functions, `bsp_ms`, the task-info function for `tasks` and `qstat` |
 | `firmware/qp/src/tinylibc.c` | small replacements for newlib functions, to fit the 32 KB flash |
-| `firmware/devices/src/sdcard.c` | two added functions, `sdcard_write_start` and `sdcard_write_poll`; `sdcard_write_block` is rewritten on top of them with the same result |
-| unchanged | `tracker.c`, `logger.c`, `perf.c`, `pots.c`, `servo.c`, `fmt.c` and the `plat_*` layer, so the host tests and the LR3 and LR4 builds are not touched |
+| `firmware/devices/src/sdcard.c` | two added functions, `sdcard_write_start` and `sdcard_write_poll` (write of the data block and the busy poll in slices); `sdcard_write_block` is rewritten on top of them with the same result (+71 changed lines against the LR4 tree) |
+| `firmware/devices/src/logger.c` | one added function, `logger_flushed()`: the Logger AO calls it when the block write has finished, so the buffer is cleared by the owner of the flush (+15 lines) |
+| `firmware/devices/src/perf.c` | `perf_muldiv()` added; with `-DPERF_NO_INT64` (set by `build_qp.mk`) the 64-bit multiply and divide are done by two small functions, so libgcc's `__aeabi_uldivmod` and the 64-bit multiply stay out of the image (about 1 KB of flash; the host build keeps the plain code) |
+| unchanged | `tracker.c`, `pots.c`, `servo.c`, `fmt.c`, `app.c` (not linked into the QP image: nothing calls it) and the `plat_*` layer; the LR3 and LR4 builds do not define `PERF_NO_INT64`, so their images are the same |
 
 The grep check of section 12 covers `firmware/qp/src`, so all seven AO files are inside it.
 The fault-variant code of 9.2 and 9.3 lives in the same files behind `QPF_*` macros (list in
@@ -390,9 +391,18 @@ The fault-variant code of 9.2 and 9.3 lives in the same files behind `QPF_*` mac
 
 1. Card busy model: decided, clocked bytes (section 7). `BUS_POLL` stays a self post.
 2. `qstat` does not need the UART RX ring maximum: `STAT rx` already reports it.
-3. Analyzer pins: the LR3 wiring stays for all measurements. The task-switch hook drives the
-   `BUSY` pin only (high while any task but idle runs); the sequence of S3 is confirmed with the
-   existing pins (`BUTTON`, `EVENT`, `CS`, `TX`, `BUSY`), see `docs/statecharts/sequence-s3.md`.
+3. Analyzer pins: the LR3 wiring stays for all measurements. In the product image the
+   task-switch hook drives the `BUSY` pin only (high while any task but idle runs). The AO
+   timeline is a separate image, `QPF_TRACEPINS` (`make build-qp QP_BUILD=build/qp-trace
+   QP_DEFS=-DQPF_TRACEPINS`): the hook then writes the FreeRTOS priority of the task that is
+   switched in as a 3-bit code on `D0` (bit 0, PB6), `D1` (bit 1, PB4) and `D7` (bit 2, PB3), and the
+   `T2` and ADC marker pins are not driven (8 channels are all there is). `tools/lr5_timeline.py`
+   decodes the code into one lane per AO. The product binary is the same with and without the
+   variant sources (checked with `cmp` on `firmware.bin`); the code is behind `#ifdef`, and the new
+   function is the last thing in `bsp.c` so that no `__LINE__` based assertion number moves.
+   The sequence of S3 is confirmed with both: the product image with `BUTTON`, `EVENT`, `CS`,
+   `TX` (`stow-busy-mid`), the trace image with the AO lanes; see
+   `docs/statecharts/sequence-s3.md`.
 4. The new lines `EVT bus fault`, `EVT bus ok`, `EVT sensor fault`, `EVT sensor ok`: checked,
    safe. `tools/lr3_*.py` match only `EVT stow t_us=... lat_us=...` and `EVT load done`; every
    other `EVT` line is ignored. The one trap is `lr3_stats.py`, which counts every record that is
