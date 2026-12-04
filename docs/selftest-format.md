@@ -93,6 +93,38 @@ With `log on` every tracking run that moved a servo or parked the panel, and eve
 
 Record layout, little endian: bytes 0-3 record number, 4-7 time in ms since the tracking task started, 8-15 the four raw ADC values (top-left, top-right, bottom-left, bottom-right), 16 azimuth in degrees, 17 tilt in degrees, 18 flags (1 azimuth moved, 2 tilt moved, 4 parked, 8 stow press), 19-27 zero, 28-31 check word (sum of bytes 0-27 xor `0xA5A5A5A5`). Record n is in block 8192 + n / 16 at offset 32 * (n % 16).
 
+## 2.2 Commands and event lines added in LR4 and LR5
+
+The LR3 commands and replies above are unchanged in the FreeRTOS firmware (LR4) and in the QP/C
+firmware (LR5): the host scripts of LR3 read the logs of all three. Added:
+
+| Command | Firmware | Reply |
+|---|---|---|
+| `tasks` | LR4, LR5 | one `STAT task name=<n> prio=<p> run_us=<us> cpu_pm=<pm> stack=<bytes> peak=<bytes>` line per task (LR5: `Sensor`, `Control`, `Bus`, `Uart`, `Console`, `Logger`, `Capture`, and `IDLE`), then `STAT os tick_hz=<f> ticks=<n> switches=<n> log_dropped=<n>`, then `CMD tasks OK count=<n>`; `cpu_pm` is the share of the window in permille, `peak` the highest stack use in bytes |
+| `qstat` | LR5 | `QUEUE <ao> max_used=<n>/<len>` for each AO (highest number of events waiting in its queue), `DEFER <ao> min_free=<n>/<len>` for Bus, Uart, Console and Logger (free places in the deferral queue, lowest value seen), `POOL <1..3> min_free=<n>/<blocks>` (free blocks of each event pool, lowest value seen), `LOST lines=<n> logs=<n>` (print lines and log notes dropped because a pool was empty), then `CMD qstat OK count=<n>` |
+| `inject sensor <n>`, `inject bus <n>` | LR5 | `CMD inject OK target=<sensor\|bus> count=<n>` (`<n>` 0..60000): the next `<n>` ADC reads (Sensor) or bus operations (Bus) fail; this drives the Sensor and Bus state machines into `Fault`. `CMD inject FAIL reason=usage` for anything else |
+
+The `STAT` lines of `stats` keep the LR3 format; the LR5 firmware prints the same twelve lines. Event lines
+added in LR5, printed once per change of state:
+
+| Line | Meaning |
+|---|---|
+| `EVT sensor fault` | three failed ADC reads in a row: the Sensor AO is in `Fault`; the Controller holds the servos |
+| `EVT sensor ok` | the first good read after a fault |
+| `EVT bus fault` | three failed bus operations in a row: the Bus AO is in `Fault` and answers every request at once with an error |
+| `EVT bus ok` | the first successful card initialisation after a bus fault (retried every second) |
+
+The words are `fault` and `ok`, not `FAIL`, because `tools/lr3_stats.py` counts every line that contains `FAIL`
+outside a self-test as a failure. Fatal conditions print one line and stop the system:
+`FATAL QP error module=<name> id=<n>` (`Q_onError`: a queue or a pool is full; ids 130 and 630 are a task and an
+interrupt posting to a full queue) and `FATAL stack overflow in <task>` (the FreeRTOS stack hook). After the
+self-test report the LR5 firmware prints nothing on its own at start-up except the banner line
+`QP up tick_hz=<f> core_hz=<f> active=<n>` that precedes the report.
+
+Builds made with `QP_DEFS` for the experiments of the LR5 report add commands that the product image does not
+have (`inject qflood|qfloodx|isr|isrx|spin <n>` with `QPF_FAULTS`, `stats` with a `STAT buswait` line
+after the others with `QPF_BUSCLI`); the macros are listed in `tools/lr5_variants.tbl`.
+
 ## 3. How it is checked
 
 The tracking task starts after the self-test and runs every 50 ms without printing anything. A `servo` command sets the position from which tracking continues; `stow` holds the panel at the safe position until `resume`.

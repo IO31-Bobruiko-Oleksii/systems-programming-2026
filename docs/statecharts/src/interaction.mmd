@@ -1,6 +1,6 @@
 flowchart LR
     BTN([EXTI4_15 ISR]) -- "BTN_EDGE" --> CTRL
-    RXI([USART2 ISR]) -- "RX_NOTIFY" --> CON
+    RXI([USART2 ISR and tick hook]) -- "RX_NOTIFY" --> CON
     SEN["Sensor (7)"] -- "SAMPLE_READY" --> CTRL["Controller (6)"]
     CTRL -- "LOG_NOTE" --> LOGR["Logger (2)"]
     LOGR -- "BUS_REQ" --> BUS["Bus (5)"]

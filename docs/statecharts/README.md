@@ -10,11 +10,16 @@ One file per active object, drawn with Mermaid (GitHub renders the blocks; the P
 | `bus.md` | Bus | 5 | hierarchical (`Active` with `Uninit`, `Ready`, `Writing`, `Fault`) |
 | `uart.md` | Uart | 4 | `Active` with `Idle`, `Sending` |
 | `console.md` | Console | 3 | hierarchical (`Active` with `Idle`, `WaitReply`, `Reporting`, `SelfTest` { 6 substates }) |
-| `logger.md` | Logger | 2 | hierarchical (`Active` with `Idle`, `Flushing`, `Reading`, `Backoff`) |
+| `logger.md` | Logger | 2 | hierarchical (`Active` with `Ready` { `Idle`, `Backoff` }, `Flushing`, `Reading`) |
 | `capture.md` | Capture | 1 | hierarchical (`Active` with `Idle`, `Loading` { `Burning`, `Resting` }, `Timing`) |
 | `sequence-s3.md` | all | | sequence diagram of scenario S3 (stow presses during SD writes) |
 
 The interaction diagram (who posts which event to whom) is in section 3 of `docs/qp-design.md`.
+
+Size of the model (counted from the charts, as the task asks: states including superstates;
+transitions between different states without initial and internal ones): 41 states and 51
+transitions in seven AOs. `grep -c 'Q_TRAN(' firmware/qp/src/*.c` gives 65 because it also finds the
+initial transitions and the transitions that end in a state that is drawn once for several sources.
 
 Conventions:
 

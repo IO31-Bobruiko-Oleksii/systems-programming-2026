@@ -19,26 +19,28 @@ Priority is the FreeRTOS priority; larger is more urgent. The order follows the 
 `docs/tasks.md` (shortest deadline first) with one extra rule: an owner is never below its
 clients that wait for it, unless the client is a pure fire-and-forget sender.
 
-| AO | Prio | Serves (PRD) | Why this priority | Owns | Queue (events) | Stack (words, first guess) |
+| AO | Prio | Serves (PRD) | Why this priority | Owns | Queue (events) | Stack (words, final) |
 |---|---|---|---|---|---|---|
-| `Sensor` | 7 | T1 sense, FR-01, 5 ms | shortest deadline (5 ms) and it starts the T2 chain on a fixed 50 ms grid; body is short (about 0.6 ms in LR4) | ADC | 8 | 96 |
-| `Controller` | 6 | T2 track, T3 park (FR-02 to FR-04, FR-06), E1 stow (10 ms) | E1 has the strictest deadline of the work it does; it must preempt everything that talks to a slow device | tracker state, both servos, button stamps and lockout | 16 | 160 |
-| `Bus` | 5 | T5 log writes, `sd` commands | owner of SPI and the SD card; its clients are Logger (2) and Console (3), so it is above both; it is deliberately below Sensor and Controller so a 13.8 ms card write can never delay E1 or T1 | SPI, SD card, 512-byte scratch block | 8 + defer 4 | 160 |
-| `Uart` | 4 | T4 reply path, every printed line | owner of UART TX; above its client Console; its polled byte slices (0.7 ms) must yield to Sensor, Controller and Bus | UART TX, the line buffer being sent | 8 + defer 4 | 96 |
-| `Console` | 3 | T4 console, T6 selftest, FR-07, FR-08 | reply deadline is 100 ms, far longer than the others; UART RX itself is protected by the ISR ring, not by priority | UART RX line assembly, command routing, the reports (`stats`, `tasks`, `qstat`, `help`) | 16 + defer 4 | 256 |
-| `Logger` | 2 | T5 log, FR-05, 10 s | longest deadline of the real-time work; a late flush costs nothing but a later write | log buffer (`logger_t`), flush bookkeeping | 16 + defer 8 | 128 |
-| `Capture` | 1 | `load` and `time` diagnostics | background work; it must never take time from the product, exactly like `load` at priority 1 in LR4 | the CPU burn loop, the `time` probe loop | 8 | 96 |
+| `Sensor` | 7 | T1 sense, FR-01, 5 ms | shortest deadline (5 ms) and it starts the T2 chain on a fixed 50 ms grid; body is short (about 0.6 ms in LR4) | ADC | 8 | 128 |
+| `Controller` | 6 | T2 track, T3 park (FR-02 to FR-04, FR-06), E1 stow (10 ms) | E1 has the strictest deadline of the work it does; it must preempt everything that talks to a slow device | tracker state, both servos, button stamps and lockout | 16 | 136 |
+| `Bus` | 5 | T5 log writes, `sd` commands | owner of SPI and the SD card; its clients are Logger (2) and Console (3), so it is above both; it is deliberately below Sensor and Controller so an 11 to 15 ms card write can never delay E1 or T1 | SPI, SD card, 512-byte scratch block | 8 + defer 4 | 124 |
+| `Uart` | 4 | T4 reply path, every printed line | owner of UART TX; above its client Console; its polled byte slices (0.7 ms) must yield to Sensor, Controller and Bus | UART TX, the line buffer being sent | 8 + defer 4 | 100 |
+| `Console` | 3 | T4 console, T6 selftest, FR-07, FR-08 | reply deadline is 100 ms, far longer than the others; UART RX itself is protected by the ISR ring, not by priority | UART RX line assembly, command routing, the reports (`stats`, `tasks`, `qstat`, `help`) | 16 + defer 2 | 216 |
+| `Logger` | 2 | T5 log, FR-05, 10 s | longest deadline of the real-time work; a late flush costs nothing but a later write | log buffer (`logger_t`), flush bookkeeping | 16 + defer 8 | 136 |
+| `Capture` | 1 | `load` and `time` diagnostics | background work; it must never take time from the product, exactly like `load` at priority 1 in LR4 | the CPU burn loop, the `time` probe loop | 8 | 116 |
 
-Idle (priority 0) stays the FreeRTOS idle task with its static memory hook (step 0). The
-smoke AO `Pulse` and the `l_keep` table of step 0 are removed in step 3, when the AOs call the
-application code themselves. Seven
-AOs need `QF_MAX_ACTIVE 7U`, `configMAX_PRIORITIES 8` (one-line changes in `qp_config.h` and
-`FreeRTOSConfig.h` in step 3) and `QF_MAX_EPOOL 3U`.
+Idle (priority 0) is the FreeRTOS idle task with its static memory hook (64 words). Seven AOs
+need `QF_MAX_ACTIVE 7U`, `configMAX_PRIORITIES 8` (`qp_config.h`, `FreeRTOSConfig.h`) and
+`QF_MAX_EPOOL 3U`. The stack column shows the final sizes, set from the high-water marks of the
+S3 run plus a margin; the first guesses were 96, 160, 160, 96, 256, 128 and 96 words (the
+measured peaks are in `docs/comparison.md`). The deferral queues are arrays of 4 (Bus), 4 (Uart),
+2 (Console) and 8 (Logger) pointers; a `QEQueue` holds one more event than its array (the front
+slot), so `qstat` shows capacities 5, 5, 3 and 9.
 
 This is a change from the numbering in the plan note of step 0 (Bus 6, Sensor 5, Controller
 4): a Bus above the Controller would hold the CPU for the whole card busy phase and miss E1,
 the same failure LR3 showed in S3. The 9.3 scenario "mutex vs AO owner" keeps the wrong
-variant for the report.
+variant for the report (build variants `mutex` and `bsem` of `tools/lr5_variants.tbl`).
 
 Why Sensor above Controller although E1 is the more visible deadline: T1 is 5 ms and starts
 the 50 ms grid that T2 measures; the Sensor body costs at most 0.6 ms, so E1 loses at most
@@ -50,7 +52,7 @@ measured in step 5.
 ```mermaid
 flowchart LR
     BTN([EXTI4_15 ISR]) -- "BTN_EDGE" --> CTRL
-    RXI([USART2 ISR]) -- "RX_NOTIFY" --> CON
+    RXI([USART2 ISR and tick hook]) -- "RX_NOTIFY" --> CON
     SEN["Sensor (7)"] -- "SAMPLE_READY" --> CTRL["Controller (6)"]
     CTRL -- "LOG_NOTE" --> LOGR["Logger (2)"]
     LOGR -- "BUS_REQ" --> BUS["Bus (5)"]
@@ -78,43 +80,47 @@ hook delivers to Sensor, Bus, Logger, Console and Capture.
 
 ## 4. Events
 
-Signals are declared in `firmware/qp/inc/signals.h`. The four published signals come first so
-the subscriber table is four entries long (`QActive_psInit(subscrSto, MAX_PUB_SIG)`).
+Signals are declared in `firmware/qp/inc/signals.h`. The four published signals come first, so
+`MAX_PUB_SIG` is the size of the subscriber table: `Q_USER_SIG` is 4, the published signals are 4
+to 7 and the table has 8 entries (`QActive_psInit(l_subscrSto, Q_DIM(l_subscrSto))`).
 
 Pools (ascending block size, `QF_poolInit` once per pool in `qp_start`):
 
 | Pool | Block | Blocks | Events | RAM |
 |---|---|---|---|---|
-| P0 | 24 B | 12 | everything numeric below (largest is `CtrlReq`, 20 B) | 288 B |
-| P1 | 48 B | 4 | `BusDone` (46 B, carries a 32-byte window of the block that was read) | 192 B |
-| P2 | about 140 B | 4 | `PrintEvt` (a whole reply line, up to 128 characters) | about 560 B |
+| P0 | 24 B | 12 | everything numeric below (the largest, `CtrlReq`, `BusReq`, `LogNote` and `LoadReq`, are 24 B) | 288 B |
+| P1 | 52 B | 4 | `BusDone` (52 B, carries a 32-byte window of the block that was read) | 208 B |
+| P2 | 144 B | 4 | `PrintEvt` (a whole reply line, up to 128 characters, 142 B) | 576 B |
 
 Block sizes are checked with `Q_ASSERT_STATIC(sizeof(X) <= pool block)` next to each event
-type. Header of every event is `QEvt`, 4 bytes.
+type. The header of every event is `QEvt`, 8 bytes in QP/C 8.1.6 (the first design assumed 4).
+The sizes of the event types (Cortex-M0+, checked with static asserts): `SampleReadyEvt` 20,
+`AdcReqEvt` 16, `InjectEvt` 12, `CtrlReqEvt` 24, `BusReqEvt` 24, `BusDoneEvt` 52, `LogNoteEvt` 24,
+`LogReqEvt` 20, `LoadReqEvt` 24, `LoadDoneEvt` 16, `PrintDoneEvt` 12, `PrintEvt` 144 bytes.
 
 | Signal | Payload | From to | Kind | Handled in |
 |---|---|---|---|---|
 | `SENSOR_FAULT_SIG`, `SENSOR_OK_SIG` | none | Sensor to all subscribers (Controller, Console) | published, static | `Controller.Active` (to `Fault` or back), `Console.Active` (prints `EVT sensor fault` / `EVT sensor ok`) |
-| `BUS_FAULT_SIG`, `BUS_OK_SIG` | none | Bus to all subscribers (Logger, Console) | published, static | `Logger.On` (to `Backoff` or `Idle`), `Console.Active` (prints `EVT bus fault` / `EVT bus ok`) |
+| `BUS_FAULT_SIG`, `BUS_OK_SIG` | none | Bus to all subscribers (Logger, Console) | published, static | `Logger.Idle` (to `Backoff`), `Logger.Backoff` (back to `Idle` on `BUS_OK`), `Console.Active` (prints `EVT bus fault` / `EVT bus ok`) |
 | `SENSOR_TICK_SIG` | none | Sensor time event to Sensor, period 50 ticks | `QTimeEvt` | `Sensor.Active` |
-| `SAMPLE_READY_SIG` | `t_start` (cycles), `raw[4]` | Sensor to Controller | pooled P0, 16 B | `Controller.Tracking`, `Controller.Parked`; ignored in `Stowed`, `Fault` |
+| `SAMPLE_READY_SIG` | `t_start` (cycles), `raw[4]` | Sensor to Controller | pooled P0, 20 B | `Controller.Tracking`, `Controller.Parked`; ignored in `Stowed`, `Fault` |
 | `ADC_REQ_SIG` | `done_to`, `variant` (CMD or SELFTEST) | Console to Sensor | pooled P0 | `Sensor.Active` (reply is a `PrintEvt`) |
 | `SENSOR_RESYNC_SIG` | none | Console to Sensor (`load` restarts the T2 grid, as in LR4) | static | `Sensor.Active` |
 | `INJECT_SIG` | `target` (SENSOR or BUS), `count` | Console to Sensor or Bus | pooled P0 | `Sensor.Active`, `Bus.Active` (next `count` operations fail; used for the failure scenarios) |
 | `BTN_EDGE_SIG` | none (the ISR keeps the first-edge stamp and the edge count in `plat_button`, the handler calls `plat_button_take`) | EXTI ISR to Controller | static, `QACTIVE_POST_FROM_ISR` | `Controller.Active` |
 | `CTRL_REQ_SIG` | `done_to`, `id` (TRACK, BUTTON, STOW, RESUME, DEADBAND, ZERO, SERVO, SERVO_CHECK), `variant`, `a`, `b` | Console to Controller | pooled P0 | `Controller.Active` |
-| `LOG_NOTE_SIG` | `t_ms`, `raw[4]`, `az`, `tilt`, `flags` | Controller to Logger | pooled P0, 20 B | `Logger.Idle`, `Logger.Backoff`; deferred in `Flushing`; ignored in `Off` |
-| `LOG_REQ_SIG` | `done_to`, `id` (ON, OFF, STATUS, FLUSH, GET), `n` | Console to Logger | pooled P0 | `Logger.Active` (GET and FLUSH only in `Idle` or `Backoff`, deferred otherwise) |
-| `LOGGER_POLL_SIG` | none | Logger time event, periodic 100 ticks | `QTimeEvt` | `Logger.On` (is a block due?) |
-| `LOGGER_RETRY_SIG` | none | Logger time event, one shot 1000 ticks | `QTimeEvt` | `Logger.Backoff` |
-| `BUS_REQ_SIG` | `replyTo`, `op` (INIT, READ, WRITE_FILL, WRITE_DATA, SPI_STATUS), `block`, `data` (loan, WRITE_DATA only), `win_off`, `win_len` | Logger or Console to Bus | pooled P0, 20 B | `Bus.Uninit`, `Bus.Ready`; deferred in `Writing`; answered with an error in `Fault` |
-| `BUS_DONE_SIG` | `status`, `op`, `type`, `us`, `sig[2]`, `win[32]` | Bus to `replyTo` | pooled P1, 46 B | `Logger.Flushing`, `Logger.Reading`, `Console.WaitReply`, `Console.SelfTest.*` |
+| `LOG_NOTE_SIG` | `t_ms`, `raw[4]`, `az`, `tilt`, `flags` | Controller to Logger | pooled P0, 24 B | `Logger.Idle` (adds the record and flushes at once when the block is full), `Logger.Ready` (adds), `Logger.Reading` (adds); deferred in `Flushing`; dropped while logging is off |
+| `LOG_REQ_SIG` | `done_to`, `id` (ON, OFF, STATUS, FLUSH, GET), `n` | Console to Logger | pooled P0 | `Logger.Active` (ON, OFF, STATUS), `Logger.Ready` (FLUSH, GET); FLUSH and GET deferred in `Flushing` and `Reading` |
+| `LOGGER_POLL_SIG` | none | Logger time event, periodic 100 ticks | `QTimeEvt` | `Logger.Idle` (is a block due?); ignored in `Backoff` |
+| `LOGGER_RETRY_SIG` | none | Logger time event, one shot: 1000 ticks in `Backoff` (retry), 3000 ticks in `Flushing` and `Reading` (watchdog) | `QTimeEvt` | `Logger.Backoff`, `Logger.Flushing`, `Logger.Reading` |
+| `BUS_REQ_SIG` | `replyTo`, `op` (INIT, READ, WRITE_FILL, WRITE_DATA, SPI_STATUS), `block`, `data` (loan, WRITE_DATA only), `win_off`, `win_len` | Logger or Console to Bus | pooled P0, 24 B | `Bus.Uninit`, `Bus.Ready`; deferred in `Writing`; answered with an error in `Fault` |
+| `BUS_DONE_SIG` | `status`, `op`, `type`, `step`, `us`, `sig[2]`, `win[32]` | Bus to `replyTo` | pooled P1, 52 B | `Logger.Flushing`, `Logger.Reading`, `Console.WaitReply`, `Console.SelfTest.*` |
 | `BUS_POLL_SIG` | none | Bus to Bus (next 16 busy-poll bytes) | static, self post | `Bus.Writing` |
 | `BUS_RETRY_SIG` | none | Bus time event, one shot 1000 ticks | `QTimeEvt` | `Bus.Fault` |
 | `PRINT_SIG` | `done_to` (or NULL), `last`, `ok`, `text[128]` | any AO to Uart | pooled P2 | `Uart.Idle`; deferred in `Sending` |
 | `PRINT_DONE_SIG` | `last`, `ok` | Uart to `done_to` (Console) | pooled P0 | `Console.WaitReply`, `Console.Reporting`, `Console.SelfTest.*`; ignored in `Idle` (late reply after a time-out) |
 | `TX_STEP_SIG` | none | Uart to Uart (next 8 bytes) | static, self post | `Uart.Sending` |
-| `RX_NOTIFY_SIG` | none | USART2 ISR to Console | static, `QACTIVE_POST_FROM_ISR` | `Console.Idle`; deferred in the busy states |
+| `RX_NOTIFY_SIG` | none | the USART2 ISR counts bytes, the tick hook posts it to Console (at most once until acknowledged); Console also posts it to itself when the ring is not empty | static, `QACTIVE_POST_FROM_ISR` | `Console.Idle`; deferred by `Console.Active` in the busy states (`WaitReply`, `Reporting`, `SelfTest`) |
 | `CONSOLE_TMO_SIG` | none | Console time event, one shot: 5 s for a command reply, 1 s for a selftest step | `QTimeEvt` | `Console.WaitReply`, `Console.SelfTest.*` |
 | `LOAD_REQ_SIG` | `done_to`, `id` (LOAD, TIME, STATUS), `us`, `ms` | Console to Capture | pooled P0 | `Capture.Idle`; `LOAD` restarts the run in `Loading` (as in LR4); `TIME` while busy is answered with `FAIL reason=busy` |
 | `LOAD_SLICE_SIG` | none | Capture to Capture (next burn slice of at most 0.5 ms) | static, self post | `Capture.Burning`, `Capture.Timing` |
@@ -175,10 +181,17 @@ report has to.
 
 ### 5.5 UART RX and the command layer: Console
 
-RX is owned by the ISR ring (256 bytes, LR4) and drained by Console only. The ISR posts
-`RX_NOTIFY` at most once until Console has emptied the ring, so a flood costs one event, not
-one per byte. Console drains at most 64 bytes per step and posts `RX_NOTIFY` to itself when
-more are left.
+RX is owned by the ISR ring (256 bytes, LR4) and drained by Console only. The USART2 ISR puts the
+byte in the ring and counts it (`l_rxSeq++`); it calls nothing of QP or FreeRTOS. The tick hook
+(every 1 ms) compares the counter with its own copy and posts the static `RX_NOTIFY` to Console
+once, then not again until Console has emptied the ring (`bsp_rx_ack`), so a flood costs at most
+one event per millisecond, not one per byte. A command is therefore dispatched 0 to 1 ms after
+its last byte. Console drains at most 64 bytes per step and posts `RX_NOTIFY` to itself when more
+are left, and when it goes back to `Idle` with bytes in the ring. This differs from the first
+design (the ISR posted the event itself): the Wokwi core takes injected interrupts inside
+`cpsid i` regions, a lost update of the queue count then stalled the Console for its 5 s time-out
+(section 9 and the problem log of the report). With one writer per counter (ISR: `l_rxSeq`, hook:
+`l_rxSeen`) no read-modify-write is shared between two contexts.
 
 ### 5.6 Log buffer: Logger
 
@@ -205,7 +218,7 @@ line formats of the replies are the LR4 strings, produced by the AO that knows t
 | `load`, `load us ms` | Capture | `LOAD_REQ(STATUS)` or `LOAD_REQ(LOAD)`, plus `SENSOR_RESYNC` and `meter_reset` for the second | Capture; the end is `LOAD_DONE` to Console |
 | `tasks` | Console | none (data from the BSP function that reads the run-time statistics) | Console, same `STAT task` lines as LR4 |
 | `heap` | Console | none | `CMD heap OK total=0 free=0 used=0` (no heap in this build; stated in the report) |
-| `qstat` (new) | Console | none | `STAT qp ...` lines, defined in step 4 |
+| `qstat` (new) | Console | none | `QUEUE <ao> max_used=n/len` (7 lines), `DEFER <ao> min_free=n/cap` (4), `POOL <n> min_free=n/blocks` (3), `LOST lines= logs=`, then `CMD qstat OK count=14` |
 | `inject sensor n`, `inject bus n` (new, test only) | Sensor, Bus | `INJECT` | Console |
 
 Not carried over: `inv`, `starve`, `qflood`, `ctx`. They exist only in the LR4 diagnostic build
@@ -234,9 +247,11 @@ an event to the same AO. Where a hardware access is polled it is bounded and lis
 | `time` (20 000 read pairs) | one loop | slices of 100 pairs | none |
 | UART RX drain | per byte | at most 64 bytes per step | none |
 
-For E-1 to E-3 the report needs the measured maximum of the step (the `Bus` and `Uart` step
-maxima are collected in `qstat`) and the proof that E1 and T1 are not delayed (the S3 run:
-27 of 30 presses fall inside an SD write). The cut of the SD write into `BUS_POLL` steps uses
+For E-1 to E-3 the report needs the measured length of the step (the step maxima of the probe
+build above; `qstat` itself reports queue, deferral and pool levels, not step times) and the proof
+that E1 and T1 are not delayed: the S3 run (27 of the 30 presses come 3 to 27 ms after an
+`sd write` command, about half of them inside the write) and the capture `stow-busy-mid` (one
+press in the middle of the write). The cut of the SD write into `BUS_POLL` steps uses
 `sdcard_write_start` and `sdcard_write_poll` (added in step 2 with six host tests);
 `sdcard_write_block` is now `start` plus one `poll` of the full length, so the LR3 and LR4
 builds and the earlier host tests do not change.
@@ -250,32 +265,35 @@ the clocked bytes either way); it would stretch a write from 11 ms to 20 ms and 
 AOs only the 1.5 ms of the busy phase. So `BUS_POLL` stays a self post, in two steps of
 1.2 ms and 0.15 ms for this card. The state chart does not change.
 
-## 8. Memory plan
+## 8. Memory: plan and final build
 
-| Item | Plan | Basis |
+| Item | Plan (step 1) | Final build (`firmware/build/qp`, gcc 13.2.1, LTO) |
 |---|---|---|
-| Flash | at most 32 768 B; after step 0: 28 056 B with LTO | the AOs replace code of `app.c` and `rtos_app.c`, they do not add a second copy; gate re-checked after each sub-step of step 3 |
-| Static RAM, data | about 2 KB (tracker, logger buffer 512, Bus scratch 512, line buffers, perf statistics) | the content of `app_t`, distributed to the owners |
-| Stacks | 96+160+160+96+256+128+96 words for the seven AOs, 64 for idle, together about 4.2 KB | LR4 used 160+160+256+128+192+64; sized by the high-water mark in step 4, plus 25 % |
-| QP structures | seven `QActive` with queue and task control block (about 220 B each), time events, pools | static, no heap |
-| Event queues | 8+16+8+8+16+16+8 entries, 4 B each, plus 20 deferral entries | section 2 |
-| Event pools | 1 040 B | section 4 |
-| Main (interrupt) stack | 1 024 B as in LR4 | unchanged |
-| Ceiling | total of `STAT mem` at most 11.5 KB of 12 KB | LR4 was 10 768 B (87.6 %) |
+| Flash | at most 32 768 B | `.text` 32 724 B + `.data` 12 B = 32 736 B, 32 B free (the 32 KB limit forced LTO and the switch to gcc 13, see the problem log) |
+| Static RAM (data + bss) | at most 11.5 KB of 12 KB | 11 660 B (11.4 KB, 94.9 % of 12 288 B), including the linker-script reserve for the main stack and the unused heap area |
+| Stacks | 96+160+160+96+256+128+96 words for the seven AOs, 64 for idle, about 4.2 KB | 128+136+124+100+216+136+116 words = 3 824 B for the AOs plus 256 B idle = 4 080 B |
+| Event queues | 8+16+8+8+16+16+8 entries, 4 B each, plus 20 deferral entries | 80 entries = 320 B; deferral arrays 4+4+2+8 = 18 entries = 72 B |
+| Event pools | 1 040 B | P0 12 x 24 = 288 B, P1 4 x 52 = 208 B, P2 4 x 144 = 576 B: 1 072 B |
+| QP structures | seven `QActive` with queue and task control block (about 220 B each), time events, pools | static, inside the AO structs; no heap (`heap` answers zeros) |
 
-All numbers are plans; the measured ones go into `docs/comparison.md`.
+The measured stack peaks, queue maxima and pool minima of the S3 run, and the comparison with the
+other two firmwares, are in `docs/comparison.md`.
 
 ## 9. Interrupts
 
 | ISR | NVIC priority | Does | Posts |
 |---|---|---|---|
 | `EXTI4_15_IRQHandler` | 0 | stamps the first edge (`plat_time_cycles`), counts edges, calls the notify callback once | `BTN_EDGE` (static) to Controller with `QACTIVE_POST_FROM_ISR`, then `portYIELD_FROM_ISR` |
-| `USART2_IRQHandler` | 1 | puts the byte in the 256-byte ring, calls the notify callback at the wake level or at the line end | `RX_NOTIFY` (static) to Console, the same way, at most once until Console drains |
-| `SysTick_Handler` | kernel | `vApplicationTickHook` calls `QTIMEEVT_TICK_FROM_ISR` | time events |
+| `USART2_IRQHandler` | 1 | puts the byte in the 256-byte ring and increments `l_rxSeq`; no call into QP or FreeRTOS | nothing |
+| `SysTick_Handler` | kernel | `vApplicationTickHook` calls `QTIMEEVT_TICK_FROM_ISR`, then compares `l_rxSeq` with `l_rxSeen` | time events; `RX_NOTIFY` (static) to Console, at most once until Console drains |
 
 Only static events are posted from interrupts, so a pool can never be empty inside an ISR.
 The Cortex-M0+ port uses PRIMASK for its critical sections, so all `FromISR` calls are legal
-at any NVIC level. A full Controller queue in `BTN_EDGE` ends in `Q_onError`, which is the
+at any NVIC level on real hardware. The Wokwi core does not honour PRIMASK: a probe image
+(`PMPROBE`, step 3i) counted 5 589 of 6 000 UART receive interrupts running with PRIMASK set and
+SysTick inside every masked window of the main loop, so in the simulator every critical section
+of FreeRTOS and QP can be interrupted. Two consequences are in the design: the receive interrupt
+posts nothing, and the scenarios pause 20 ms before a command that follows a reply. A full Controller queue in `BTN_EDGE` ends in `Q_onError`, which is the
 queue overflow scenario of 9.3; the normal build has margin (16 entries, one press per 200 ms).
 
 Time base: tick 1000 Hz as in LR4 (`QTimeEvt` rate 0), so 50 ms is 50 ticks. The 200 Hz
@@ -294,7 +312,7 @@ variant of 9.2 is the same build with the tick constant changed.
 | `vTaskDelayUntil` in `track` | periodic time event of Sensor; no skipped periods, a late tick shows as `late` |
 | `xQueueReceive` with 100 ms time-out in `logger` | `LOGGER_POLL` time event |
 | `vTaskDelay` in `load` | `LOAD_PASS` time event |
-| 8 ms watchdog wake of the `event` task (lost wake-up mitigation) | none; the kernel fix `tasks_lr4.c` stays, the e1-idle run (40 presses) shows whether a lost wake-up still occurs |
+| 8 ms watchdog wake of the `event` task (lost wake-up mitigation) | none; the kernel fix `tasks_lr4.c` stays; the e1-idle run (40 presses) is discussed in the report, section 9.5 |
 | heap_1, 6 144 B array, `CMD heap` | static allocation, pools; `heap` answers zeros |
 | `app_os_t` hook table | removed |
 | shared `app_t` | state inside the AOs; only measurement counters are shared |
@@ -317,7 +335,7 @@ QP critical section, so a reader never sees half of a 64-bit sum.
 | `STAT name=cmd` | Console | line complete to the end of the last byte of the reply (`PRINT_DONE`); this includes the owner's work and the UART, as the host measures it |
 | `STAT name=log_flush` | Logger | from `BUS_REQ` to `BUS_DONE` |
 | `STAT name=stow_latency` | Controller | first edge to the servo update |
-| `STAT name=loop` | none | stays in the format; in an AO build there is no loop, the line shows `n=0` (LR4 did the same; checked against `docs/comparison.md` of LR4 in step 5) |
+| `STAT name=loop` | none | stays in the format; in an AO build there is no loop, the line shows `n=0` (LR4 did the same) |
 | `STAT load`, `STAT count`, `STAT rx`, `STAT mem` | BSP and Console | busy time from the idle-task run-time counter (as the LR4 hook `busy_cycles`), counts from the shared counters, ring info from `plat_uart`, memory from `plat_mem_info` |
 
 `qstat` (new): per AO the queue capacity, the maximum fill (seen by the queue trace hook
@@ -335,37 +353,46 @@ grep -rnE 'xSemaphore|xQueue|vTaskDelay|TaskNotify|EventGroup|xTimer' firmware/q
 grep -rn 'HAL_Delay' firmware/qp/src firmware/app firmware/devices
 ```
 
-Both have to print nothing. Exceptions, each with its text in the report:
+Both have to print nothing. Result on the final tree: the second command prints nothing; the
+first prints two lines, `bus.c:86` (`vTaskDelay(pdMS_TO_TICKS(QPF_BUS_DELAY_MS))`) and `bus.c:213`
+(`vTaskDelay(1U)` in a poll loop). Both lines are inside `#ifdef QPF_BUS_DELAY_MS` and
+`#ifdef QPF_BUS_POLL_BLOCK`: they are the deliberately wrong variants of 9.3 scenario 2 (a
+blocking call in a handler, `tools/lr5_variants.tbl`) and are not compiled into the product
+image, where no `QPF_` macro is set. The other variant code (mutex, binary semaphore, hog task)
+keeps all FreeRTOS calls in `bsp.c`. Exceptions, each with its text in the report:
 
 | Id | Where | What | Measurement that shows it is short |
 |---|---|---|---|
-| E-1 | `Uart` slices | polled USART flag, 8 bytes per step | `qstat` step maximum of Uart (target at most 0.8 ms) |
-| E-2 | `Bus` read and the first write step | polled SPI transfer | `qstat` step maximum of Bus |
-| E-3 | `Bus` init | polled SD init, runs once per card | the measured maximum from the boot run |
+| E-1 | `Uart` slices | polled USART flag, 8 bytes per step | probe, 216 slices: 0.69 to 0.74 ms |
+| E-2 | `Bus` read and the first write step | polled SPI transfer | probe: read 10.15 to 10.16 ms, write start 9.92 to 9.93 ms; Bus is below Sensor and Controller (S3: `E1` unaffected, `docs/comparison.md`) |
+| E-3 | `Bus` init | polled SD init, runs once per card | probe: 3.85 to 3.86 ms |
 
 The `plat_*` and `sdcard` drivers are outside `firmware/qp/src` and contain the polled loops
 that E-1 to E-3 name; they contain no OS call.
 
-## 13. Files planned for step 3
+## 13. Files
 
 | File | Content |
 |---|---|
 | `firmware/qp/inc/signals.h` | the signal enum (published signals first, then `MAX_PUB_SIG`) |
 | `firmware/qp/inc/events.h` | the event structures of section 4 with the `Q_ASSERT_STATIC` size checks, pool constants |
-| `firmware/qp/src/sensor.c`, `controller.c`, `bus.c`, `uart.c`, `console.c`, `logger.c`, `capture.c` | one AO each: constructor, state handlers named `<AO>_<state>` |
-| `firmware/qp/src/bsp.c` | step 0 content plus hardware init (the part of `app_init`), the meter functions, `bsp_ms`, the task-info function for `tasks` and `qstat` |
+| `firmware/qp/src/sensor.c`, `controller.c`, `bus.c`, `uart.c`, `console.c`, `logger_ao.c`, `capture.c` | one AO each: constructor, state handlers named `<AO>_<state>` (the buffer logic of `logger.c` stays in `firmware/devices`) |
+| `firmware/qp/src/bsp.c` | the only file that calls FreeRTOS (besides `main.c`): task start, pools, hooks, ISR glue, the meter functions, `bsp_ms`, the task-info function for `tasks` and `qstat` |
+| `firmware/qp/src/tinylibc.c` | small replacements for newlib functions, to fit the 32 KB flash |
 | `firmware/devices/src/sdcard.c` | two added functions, `sdcard_write_start` and `sdcard_write_poll`; `sdcard_write_block` is rewritten on top of them with the same result |
 | unchanged | `tracker.c`, `logger.c`, `perf.c`, `pots.c`, `servo.c`, `fmt.c` and the `plat_*` layer, so the host tests and the LR3 and LR4 builds are not touched |
 
 The grep check of section 12 covers `firmware/qp/src`, so all seven AO files are inside it.
+The fault-variant code of 9.2 and 9.3 lives in the same files behind `QPF_*` macros (list in
+`tools/lr5_variants.tbl`); none of them is defined in the product image.
 
-## 14. Step 2 results and what stays open
+## 14. Measured in step 2 and decisions that followed
 
 1. Card busy model: decided, clocked bytes (section 7). `BUS_POLL` stays a self post.
 2. `qstat` does not need the UART RX ring maximum: `STAT rx` already reports it.
-3. Analyzer pins for the AO timeline: open until step 5. The LR3 wiring stays for all
-   measurements; a separate diagram file with one pin per AO (set in `bsp_trace_switched_in`)
-   is used only for the timeline capture.
+3. Analyzer pins: the LR3 wiring stays for all measurements. The task-switch hook drives the
+   `BUSY` pin only (high while any task but idle runs); the sequence of S3 is confirmed with the
+   existing pins (`BUTTON`, `EVENT`, `CS`, `TX`, `BUSY`), see `docs/statecharts/sequence-s3.md`.
 4. The new lines `EVT bus fault`, `EVT bus ok`, `EVT sensor fault`, `EVT sensor ok`: checked,
    safe. `tools/lr3_*.py` match only `EVT stow t_us=... lat_us=...` and `EVT load done`; every
    other `EVT` line is ignored. The one trap is `lr3_stats.py`, which counts every record that is

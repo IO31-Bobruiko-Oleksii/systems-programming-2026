@@ -1,0 +1,20 @@
+name: 'stow-busy-mid: the button is pressed 12 ms after the sd write command, in the middle of the card write (RTOS and QP, where the write starts later than in the loop)'
+version: 1
+steps:
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 6025ms
+  - write-serial: "sd write 16000\n"
+  - delay: 12ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 28ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 70ms
+  - write-serial: "button\n"
+  - wait-serial: 'accepted=1 ignored='
+  - delay: 5ms

@@ -2,17 +2,24 @@ stateDiagram-v2
     [*] --> Active
     state Active {
         [*] --> Idle
-        Idle --> Idle : LOG_NOTE [log on] / logger_add
+        Idle --> Idle : LOG_NOTE [log on, block not full] / add note
+        Idle --> Flushing : LOG_NOTE [log on, block full] / add note, BUS_REQ write-data
         Idle --> Flushing : LOGGER_POLL [log on, block due] / BUS_REQ write-data
         Idle --> Flushing : LOG_REQ flush [records pending] / BUS_REQ write-data
         Idle --> Reading : LOG_REQ get [n below stored] / BUS_REQ read
         Idle --> Backoff : BUS_FAULT
-        Flushing --> Flushing : LOG_NOTE / defer
-        Flushing --> Flushing : LOG_REQ get, flush / defer
-        Flushing --> Idle : BUS_DONE [ok] / bookkeeping, measure log_flush
-        Flushing --> Backoff : BUS_DONE [error] / logger_failed
-        Reading --> Idle : BUS_DONE / decode window, PRINT log-get line
-        Reading --> Reading : LOG_NOTE [log on] / logger_add
-        Backoff --> Backoff : LOG_NOTE [log on] / logger_add
         Backoff --> Idle : LOGGER_RETRY or BUS_OK
+        Backoff --> Backoff : LOG_NOTE [log on] / add note
+        Backoff --> Flushing : LOG_REQ flush [records pending]
+        Backoff --> Reading : LOG_REQ get [n below stored]
+        Flushing --> Idle : BUS_DONE [ok] / bookkeeping, log_flush
+        Flushing --> Backoff : BUS_DONE [error] or LOGGER_RETRY (watchdog)
+        Flushing --> Flushing : LOG_NOTE, LOG_REQ flush or get / defer
+        Reading --> Idle : BUS_DONE or LOGGER_RETRY (watchdog) / print log-get line
+        Reading --> Reading : LOG_NOTE [log on] / add note
+        note right of Backoff
+            Idle and Backoff are substates of Ready
+            (Logger_ready): LOG_NOTE, LOG_REQ flush and
+            LOG_REQ get are handled there once for both
+        end note
     }
