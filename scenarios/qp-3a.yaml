@@ -1,4 +1,4 @@
-name: 'qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]'
+name: 'qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command and each button press]'
 version: 1
 steps:
   - wait-serial: 'QP up tick_hz=1000'
@@ -55,6 +55,7 @@ steps:
   - delay: 20ms
   - write-serial: "resume\n"
   - wait-serial: 'CMD resume OK'
+  - delay: 20ms
   - set-control:
       part-id: btn1
       control: pressed

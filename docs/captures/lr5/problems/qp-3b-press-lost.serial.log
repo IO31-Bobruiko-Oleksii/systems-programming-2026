@@ -1,0 +1,18 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0STAT task name=Sensor prio=7 run_us=17238 cpu_pm=48 stack=512 peak=376
+STAT task name=Control prio=6 run_us=3824 cpu_pm=10 stack=544 peak=376
+STAT task name=Bus prio=5 run_us=15046 cpu_pm=42 stack=496 peak=356
+STAT task name=Uart prio=4 run_us=25416 cpu_pm=71 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=1590 cpu_pm=4 stack=544 peak=168
+STAT task name=Capture prio=1 run_us=130 cpu_pm=0 stack=464 peak=116
+STAT task name=Console prio=3 run_us=3065 cpu_pm=8 stack=864 peak=536
+STAT task name=IDLE prio=0 run_us=290774 cpu_pm=819 stack=256 peak=72
+STAT os tick_hz=1000 ticks=346 switches=49 log_dropped=0
+CMD tasks OK count=8EVT stow t_us=441126 lat_us=332
+CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0CMD log FAIL reason=usageCMD log OK on=1

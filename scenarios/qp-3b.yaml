@@ -1,4 +1,4 @@
-name: 'qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command]'
+name: 'qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]'
 version: 1
 steps:
   - wait-serial: 'QP up tick_hz=1000'
@@ -10,6 +10,7 @@ steps:
   - wait-serial: 'STAT task name=Capture prio=1'
   - wait-serial: 'STAT task name=IDLE prio=0'
   - wait-serial: 'CMD tasks OK count=8'
+  - delay: 20ms
   - set-control:
       part-id: btn1
       control: pressed
@@ -29,6 +30,7 @@ steps:
   - delay: 20ms
   - write-serial: "log on\n"
   - wait-serial: 'CMD log OK on=1'
+  - delay: 20ms
   - set-control:
       part-id: btn1
       control: pressed
@@ -55,6 +57,7 @@ steps:
   - delay: 20ms
   - write-serial: "log\n"
   - wait-serial: 'CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1'
+  - delay: 20ms
   - set-control:
       part-id: btn1
       control: pressed
@@ -74,6 +77,7 @@ steps:
   - delay: 20ms
   - write-serial: "log flush\n"
   - wait-serial: 'CMD log-flush OK stored=2 blocks=0 us='
+  - delay: 20ms
   - set-control:
       part-id: btn1
       control: pressed
