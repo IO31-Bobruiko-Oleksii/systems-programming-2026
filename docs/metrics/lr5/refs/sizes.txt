@@ -1,0 +1,9 @@
+# LR5 reference builds, 2026-12-04, commits loop=04eed11 rtos=b6c3b41
+## loop-ref sha256=3de2a6d9372c
+  28416	     92	   4040	  32548	   7f24	/o/loop-ref/firmware.elf
+## rtos-ref sha256=b4a2875c1afe
+  32048	     96	  10672	  42816	   a740	/o/rtos-ref/firmware.elf
+## loop-flto sha256=70a9600fba62
+  23612	     88	   4040	  27740	   6c5c	/o/loop-flto/firmware.elf
+## rtos-flto sha256=0df22edd33e6
+  27420	     92	  10680	  38192	   9530	/o/rtos-flto/firmware.elf

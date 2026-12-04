@@ -1,0 +1,16 @@
+lr5_pass rtos: elf=firmware/build/ref/rtos/firmware.elf sha256=b4a2875c1afe date=2026-12-04 12:36:41 selection=all
+s3-worst    OK                          222 s
+s2-nominal  OK                          229 s
+s1-idle     OK                          301 s
+e1-idle     OK                          141 s
+nosd-log    OK                           41 s
+park        OK                          205 s
+stow        OK                           34 s
+stow-busy   OK                           23 s
+stats       OK                           28 s
+burst       OK                           18 s
+flood       FAIL rc=1 fatal_lines=0      92 s
+sweep-uart  OK                          104 s
+sweep-ms    OK                           96 s
+load        OK                           18 s
+lr5_pass rtos: 1 failed, 1552 s in all

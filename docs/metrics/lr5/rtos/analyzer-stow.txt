@@ -1,0 +1,17 @@
+capture docs/captures/lr5/rtos/stow.vcd: 6534.785 ms
+edges per channel: D0=1822  D1=258  D2=4  D3=645  D4=3509  D5=652  D6=5  D7=1040
+
+button presses found: 3 (falling edges on PB5: 322), EVENT pulses (accepted presses): 2, EVT lines in the serial log: 2
+
+press 1: first falling edge at 6071.714 ms, 89 falling edge(s) in the bounce, loop waiting for a byte at the edge
+  EVENT pulse: starts 118.7 us after the edge, ends 284.4 us after the edge (handler 165.8 us)
+  firmware EVT line: lat_us=272 (cycle counter, from the interrupt time stamp to the end of the handler)
+  difference analyzer - firmware: +12.4 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
+  servo 1 pulse: 2000 us before, 1500 us after; the new pulse starts 15646.7 us and ends 17146.7 us after the edge (task deadline: 30000 us)
+press 2: first falling edge at 6168.253 ms, 139 falling edge(s) in the bounce, loop waiting for a byte at the edge
+  no EVENT pulse: the press was ignored by the 200 ms lockout (or is still pending)
+press 3: first falling edge at 6474.066 ms, 94 falling edge(s) in the bounce, loop waiting for a byte at the edge
+  EVENT pulse: starts 182.8 us after the edge, ends 338.2 us after the edge (handler 155.4 us)
+  firmware EVT line: lat_us=326 (cycle counter, from the interrupt time stamp to the end of the handler)
+  difference analyzer - firmware: +12.2 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
+  servo 1: no pulse with a different width after the press (width before 1500 us)

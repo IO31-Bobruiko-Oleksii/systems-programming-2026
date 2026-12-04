@@ -1,0 +1,41 @@
+capture docs/captures/lr5/loop/flood.vcd: 6312.450 ms, load windows on D4: 8, in the serial log: 8
+bytes sent per window: counted by the receive interrupt (isr_n); bytes lost: counted by the ring (dropped); byte time 86.7 us
+
+UART AND LOAD (P = work of one loop pass outside the UART wait, pin PB6; margin = byte time - largest P)
+    X us   P avg   P max  margin  fw pm  pin pm    rx  lost  err  ok  bad  T2 in burst
+       0    48.9    60.7   +26.0    113   237.5  1440     0    0  30    0     3 of 30 
+       8    59.1    69.8   +16.8    132   256.3  1384    56    0  28    1     3 of 28 
+      17    68.6    79.0    +7.6    150   271.8  1287   153    0  25    3     3 of 25 
+      34    86.0   109.9   -23.3    191   297.9  1140   300    0  17    9     1 of 17 
+      68   121.2   142.0   -55.4    220   312.7   919   521    0  11    9     0 of 11 
+     100   154.2   166.9   -80.3    239   320.6   822   618    0  10    7     0 of 10 
+       1    52.0    55.8   +30.9    143   164.6   262   224    0   5    1     1 of 5    stats-reply
+       2    52.3    65.8   +20.9     75   101.2   255     0    0   5    1     1 of 5    sd-write
+
+RECEIVE BUFFER (STAT rx; arrived = bytes the interrupt took, read = bytes the console took from the ring,
+left = still in the ring at the end of the window; isr times in CPU cycles of the 12 MHz clock)
+    X us  arrived   read  dropped  left  ring max  errors  isr avg  isr max
+       0     1440   1440        0     0       192       0      109      117
+       8     1440   1384       56     0       256       0      109      117
+      17     1440   1287      153     0       256       0      108      117
+      34     1440   1140      300     0       256       0      105      117
+      68     1440    919      521     0       256       0      102      117
+     100     1440    822      618     0       256       0      101      117
+       1      486    262      224     0       256       0      100      117  stats-reply
+       2      255    255        0     0       233       0      114      117  sd-write
+
+DEADLINES (T2: late + duration within 25 ms; E1: firmware reaction within 10 ms)
+    X us  period avg  period max  T2 runs  late max  missed      T2  presses  lat fw max  lat pin max      E1
+       0         393        7542       12      4682       0      ok        0           -            -       -
+       8         407        7441       12      5768       0      ok        0           -            -       -
+      17         438        7401       12      4136       0      ok        0           -            -       -
+      34         493        9108       12      4252       0      ok        0           -            -       -
+      68         599       11789       12      5097       0      ok        0           -            -       -
+     100         669        6004       12      5035       0      ok        0           -            -       -
+       1        2117       88270       15     55759       1  MISSED        0           -            -       -
+       2        1720       20229       12      5047       0      ok        0           -            -       -
+
+BREAKING POINTS (control and named windows left out, rows in order of growing X)
+  bytes dropped by the ring: first at X = 8 us (P avg 59.1 us, max 69.8 us), last good X = 0 us (P avg 48.9 us, max 60.7 us)
+  E1 reaction above 10 ms: not reached in this sweep
+  T2 deadline missed: not reached in this sweep

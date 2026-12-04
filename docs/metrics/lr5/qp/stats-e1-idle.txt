@@ -1,0 +1,54 @@
+serial log docs/captures/lr5/qp/e1-idle.serial.log: 2 statistics window(s), 40 EVT stow line(s), 0 FAIL line(s)
+
+metric                             W1         W2   deadline  verdict
+window_ms                       12454       1233             
+T2 runs                           250         26             
+T2 skipped (missed)                 0          0          0  ok
+T2 start late, max us             264        233      25000  ok
+T2 start late, avg us             204        208             
+T2 period, avg us               50000      49999             
+T2 period, max us               50084      50047             
+T1 sense, max us                  572        483       5000  ok
+T2 body (track), max us          2017        939             
+loop pass, avg us                   -          -             
+loop pass, max us                   -          -             
+T4 commands, n                      2          4             
+T4 command, avg us               3223     308146             
+T4 command, max us               3231     410765     100000  MISSED
+T5 log block writes, n              0          0             
+T5 log block write, max us          -          -             
+E1 stow, n                         40          0             
+E1 stow, avg us                   328          -             
+E1 stow, max us                   721          -      10000  ok
+CPU load, per mille                51       1000             
+rx bytes taken                     13         21             
+rx bytes dropped                    0          0          0  ok
+rx errors                           0          0          0  ok
+rx ring max (of 256)               46         28             
+rx interrupt avg, cycles          160          0             
+stack used, bytes                 536        536             
+heap used, bytes                    0          0             
+W1: T2 runs 250, window_ms / 50 = 249
+W2: T2 runs 26, window_ms / 50 = 25
+
+E1 (stow) latency per window, from the EVT lines:
+  W1           n  40  min    225  avg    327  median    326  p90    359  p99    721  max    721 us  over 10 ms: 0
+  W2           none
+
+E1 by kind of press (scenario scenarios/e1-idle.yaml):
+  idle         n  40  min    225  avg    327  median    326  p90    359  p99    721  max    721 us  over 10 ms: 0
+
+  press in an idle system: latency in bins of 1 ms
+     0.. 1 ms: 40 ########################################
+     1.. 2 ms:  0 
+     2.. 3 ms:  0 
+     3.. 4 ms:  0 
+     4.. 5 ms:  0 
+     5.. 6 ms:  0 
+     6.. 7 ms:  0 
+     7.. 8 ms:  0 
+     8.. 9 ms:  0 
+     9..10 ms:  0 
+
+button: edges 3873, accepted 40, ignored 3833 (presses sent: 40)
+time command: 3 reads, backsteps max 0, read_cycles 91..91

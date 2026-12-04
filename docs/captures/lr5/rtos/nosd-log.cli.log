@@ -1,0 +1,58 @@
+   0.108 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.229 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   6.991 Starting simulation...
+   9.710 Heliostat boot OK
+   9.712 SELFTEST BEGIN version=1
+   9.713 SELFTEST adc OK raw=1025,2050,3074,4095
+   9.714 SELFTEST spi OK
+   9.716 SELFTEST sd FAIL step=init status=3
+   9.717 SELFTEST servo1 OK pulse_us=1500
+   9.718 SELFTEST servo2 OK pulse_us=1500
+   9.734 SELFTEST END total=5 passed=4 failed=1
+   9.736 [nosd-log: 18 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=4 failed=1"
+   9.738 [nosd-log: 18 s (LR3)] delay 6025ms
+  10.541 RTOS up tick_hz=1000 core_hz=12000000 heap_free=1432 tasks=5
+  20.270 [nosd-log: 18 s (LR3)] delay 100ms
+  20.959 CMD stow OK az=90 tilt=90
+  20.960 CMD resume OK
+  22.343 [nosd-log: 18 s (LR3)] delay 4000ms
+  23.036 CMD stats-reset OK
+  23.038 CMD log OK on=1
+  27.850 [nosd-log: 18 s (LR3)] delay 4000ms
+  33.384 [nosd-log: 18 s (LR3)] delay 4000ms
+  39.638 CMD log OK on=1 seq=16 stored=0 blocks=0 dropped=144 errors=12 flushes=0 flush_max_us=0
+  39.640 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+  39.641 STAT name=sense n=240 min_us=630 avg_us=635 max_us=672
+  39.642 STAT name=track n=240 min_us=901 avg_us=967 max_us=1001
+  39.740 STAT name=late n=240 min_us=86 avg_us=149 max_us=339
+  39.741 STAT name=period n=241 min_us=49747 avg_us=50000 max_us=50253
+  39.743 STAT name=cmd n=3 min_us=1936 avg_us=5132 max_us=10593
+  39.744 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+  39.745 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+  39.839 STAT load window_ms=12031 busy_ms=742 load_pm=61
+  39.840 STAT count runs=241 missed=0 rx_bytes=17 rx_errors=0 passes=0
+  39.842 STAT rx init=0 dropped=0 ring_max=76 errors=0 isr_n=80 isr_avg=206 isr_max=550
+  39.843 STAT mem ram=12288 static=9232 heap_used=0 heap_res=512 stack_used=448 stack_res=1024 stack_free=2608
+  39.877 CMD stats OK
+  39.879 CMD stats-reset OK
+  39.880 CMD sd-write FAIL step=init status=3
+  39.881 CMD sd-write FAIL step=init status=3
+  39.883 CMD sd-write FAIL step=init status=3
+  39.941 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+  39.942 STAT name=sense n=1 min_us=630 avg_us=630 max_us=630
+  39.944 STAT name=track n=1 min_us=975 avg_us=975 max_us=975
+  39.945 STAT name=late n=1 min_us=85 avg_us=85 max_us=85
+  39.946 STAT name=period n=1 min_us=49749 avg_us=49749 max_us=49749
+  39.972 STAT name=cmd n=4 min_us=2525 avg_us=6557 max_us=7963
+  39.974 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+  39.975 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+  39.977 STAT load window_ms=31 busy_ms=31 load_pm=1000
+  39.978 STAT count runs=2 missed=0 rx_bytes=51 rx_errors=0 passes=0
+  39.979 STAT rx init=0 dropped=0 ring_max=58 errors=0 isr_n=0 isr_avg=0 isr_max=0
+  39.994 STAT mem ram=12288 static=9232 heap_used=0 heap_res=512 stack_used=448 stack_res=1024 stack_free=2608
+  39.995 CMD stats OK
+  39.997 CMD button OK edges=
+  39.998 [nosd-log: 18 s (LR3)] Expected text matched: "CMD button OK edges="
+  39.999 [nosd-log: 18 s (LR3)] delay 5ms
+  40.668 0 accepted=0 ignored=0
+  40.669 [nosd-log: 18 s (LR3)] Scenario completed successfully

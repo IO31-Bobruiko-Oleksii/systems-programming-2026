@@ -1,0 +1,50 @@
+capture docs/captures/lr5/loop/sweep-uart.vcd: 4747.670 ms, load windows on D4: 11, in the serial log: 11
+bytes sent per window: counted by the receive interrupt (isr_n); bytes lost: counted by the ring (dropped); byte time 86.7 us
+
+UART AND LOAD (P = work of one loop pass outside the UART wait, pin PB6; margin = byte time - largest P)
+    X us   P avg   P max  margin  fw pm  pin pm    rx  lost  err  ok  bad  T2 in burst
+       0    41.7    46.4   +40.2     50    84.8   192     0    0   4    0     0 of 4  
+      17    60.3    79.0    +7.7     65    99.5   192     0    0   4    0     0 of 4  
+      25    77.9    86.3    +0.4     78   113.0   192     0    0   4    0     0 of 4  
+      34    85.2   107.1   -20.4     81   118.6   192     0    0   4    0     0 of 4  
+      42    95.1   120.6   -33.9     91   128.1   192     0    0   4    0     0 of 4  
+      51   105.2   130.0   -43.4     97   136.1   192     0    0   4    0     0 of 4  
+      59   111.6   140.2   -53.5    102   140.7   192     0    0   4    0     0 of 4  
+      68   120.1   137.7   -51.0    109   147.4   192     0    0   4    0     0 of 4  
+      85   133.2   150.8   -64.2    118   155.9   192     0    0   4    0     0 of 4  
+     100   152.6   167.0   -80.3    132   170.4   192     0    0   4    0     0 of 4  
+       1    54.3    68.8   +17.9     60    97.7   192     0    0   4    0     2 of 4    control
+
+RECEIVE BUFFER (STAT rx; arrived = bytes the interrupt took, read = bytes the console took from the ring,
+left = still in the ring at the end of the window; isr times in CPU cycles of the 12 MHz clock)
+    X us  arrived   read  dropped  left  ring max  errors  isr avg  isr max
+       0      192    192        0     0         1       0      110      116
+      17      192    192        0     0         1       0      110      116
+      25      192    192        0     0         1       0      110      116
+      34      192    192        0     0         5       0      110      116
+      42      192    192        0     0        10       0      110      116
+      51      192    192        0     0        13       0      110      117
+      59      192    192        0     0        14       0      110      117
+      68      192    192        0     0        16       0      110      116
+      85      192    192        0     0        20       0      110      118
+     100      192    192        0     0        23       0      110      117
+       1      192    192        0     0        31       0      110      117  control
+
+DEADLINES (T2: late + duration within 25 ms; E1: firmware reaction within 10 ms)
+    X us  period avg  period max  T2 runs  late max  missed      T2  presses  lat fw max  lat pin max      E1
+       0        1258        7654        6      5682       0      ok        0           -            -       -
+      17        1258        7517        6      5645       0      ok        0           -            -       -
+      25        1258        7358        6      5512       0      ok        0           -            -       -
+      34        1258        6978        6      5492       0      ok        0           -            -       -
+      42        1242        7421        6      4469       0      ok        0           -            -       -
+      51        1242        7012        6      4463       0      ok        0           -            -       -
+      59        1247        7665        6      5344       0      ok        0           -            -       -
+      68        1242        7012        6      5103       0      ok        0           -            -       -
+      85        1263        7331        6      4095       0      ok        0           -            -       -
+     100        1267        7397        6      5194       0      ok        0           -            -       -
+       1        1237        7345        6      4149       0      ok        0           -            -       -
+
+BREAKING POINTS (control and named windows left out, rows in order of growing X)
+  bytes dropped by the ring: not reached in this sweep
+  E1 reaction above 10 ms: not reached in this sweep
+  T2 deadline missed: not reached in this sweep

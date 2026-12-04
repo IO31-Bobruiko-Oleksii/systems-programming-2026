@@ -1,0 +1,33 @@
+capture docs/captures/lr5/loop/load.vcd: 505.907 ms
+edges per channel: D0=154  D1=14  D2=0  D3=1  D4=6435  D5=49  D6=5  D7=64
+
+window 73.492 .. 377.985 ms (304.5 ms)
+
+LOOP PASS (D0: rising edge to rising edge = one pass; high width = work of one pass outside the UART wait)
+  pass period      n=49    min=    5994.2  avg=    5999.5  max=    6004.2 us
+  pass work P      n=44    min=     86.50  avg=     86.52  max=     86.75 us   (passes without a T2 run and up to 300 us)
+  byte time 86.7 us, so the margin before a received byte is lost = -0.1 us (largest P), 0.1 us (average P)
+  P includes the two stores of the probe itself (about 1 us)
+
+TASK T2 (D1)
+  start to start   n=5     min=   47991.0  avg=   50395.7  max=   53999.2 us
+  pulse width      n=6     min=     831.2  avg=     832.2  max=     834.0 us
+  start jitter (largest minus smallest offset from the ideal 50 ms grid): 4007.5 us
+T1 SENSE (D7: from the start of the first to the end of the fourth conversion)
+  burst length     n=6     min=     609.2  avg=     609.4  max=     609.5 us   (conversions per run: [4])
+
+CPU TIME
+  T2 pulses add up to 4.99 ms = 16.4 permille of the window
+  loop-busy pin high  13.62 ms = 44.7 permille (all work outside the UART wait, the per-pass cost P included)
+
+COMPARISON with the firmware (STAT lines, cycle counter), all in us unless noted: min / avg / max
+  metric                     firmware (cycle counter)           logic analyzer                     difference
+  loop pass period           3616.0 / 5941.0 / 6005.0           5994.2 / 5999.5 / 6004.2           avg +58.5, max -0.8  the firmware counts passes with tracking on
+  T2 duration                834.0 / 835.0 / 837.0              831.2 / 832.2 / 834.0              avg -2.8, max -3.0  analyzer pulse starts after the time stamp
+  T2 start to start          47995.0 / 50423.0 / 54004.0        47991.0 / 50395.7 / 53999.2        avg -27.4, max -4.8
+  T1 sense                   629.0 / 629.0 / 629.0              609.2 / 609.4 / 609.5              avg -19.6, max -19.6  analyzer: first start to last end only, firmware: whole call
+  passes counted             51                                 50                                 
+  T2 start jitter (us)       4004.0                             4007.5                             difference +3.5
+  T2 runs                    6                                  6                                  
+  busy time (ms)             10                                 5.0 (T2 only)                      firmware busy = T2 + commands + log flushes
+  load (permille)            36                                 16.4 (T2 only)                     

@@ -1,0 +1,16 @@
+lr5_pass qp: elf=firmware/build/qp/firmware.elf sha256=b355870d9274 date=2026-12-04 13:06:27 selection=all
+s3-worst    OK                          227 s
+s2-nominal  OK                          232 s
+s1-idle     FAIL rc=1 fatal_lines=0     602 s
+e1-idle     OK                          140 s
+nosd-log    OK                           41 s
+park        OK                          202 s
+stow        OK                           33 s
+lr5_pass qp: elf=firmware/build/qp/firmware.elf sha256=b355870d9274 date=2026-12-04 14:40:02 selection=stats burst flood sweep-uart sweep-ms load
+stats       FAIL rc=1 fatal_lines=0      27 s
+burst       OK                            8 s
+flood       FAIL rc=1 fatal_lines=0      74 s
+sweep-uart  OK                           31 s
+sweep-ms    OK                           34 s
+load        OK                            5 s
+lr5_pass qp: 2 failed, 179 s in all

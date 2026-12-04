@@ -1,0 +1,331 @@
+   0.119 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   2.243 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   5.803 Starting simulation...
+   9.314 Heliostat boot OK
+   9.316 SELFTEST BEGIN version=1
+   9.317 SELFTEST adc OK raw=1025,2050,3074,4095
+   9.318 SELFTEST spi OK
+   9.407 SELFTEST sd OK type=V2HC sig=55AA
+   9.409 SELFTEST servo1 OK pulse_us=1500
+   9.410 SELFTEST servo2 OK pulse_us=1500
+   9.412 SELFTEST END total=5 passed=5 failed=0
+   9.413 [s3-worst: 36 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+  12.688 [s3-worst: 36 s (LR3)] delay 100ms
+  13.391 CMD stow OK az=90 tilt=90
+  13.392 CMD resume OK
+  13.394 CMD log OK on=1
+  14.120 [s3-worst: 36 s (LR3)] delay 50ms
+  14.813 CMD stats-reset OK
+  16.141 [s3-worst: 36 s (LR3)] delay 100ms
+  16.897 CMD track OK az=91 tilt=91 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=3 missed=0 errors=0
+  16.898 CMD adc OK raw=2048,3686,2048,2048
+  16.900 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  16.901 CMD button OK edges=0 accepted=0 ignored=0
+  17.589 [s3-worst: 36 s (LR3)] delay 100ms
+  18.377 CMD sd-write OK block=16000 us=12573
+  19.151 [s3-worst: 36 s (LR3)] delay 3ms
+  20.474 [s3-worst: 36 s (LR3)] delay 10ms
+  21.808 [s3-worst: 36 s (LR3)] delay 250ms
+  22.522 CMD sd-write OK block=16000 us=13118
+  22.524 EVT stow t_us=397027 lat_us=17196
+  23.488 [s3-worst: 36 s (LR3)] delay 5ms
+  24.819 [s3-worst: 36 s (LR3)] delay 10ms
+  26.153 [s3-worst: 36 s (LR3)] delay 250ms
+  26.871 CMD sd-write OK block=16000 us=12863
+  26.872 EVT stow t_us=662030 lat_us=14651
+  27.745 [s3-worst: 36 s (LR3)] delay 7ms
+  29.074 [s3-worst: 36 s (LR3)] delay 10ms
+  30.409 CMD sd-write O
+  30.411 [s3-worst: 36 s (LR3)] delay 250ms
+  31.104 K block=16000 us=12632
+  31.105 EVT stow t_us=929072 lat_us=12366
+  31.972 [s3-worst: 36 s (LR3)] delay 4000ms
+  32.659 CMD resume OK
+  38.085 [s3-worst: 36 s (LR3)] delay 100ms
+  38.794 CMD log OK on=1 seq=88 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12649
+  38.795 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=103 missed=0 errors=0
+  38.797 CMD adc OK raw=2048,2048,2048,2048
+  38.831 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  38.888 [s3-worst: 36 s (LR3)] delay 121ms
+  40.314 [s3-worst: 36 s (LR3)] delay 10ms
+  40.987 EVT stow t_us=5410438 lat_us=3697
+  41.645 [s3-worst: 36 s (LR3)] delay 250ms
+  43.252 [s3-worst: 36 s (LR3)] delay 9ms
+  44.582 [s3-worst: 36 s (LR3)] delay 10ms
+  45.916 CMD sd-write OK block=16000 us=1
+  45.918 [s3-worst: 36 s (LR3)] delay 250ms
+  46.611 2890
+  46.612 EVT stow t_us=5679445 lat_us=10622
+  47.492 [s3-worst: 36 s (LR3)] delay 11ms
+  48.824 [s3-worst: 36 s (LR3)] delay 10ms
+  49.499 CMD sd-write OK block=16000 us=12864
+  50.155 EVT st
+  50.157 [s3-worst: 36 s (LR3)] delay 250ms
+  50.872 ow t_us=5950467 lat_us=8554
+  51.726 [s3-worst: 36 s (LR3)] delay 13ms
+  53.064 [s3-worst: 36 s (LR3)] delay 10ms
+  53.738 CMD sd-write OK block=16000 us=12774
+  54.395 EVT stow t_us=6223511 lat_us
+  54.397 [s3-worst: 36 s (LR3)] delay 250ms
+  55.083 =6464
+  55.949 [s3-worst: 36 s (LR3)] delay 4000ms
+  56.639 CMD resume OK
+  62.179 [s3-worst: 36 s (LR3)] delay 100ms
+  62.885 CMD button OK edges=749 accepted=7 ignored=742
+  62.886 CMD log OK on=1 seq=92 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12649
+  62.888 CMD track OK az=89 tilt=89 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=209 missed=0 errors=0
+  62.919 CMD adc OK raw=2048,410,2048,2048
+  63.605 [s3-worst: 36 s (LR3)] delay 300ms
+  64.313 CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=210 missed=0 errors=0
+  64.314 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.378 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.380 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.381 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.421 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.422 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.477 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.478 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.480 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.523 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.524 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.589 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.590 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.592 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.653 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.656 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.659 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.692 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.694 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  65.384 [s3-worst: 36 s (LR3)] delay 15ms
+  66.732 [s3-worst: 36 s (LR3)] delay 10ms
+  67.405 CMD sd-write OK block=16000 us=12571
+  67.406 EVT stow t_us=10898905 lat_us=4355
+  68.062 [s3-worst: 36 s (LR3)] delay 250ms
+  69.610 [s3-worst: 36 s (LR3)] delay 17ms
+  70.972 CMD sd-write O
+  70.974 [s3-worst: 36 s (LR3)] delay 10ms
+  71.642 K block=16000 us=12570
+  71.644 EVT stow t_us=11175934 lat_us=2258
+  72.299 [s3-worst: 36 s (LR3)] delay 250ms
+  73.847 [s3-worst: 36 s (LR3)] delay 19ms
+  75.200 CMD sd-write OK block=16000 us=12556
+  75.202 [s3-worst: 36 s (LR3)] delay 10ms
+  75.874 EVT stow t_us=11454949 lat_us=252
+  76.538 [s3-worst: 36 s (LR3)] delay 250ms
+  78.102 [s3-worst: 36 s (LR3)] delay 4000ms
+  78.787 CMD resume OK
+  84.229 [s3-worst: 36 s (LR3)] delay 100ms
+  84.957 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  84.958 CMD button OK edges=1075 accepted=10 ignored=1065
+  84.959 CMD log OK on=1 seq=183 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=12652
+  85.018 CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=313 missed=0 errors=0
+  85.710 [s3-worst: 36 s (LR3)] delay 100ms
+  86.418 CMD sd-write OK block=16000 us=12573
+  87.133 [s3-worst: 36 s (LR3)] delay 21ms
+  87.823 CMD sd-write OK block=16000 us=12572
+  88.479 [s3-worst: 36 s (LR3)] delay 10ms
+  89.155 EVT stow t_us=15936334 lat_us=3801
+  89.812 [s3-worst: 36 s (LR3)] delay 250ms
+  91.363 [s3-worst: 36 s (LR3)] delay 23ms
+  92.056 CMD sd-write OK block=16000 us=12570
+  92.714 [s3-worst: 36 s (LR3)] delay 10ms
+  93.394 EVT stow t_us=16219406 lat_us=1728
+  94.049 [s3-worst: 36 s (LR3)] delay 250ms
+  95.649 [s3-worst: 36 s (LR3)] delay 25ms
+  96.345 CMD sd-write OK block=16000 us=12566
+  96.999 [s3-worst: 36 s (LR3)] delay 10ms
+  97.669 EVT stow t_us=16504352 lat_us=817
+  98.327 [s3-worst: 36 s (LR3)] delay 250ms
+  99.888 [s3-worst: 36 s (LR3)] delay 4000ms
+ 100.576 CMD resume OK
+ 106.079 [s3-worst: 36 s (LR3)] delay 100ms
+ 106.775 CMD adc OK raw=2048,3686,2048,2048
+ 106.777 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 106.778 CMD button OK edges=1309 accepted=13 ignored=1296
+ 106.780 CMD log OK on=1 seq=186 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=12652
+ 106.869 [s3-worst: 36 s (LR3)] delay 327ms
+ 108.533 [s3-worst: 36 s (LR3)] delay 10ms
+ 109.201 EVT stow t_us=21191739 lat_us=3402
+ 109.865 [s3-worst: 36 s (LR3)] delay 250ms
+ 111.491 [s3-worst: 36 s (LR3)] delay 27ms
+ 112.192 CMD sd-write OK block=16000 us=12563
+ 112.847 [s3-worst: 36 s (LR3)] delay 10ms
+ 113.518 EVT stow t_us=21478763 lat_us=3376
+ 114.175 [s3-worst: 36 s (LR3)] delay 250ms
+ 115.728 [s3-worst: 36 s (LR3)] delay 3ms
+ 117.044 [s3-worst: 36 s (LR3)] delay 10ms
+ 118.383 [s3-worst: 36 s (LR3)] delay 250ms
+ 119.073 CMD sd-write OK block=16000 us=12917
+ 119.077 EVT stow t_us=21741812 lat_us=16582
+ 119.923 [s3-worst: 36 s (LR3)] delay 5ms
+ 121.253 [s3-worst: 36 s (LR3)] delay 10ms
+ 122.636 [s3-worst: 36 s (LR3)] delay 250ms
+ 123.336 CMD sd-write OK block=16000 us=12686
+ 123.337 EVT stow t_us=22006859 lat_us=14402
+ 124.266 [s3-worst: 36 s (LR3)] delay 4000ms
+ 124.983 CMD resume OK
+ 131.931 [s3-worst: 36 s (LR3)] delay 100ms
+ 132.647 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=524 missed=0 errors=0
+ 132.648 CMD adc OK raw=2048,2048,2048,2048
+ 132.650 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 132.670 CMD button OK edges=1737 accepted=17 ignored=1720
+ 133.364 [s3-worst: 36 s (LR3)] delay 300ms
+ 134.069 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=526 missed=0 errors=0
+ 134.070 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=526 missed=0 errors=0
+ 134.110 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=526 missed=0 errors=0
+ 134.111 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 134.113 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 134.154 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 134.155 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 134.157 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 134.196 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 134.198 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 134.199 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 134.236 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 134.237 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 134.294 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 134.295 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 134.297 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 134.322 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 134.325 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 134.326 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 134.345 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+ 135.028 [s3-worst: 36 s (LR3)] delay 7ms
+ 136.348 [s3-worst: 36 s (LR3)] delay 10ms
+ 137.680 CMD sd-write O
+ 137.682 [s3-worst: 36 s (LR3)] delay 250ms
+ 138.406 K block=16000 us=12648
+ 138.407 EVT stow t_us=26674221 lat_us=12383
+ 139.306 [s3-worst: 36 s (LR3)] delay 9ms
+ 140.643 [s3-worst: 36 s (LR3)] delay 10ms
+ 141.985 CMD sd-write OK block=16000 us=12
+ 141.987 [s3-worst: 36 s (LR3)] delay 250ms
+ 142.683 759
+ 142.685 EVT stow t_us=26943254 lat_us=10447
+ 143.556 [s3-worst: 36 s (LR3)] delay 11ms
+ 144.894 [s3-worst: 36 s (LR3)] delay 10ms
+ 145.569 CMD sd-write OK block=16000 us=12815
+ 146.230 EVT st
+ 146.231 [s3-worst: 36 s (LR3)] delay 250ms
+ 146.962 ow t_us=27214243 lat_us=8506
+ 147.820 [s3-worst: 36 s (LR3)] delay 4000ms
+ 148.532 CMD resume OK
+ 154.073 [s3-worst: 36 s (LR3)] delay 100ms
+ 154.773 CMD log OK on=1 seq=281 stored=272 blocks=17 dropped=0 errors=0 flushes=17 flush_max_us=12652
+ 154.775 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=628 missed=0 errors=0
+ 154.776 CMD adc OK raw=2048,410,2048,2048
+ 154.837 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 155.588 [s3-worst: 36 s (LR3)] delay 100ms
+ 156.301 CMD sd-write OK block=16000 us=12573
+ 157.126 [s3-worst: 36 s (LR3)] delay 13ms
+ 158.468 [s3-worst: 36 s (LR3)] delay 10ms
+ 159.139 CMD sd-write OK block=16000 us=12920
+ 159.796 EVT stow t_us=31687634 lat
+ 159.797 [s3-worst: 36 s (LR3)] delay 250ms
+ 160.546 _us=6592
+ 161.545 [s3-worst: 36 s (LR3)] delay 15ms
+ 162.881 [s3-worst: 36 s (LR3)] delay 10ms
+ 163.554 CMD sd-write OK block=16000 us=12570
+ 163.556 EVT stow t_us=31962637 lat_us=4418
+ 164.211 [s3-worst: 36 s (LR3)] delay 250ms
+ 165.763 [s3-worst: 36 s (LR3)] delay 17ms
+ 167.107 CMD sd-write O
+ 167.108 [s3-worst: 36 s (LR3)] delay 10ms
+ 167.779 K block=16000 us=12563
+ 167.781 EVT stow t_us=32239682 lat_us=2282
+ 168.438 [s3-worst: 36 s (LR3)] delay 250ms
+ 169.983 [s3-worst: 36 s (LR3)] delay 4000ms
+ 170.670 CMD resume OK
+ 176.227 [s3-worst: 36 s (LR3)] delay 100ms
+ 176.930 CMD button OK edges=2390 accepted=23 ignored=2367
+ 176.932 CMD log OK on=1 seq=368 stored=368 blocks=23 dropped=0 errors=0 flushes=23 flush_max_us=12888
+ 176.966 CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=729 missed=0 errors=0
+ 176.968 CMD adc OK raw=2048,2048,2048,2048
+ 176.996 [s3-worst: 36 s (LR3)] delay 514ms
+ 178.830 [s3-worst: 36 s (LR3)] delay 10ms
+ 179.501 EVT stow t_us=37114067 lat_us=5073
+ 180.161 [s3-worst: 36 s (LR3)] delay 250ms
+ 181.740 [s3-worst: 36 s (LR3)] delay 19ms
+ 183.093 CMD sd-write OK block=16000 us=1257
+ 183.094 [s3-worst: 36 s (LR3)] delay 10ms
+ 183.768 2
+ 183.769 EVT stow t_us=37393164 lat_us=210
+ 184.430 [s3-worst: 36 s (LR3)] delay 250ms
+ 185.986 [s3-worst: 36 s (LR3)] delay 21ms
+ 186.673 CMD sd-write OK block=16000 us=12572
+ 187.332 [s3-worst: 36 s (LR3)] delay 10ms
+ 188.014 EVT stow t_us=37674897 lat_us=3241
+ 188.674 [s3-worst: 36 s (LR3)] delay 250ms
+ 190.250 [s3-worst: 36 s (LR3)] delay 23ms
+ 190.942 CMD sd-write OK block=16000 us=12573
+ 191.601 [s3-worst: 36 s (LR3)] delay 10ms
+ 192.281 EVT stow t_us=37957137 lat_us=3002
+ 192.936 [s3-worst: 36 s (LR3)] delay 250ms
+ 194.572 [s3-worst: 36 s (LR3)] delay 4000ms
+ 195.270 CMD resume OK
+ 201.824 [s3-worst: 36 s (LR3)] delay 100ms
+ 202.530 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 202.531 CMD button OK edges=2889 accepted=27 ignored=2862
+ 202.533 CMD log OK on=1 seq=372 stored=368 blocks=23 dropped=0 errors=0 flushes=23 flush_max_us=12888
+ 202.563 CMD track OK az=91 tilt=91 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=844 missed=0 errors=0
+ 203.258 [s3-worst: 36 s (LR3)] delay 300ms
+ 203.960 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=845 missed=0 errors=0
+ 203.961 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=845 missed=0 errors=0
+ 204.002 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=845 missed=0 errors=0
+ 204.004 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 204.005 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 204.042 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 204.043 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 204.044 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 204.084 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 204.086 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 204.087 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 204.125 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 204.127 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 204.128 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 204.166 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 204.167 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 204.213 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 204.214 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 204.216 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 204.244 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 204.942 [s3-worst: 36 s (LR3)] delay 25ms
+ 205.629 CMD sd-write OK block=16000 us=12573
+ 206.284 [s3-worst: 36 s (LR3)] delay 10ms
+ 206.595 EVT stow t_us=42642537 lat_us=5600
+ 207.251 [s3-worst: 36 s (LR3)] delay 250ms
+ 208.816 [s3-worst: 36 s (LR3)] delay 27ms
+ 209.511 CMD sd-write OK block=16000 us=12573
+ 210.167 [s3-worst: 36 s (LR3)] delay 10ms
+ 210.846 EVT stow t_us=42929566 lat_us=3573
+ 211.503 [s3-worst: 36 s (LR3)] delay 250ms
+ 213.190 [s3-worst: 36 s (LR3)] delay 3ms
+ 214.520 [s3-worst: 36 s (LR3)] delay 10ms
+ 215.854 [s3-worst: 36 s (LR3)] delay 250ms
+ 216.562 CMD sd-write OK block=16000 us=13035
+ 216.563 EVT stow t_us=43192607 lat_us=16704
+ 217.506 [s3-worst: 36 s (LR3)] delay 4000ms
+ 218.210 CMD resume OK
+ 224.233 STAT name=loop n=8571 min_us=36 avg_us=5520 max_us=22984
+ 224.234 STAT name=sense n=946 min_us=629 avg_us=630 max_us=726
+ 224.235 STAT name=track n=946 min_us=810 avg_us=878 max_us=1085
+ 224.237 STAT name=late n=946 min_us=1 avg_us=3558 max_us=19676
+ 224.278 STAT name=period n=946 min_us=36154 avg_us=50005 max_us=66848
+ 224.280 STAT name=cmd n=136 min_us=1577 avg_us=11435 max_us=18356
+ 224.281 STAT name=logflush n=28 min_us=12641 avg_us=12664 max_us=12888
+ 224.283 STAT name=stow n=30 min_us=210 avg_us=6885 max_us=17196
+ 224.284 STAT load window_ms=47308 busy_ms=2741 load_pm=57
+ 224.319 STAT count runs=946 missed=0 rx_bytes=1067 rx_errors=0 passes=8571
+ 224.320 STAT rx init=0 dropped=0 ring_max=114 errors=0 isr_n=1121 isr_avg=109 isr_max=118
+ 224.322 STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=1184 stack_res=1024 stack_free=8504
+ 224.323 CMD stats OK
+ 224.363 CMD log-flush OK stored=464 blocks=29 us=18
+ 224.364 CMD log OK on=1 seq=464 stored=464 blocks=29 dropped=0 errors=0 flushes=29 flush_max_us=12888
+ 224.411 CMD log-get OK n=0 t_ms=150 raw=2048,3686,2048,2048 az=91 tilt=91 flags=3 ok=1
+ 224.455 CMD log-get OK n=90 t_ms=5914 raw=2048,2048,2048,2048 az=90 tilt=90 flags=8 ok=1
+ 224.456 CMD log-get OK n=180 t_ms=15553 raw=2048,410,2048,2048 az=12 tilt=12 flags=3 ok=1
+ 224.458 CMD button OK edges=
+ 224.459 [s3-worst: 36 s (LR3)] Expected text matched: "CMD button OK edges="
+ 224.460 [s3-worst: 36 s (LR3)] delay 5ms
+ 225.119 3204 accepted=30 ignored=3174
+ 225.121 [s3-worst: 36 s (LR3)] Scenario completed successfully

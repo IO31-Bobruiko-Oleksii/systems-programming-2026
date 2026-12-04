@@ -1,0 +1,36 @@
+capture docs/captures/lr5/qp/burst.vcd: 1461.485 ms, 21 `track` lines on the receive line, 21 replies on the transmit line
+serial log: 21 replies
+
+lines of the burst are sent back to back; reply start / end = time from the end of the
+line to the first / last byte of its reply; the deadline is 100 ms
+
+  #    line end   reply bytes   reply start   reply end   verdict (end)
+ single     0.000 ms      100      2329.9 us   13379.4 us   ok
+      1   300.000 ms      100      2825.9 us   14354.1 us   ok
+      2   300.520 ms      100     16418.2 us   26121.4 us   ok
+      3   301.040 ms      100     28149.1 us   37864.6 us   ok
+      4   301.560 ms      100     39891.8 us   49622.4 us   ok
+      5   302.080 ms      100     51649.8 us   62780.4 us   ok
+      6   302.600 ms      100     64811.9 us   74524.1 us   ok
+      7   303.120 ms      100     76556.8 us   86288.0 us   ok
+      8   303.640 ms      100     88283.8 us   97993.8 us   ok
+      9   304.160 ms      100    101344.4 us  111059.1 us   MISSED
+     10   304.680 ms      100    113055.9 us  122763.3 us   MISSED
+     11   305.200 ms      100    124759.6 us  134470.3 us   MISSED
+     12   305.720 ms      100    136497.5 us  146227.6 us   MISSED
+     13   306.240 ms      100    149606.1 us  159324.9 us   MISSED
+     14   306.760 ms      100    161324.4 us  171091.4 us   MISSED
+     15   307.280 ms      100    173127.3 us  182894.1 us   MISSED
+     16   307.800 ms      100    184925.7 us  194635.5 us   MISSED
+     17   308.320 ms      100    197851.6 us  207570.6 us   MISSED
+     18   308.840 ms      100    209602.5 us  219330.5 us   MISSED
+     19   309.360 ms      100    221362.0 us  231072.8 us   MISSED
+     20   309.880 ms      100    233073.0 us  242779.0 us   MISSED
+
+single line: reply starts after 2329.9 us and ends after 13379.4 us
+burst of 20: first reply ends after 14354.1 us, last after 242779.0 us
+burst: replies that end later than 100 ms: 12 of 20; start later than 100 ms: 12 of 20
+burst: one reply per 12542.4 us, end to end
+burst: a reply of 100 bytes takes 9882.5 us: 93.4 us per byte (the median of two frames), 8N1 at this baud rate needs 86.7 us
+burst: from the end of a reply to the start of the next one: avg 2746.5 us, min 2515.8 us
+T2 in the burst: 5 runs, start to start: 50.0 ms, 50.0 ms, 50.0 ms, 50.0 ms
