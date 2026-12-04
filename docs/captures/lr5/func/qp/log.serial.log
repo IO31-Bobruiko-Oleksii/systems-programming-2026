@@ -7,3 +7,6 @@ SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
 SELFTEST END total=5 passed=5 failed=0CMD log OK on=1CMD log OK on=1 seq=89 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12631
+CMD log-flush OK stored=89 blocks=5 us=11880
+CMD log-get OK n=0 t_ms=101 raw=1025,2050,3074,4095 az=92 tilt=88 flags=3 ok=1
+CMD log-get OK n=88 t_ms=4501 raw=1025,2050,3074,4095 az=180 tilt=0 flags=3 ok=1CMD log-get FAIL reason=range stored=89

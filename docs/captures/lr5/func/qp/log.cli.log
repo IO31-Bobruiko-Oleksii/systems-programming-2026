@@ -10,11 +10,27 @@ SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
 SELFTEST END total=5 passed=5 failed=0
-[log: tracking moves are stored on the SD card in 32-byte records and read back (LR3, FR-05)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
-[log: tracking moves are stored on the SD card in 32-byte records and read back (LR3, FR-05)] delay 25ms
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 25ms
 CMD log OK on=1
-[log: tracking moves are stored on the SD card in 32-byte records and read back (LR3, FR-05)] Expected text matched: "CMD log OK on=1"
-[log: tracking moves are stored on the SD card in 32-byte records and read back (LR3, FR-05)] delay 5998ms
-CMD log OK on=1 seq=89 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12631
-
-Timeout: simulation did not finish in 120000ms
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "CMD log OK on=1"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 5998ms
+CMD log OK on=1 seq=89 stored=80 blocks=5 dropped=0 errors=0 flushes=5
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "CMD log OK on=1 seq=89 stored=80 blocks=5 dropped=0 errors=0 flushes=5"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 43ms
+ flush_max_us=12631
+CMD log-flush OK stored=89
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "CMD log-flush OK stored=89"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 33ms
+ blocks=5 us=11880
+CMD log-get OK n=0 t_ms=
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "CMD log-get OK n=0 t_ms="
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 33ms
+101 raw=1025,2050,3074,4095 az=92 tilt=88 flags=3 ok=1
+CMD log-get OK n=88 t_ms=4501 raw=1025,2050,3074,4095 az=180 tilt=0 flags=3 ok=1
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "az=180 tilt=0 flags=3 ok=1"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 32ms
+CMD log-get FAIL reason=range stored=89
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Expected text matched: "CMD log-get FAIL reason=range stored=89"
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] delay 20ms
+[log, QP/C variant: the first tracking step comes before `log on`, 89 records are stored (LR3, FR-05)] Scenario completed successfully
