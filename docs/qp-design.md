@@ -6,7 +6,7 @@
 |---|---|
 | Every LR4 task becomes an AO; priority n of an AO is FreeRTOS priority n | section 2, seven AOs, priorities 7 to 1 |
 | An AO never blocks | no `vTaskDelay`, `xSemaphoreTake`, `xQueueReceive`, `ulTaskNotifyTake`, `HAL_Delay`, flag-wait loop in AO code; waiting is a state plus an event (section 7 lists the two bounded polled hardware accesses and why they are the only exceptions) |
-| Events only; no shared variables except measurement counters | section 4 (events), section 11 (the counters) |
+| Events only; no shared variables except measurement counters | section 4 (events), section 11 (the counters); the data shared with ISRs is exception E-4 of section 12 |
 | One AO owns each shared resource, requests carry `replyTo` | section 5: ADC to Sensor, servos and tracker state to Controller, SPI and SD to Bus, UART TX to Uart, log buffer to Logger |
 | ISRs only post, with the `FromISR` calls | section 9 |
 | FreeRTOS visible only in `bsp.c`, `main.c`, hooks and the measurement code | section 12 (grep check) |
@@ -358,16 +358,20 @@ first prints two lines, `bus.c:86` (`vTaskDelay(pdMS_TO_TICKS(QPF_BUS_DELAY_MS))
 `#ifdef QPF_BUS_POLL_BLOCK`: they are the deliberately wrong variants of 9.3 scenario 2 (a
 blocking call in a handler, `tools/lr5_variants.tbl`) and are not compiled into the product
 image, where no `QPF_` macro is set. The other variant code (mutex, binary semaphore, hog task)
-keeps all FreeRTOS calls in `bsp.c`. Exceptions, each with its text in the report:
+keeps all FreeRTOS calls in `bsp.c`. Exceptions E-1 to E-4, each with its text in the report:
 
 | Id | Where | What | Measurement that shows it is short |
 |---|---|---|---|
 | E-1 | `Uart` slices | polled USART flag, 8 bytes per step | probe, 216 slices: 0.69 to 0.74 ms |
 | E-2 | `Bus` read and the first write step | polled SPI transfer | probe: read 10.15 to 10.16 ms, write start 9.92 to 9.93 ms; Bus is below Sensor and Controller (S3: `E1` unaffected, `docs/comparison.md`) |
 | E-3 | `Bus` init | polled SD init, runs once per card | probe: 3.85 to 3.86 ms |
+| E-4 | data shared with ISRs: `plat_button` (edge count, first-edge stamp), the receive ring and its counters | written in an ISR, read in an AO handler without an event | `plat_button_take` reads and clears under PRIMASK; the ring has one producer (the ISR) and one consumer (Console); `l_rxSeq` has one writer (the ISR) and `l_rxSeen` one (the tick hook) |
 
 The `plat_*` and `sdcard` drivers are outside `firmware/qp/src` and contain the polled loops
 that E-1 to E-3 name; they contain no OS call.
+E-4 is the one exception to "events only": the first-edge stamp of the button has to be taken in the
+interrupt (E1 is counted from the edge, not from the wake-up), and one event per received byte would make the
+ISR depend on the queue (problem 1 of the report).
 
 ## 13. Files
 

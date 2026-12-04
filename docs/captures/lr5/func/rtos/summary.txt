@@ -1,0 +1,11 @@
+lr5_func rtos: elf=firmware/build/ref/rtos/firmware.elf sha256=b4a2875c1afe date=2026-12-04 20:31:30
+boot       PASS
+adc        PASS
+servo      PASS
+track      PASS
+calibrate  PASS
+log        PASS
+sdread     PASS
+park       PASS
+console    PASS
+lr5_func rtos: 0 failed

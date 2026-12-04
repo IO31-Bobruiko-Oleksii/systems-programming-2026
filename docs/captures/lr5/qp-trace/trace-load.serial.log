@@ -1,0 +1,23 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0CMD load OK us=30000 ms=700EVT stow t_us=225370 lat_us=227
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=14 min_us=475 avg_us=475 max_us=475
+STAT name=track n=15 min_us=903 avg_us=912 max_us=954
+STAT name=late n=15 min_us=183 avg_us=209 max_us=230
+STAT name=period n=14 min_us=49954 avg_us=50000 max_us=50047
+STAT name=cmd n=1 min_us=5431 avg_us=5431 max_us=5431
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=1 min_us=227 avg_us=227 max_us=227
+STAT load window_ms=717 busy_ms=650 load_pm=907
+STAT count runs=16 missed=0 rx_bytes=0 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=0 errors=0 isr_n=0 isr_avg=0 isr_max=0
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+EVT load done us=30000 ms=717
+CMD button OK edges=6 accepted=1 ignored=5

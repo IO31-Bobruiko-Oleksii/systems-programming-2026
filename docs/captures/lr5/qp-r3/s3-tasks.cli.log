@@ -1,0 +1,364 @@
+   0.117 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   2.668 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   6.598 Starting simulation...
+   9.337 Heliostat boot OK
+   9.339 QP up tick_hz=1000 core_hz=12000000 active=7
+   9.340 SELFTEST BEGIN version=1
+   9.342 SELFTEST adc OK raw=1025,2050,3074,4095
+   9.343 SELFTEST spi OK
+   9.532 SELFTEST sd OK type=V2HC sig=55AA
+   9.535 SELFTEST servo1 OK pulse_us=1500
+   9.537 SELFTEST servo2 OK pulse_us=1500
+   9.538 SELFTEST END total=5 passed=5 failed=0
+   9.540 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+  12.854 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  13.566 CMD stow OK az=90 tilt=90
+  13.567 CMD resume OK
+  13.569 CMD log OK on=1
+  14.343 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 50ms
+  15.040 CMD stats-reset OK
+  16.382 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  17.152 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=3 missed=0 errors=0
+  17.156 CMD adc OK raw=2048,3686,2048,2048
+  17.159 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  17.241 CMD button OK edges=0 accepted=0 ignored=0
+  17.997 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  18.775 CMD sd-write OK block=16000 us=13863
+  19.513 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 3ms
+  20.850 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  22.206 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  22.934 EVT stow t_us=409354 lat_us=306
+  22.935 CMD sd-write OK block=16000 us=18072
+  23.804 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 5ms
+  25.149 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  26.543 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  27.239 EVT stow t_us=674410 lat_us=302
+  27.240 CMD sd-write OK block=16000 us=17145
+  28.102 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 7ms
+  29.449 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  30.324 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  31.038 EVT stow t_us=941400 lat_us=340
+  31.040 CMD sd-write OK block=16000 us=17177
+  31.907 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+  32.598 CMD resume OK
+  38.075 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  38.800 CMD log OK on=1 seq=87 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12625
+  38.802 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=104 missed=0 errors=0
+  38.803 CMD adc OK raw=2048,2048,2048,2048
+  38.857 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  38.883 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 121ms
+  40.328 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  41.015 EVT stow t_us=5422839 lat_us=335
+  41.679 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  43.248 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 9ms
+  44.593 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  45.949 E
+  45.950 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  46.668 VT stow t_us=5691927 lat_us=321
+  46.669 CMD sd-write OK block=16000 us=15121
+  47.533 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 11ms
+  48.879 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  50.250 EVT stow t
+  50.252 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  50.945 _us=5962816 lat_us=359
+  50.947 CMD sd-write OK block=16000 us=16222
+  51.816 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 13ms
+  53.184 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  53.874 EVT stow t_us=6235831 lat_us=363
+  54.535 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  55.229 CMD sd-write OK block=16000 us=14899
+  56.105 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+  56.803 CMD resume OK
+  62.443 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  63.169 CMD button OK edges=829 accepted=7 ignored=822
+  63.171 CMD log OK on=1 seq=91 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12625
+  63.173 CMD track OK az=89 tilt=89 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=210 missed=0 errors=0
+  63.203 CMD adc OK raw=2048,410,2048,2048
+  63.881 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 300ms
+  64.608 CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.609 CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  64.663 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.664 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.666 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.718 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  64.720 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.770 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.772 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  64.773 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.824 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.825 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.828 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  64.893 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.894 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.945 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.948 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  64.950 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+  65.005 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+  65.006 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+  65.719 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 15ms
+  67.099 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  67.786 EVT stow t_us=10911380 lat_us=896
+  68.448 CMD sd-write OK 
+  68.449 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  69.141 block=16000 us=15533
+  70.019 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 17ms
+  71.408 CMD s
+  71.410 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  72.086 d-write OK block=16000 us=12499
+  72.087 EVT stow t_us=11188304 lat_us=300
+  72.749 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  74.314 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 19ms
+  75.677 CMD sd-write 
+  75.679 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  76.367 OK block=16000 us=13719
+  76.368 EVT stow t_us=11467323 lat_us=291
+  77.037 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  78.600 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+  79.286 CMD resume OK
+  84.845 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  85.559 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  85.560 CMD button OK edges=1018 accepted=10 ignored=1008
+  85.562 CMD log OK on=1 seq=182 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=14282
+  85.623 CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=314 missed=0 errors=0
+  86.296 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+  87.044 CMD sd-write OK block=16000 us=12499
+  87.730 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 21ms
+  88.429 CMD sd-write OK block=16000 us=12499
+  89.096 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  89.777 EVT stow t_us=15948661 lat_us=303
+  90.443 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  92.033 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 23ms
+  92.754 CMD sd-write OK block=16000 us=13771
+  93.426 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  94.131 EVT stow t_us=16231663 lat_us=328
+  94.797 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+  96.384 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 25ms
+  97.087 CMD sd-write OK block=16000 us=12499
+  97.765 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+  98.445 EVT stow t_us=16516692 lat_us=363
+  99.112 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 100.708 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 101.398 CMD resume OK
+ 106.930 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 107.647 CMD adc OK raw=2048,3686,2048,2048
+ 107.650 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 107.653 CMD button OK edges=1371 accepted=13 ignored=1358
+ 107.678 CMD log OK on=1 seq=185 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=14282
+ 107.702 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 327ms
+ 109.355 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 110.035 EVT stow t_us=21204112 lat_us=319
+ 110.703 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 112.293 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 27ms
+ 112.997 CMD sd-write OK block=16000 us=12493
+ 113.662 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 114.354 EVT stow t_us=21491217 lat_us=290
+ 115.020 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 116.621 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 3ms
+ 117.954 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 119.310 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 120.024 EVT stow t_us=21754167 lat_us=301
+ 120.025 CMD sd-write OK block=16000 us=16846
+ 120.894 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 5ms
+ 122.239 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 123.595 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 124.302 EVT stow t_us=22019166 lat_us=309
+ 124.303 CMD sd-write OK block=16000 us=17348
+ 125.174 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 125.871 CMD resume OK
+ 131.353 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 132.074 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=525 missed=0 errors=0
+ 132.075 CMD adc OK raw=2048,2048,2048,2048
+ 132.077 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 132.106 CMD button OK edges=1610 accepted=17 ignored=1593
+ 132.805 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 300ms
+ 133.520 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 133.521 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 133.576 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+ 133.578 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 133.581 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 133.631 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 133.632 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+ 133.691 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 133.692 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 133.694 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 133.754 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+ 133.755 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 133.810 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 133.812 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+ 133.813 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+ 133.862 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+ 133.864 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+ 133.865 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+ 133.913 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=532 missed=0 errors=0
+ 133.914 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=532 missed=0 errors=0
+ 134.590 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 7ms
+ 135.937 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 137.294 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 138.009 EVT stow t_us=26686538 lat_us=318
+ 138.010 CMD sd-write OK block=16000 us=17388
+ 138.867 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 9ms
+ 140.226 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 141.582 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 142.277 EVT stow t_us=26955558 lat_us=316
+ 142.279 CMD sd-write OK block=16000 us=16308
+ 143.151 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 11ms
+ 144.550 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 145.899 EVT stow t_us=27226662 lat_us=24
+ 145.901 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 146.598 8
+ 146.599 CMD sd-write OK block=16000 us=14839
+ 147.470 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 148.165 CMD resume OK
+ 153.724 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 154.453 CMD log OK on=1 seq=280 stored=272 blocks=17 dropped=0 errors=0 flushes=17 flush_max_us=14282
+ 154.454 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=629 missed=0 errors=0
+ 154.456 CMD adc OK raw=2048,410,2048,2048
+ 154.528 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 155.233 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 155.945 CMD sd-write OK block=16000 us=12493
+ 156.651 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 13ms
+ 158.009 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 158.694 EVT stow t_us=31699973 lat_us=363
+ 159.360 C
+ 159.361 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 160.050 MD sd-write OK block=16000 us=14780
+ 160.930 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 15ms
+ 162.283 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 162.976 CMD sd-write OK block=16000 us=12462
+ 163.645 EVT stow t_us=31977172 lat
+ 163.647 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 164.340 _us=246
+ 165.220 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 17ms
+ 166.612 CMD
+ 166.614 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 167.307  sd-write OK block=16000 us=12499
+ 167.984 EVT stow t_us=32252013 lat_u
+ 167.986 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 168.677 s=370
+ 169.558 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 170.267 CMD resume OK
+ 175.775 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 176.489 CMD button OK edges=2196 accepted=23 ignored=2173
+ 176.491 CMD log OK on=1 seq=367 stored=352 blocks=22 dropped=0 errors=0 flushes=22 flush_max_us=14282
+ 176.492 CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=730 missed=0 errors=0
+ 176.516 CMD adc OK raw=2048,2048,2048,2048
+ 176.530 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 514ms
+ 178.384 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 179.081 EVT stow t_us=37126427 lat_us=326
+ 179.753 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 181.329 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 19ms
+ 182.698 CMD sd-write OK block=16000
+ 182.700 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 183.382  us=12494
+ 183.384 EVT stow t_us=37405439 lat_us=330
+ 184.054 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 185.645 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 21ms
+ 186.347 CMD sd-write OK block=16000 us=12499
+ 187.014 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 187.696 EVT stow t_us=37686475 lat_us=328
+ 188.364 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 189.943 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 23ms
+ 190.648 CMD sd-write OK block=16000 us=13718
+ 191.314 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 191.993 EVT stow t_us=37969483 lat_us=302
+ 192.664 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 194.233 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 194.923 CMD resume OK
+ 200.687 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 100ms
+ 201.416 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+ 201.417 CMD button OK edges=2621 accepted=27 ignored=2594
+ 201.444 CMD log OK on=1 seq=371 stored=368 blocks=23 dropped=0 errors=0 flushes=23 flush_max_us=14829
+ 201.447 CMD track OK az=91 tilt=91 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=845 missed=0 errors=0
+ 202.139 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 300ms
+ 202.871 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 202.872 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 202.946 CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+ 202.948 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 202.949 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 203.007 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 203.010 CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+ 203.081 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 203.083 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 203.084 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 203.143 CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+ 203.145 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 203.146 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 203.203 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 203.205 CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+ 203.258 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+ 203.259 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+ 203.260 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+ 203.303 CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+ 203.305 CMD track OK az=97 tilt=97 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=851 missed=0 errors=0
+ 204.044 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 25ms
+ 204.755 CMD sd-write OK block=16000 us=12499
+ 205.421 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 206.113 EVT stow t_us=42656173 lat_us=253
+ 206.781 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 208.351 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 27ms
+ 209.052 CMD sd-write OK block=16000 us=12499
+ 209.716 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 210.402 EVT stow t_us=42941898 lat_us=348
+ 211.069 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 212.636 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 3ms
+ 213.974 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 10ms
+ 215.330 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 250ms
+ 216.046 EVT stow t_us=43205024 lat_us=265
+ 216.048 CMD sd-write OK block=16000 us=17936
+ 216.919 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 4000ms
+ 217.606 CMD resume OK
+ 223.153 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+ 223.155 STAT name=sense n=947 min_us=483 avg_us=483 max_us=549
+ 223.156 STAT name=track n=947 min_us=904 avg_us=942 max_us=12507
+ 223.158 STAT name=late n=947 min_us=178 avg_us=204 max_us=264
+ 223.225 STAT name=period n=947 min_us=49924 avg_us=50000 max_us=50084
+ 223.227 STAT name=cmd n=136 min_us=2810 avg_us=13661 max_us=28332
+ 223.228 STAT name=logflush n=28 min_us=12618 avg_us=12762 max_us=14829
+ 223.229 STAT name=stow n=30 min_us=246 avg_us=335 max_us=896
+ 223.294 STAT load window_ms=47307 busy_ms=3652 load_pm=77
+ 223.295 STAT count runs=948 missed=0 rx_bytes=1067 rx_errors=0 passes=0
+ 223.297 STAT rx init=0 dropped=0 ring_max=114 errors=0 isr_n=1121 isr_avg=156 isr_max=175
+ 223.447 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+ 223.448 CMD stats OK
+ 223.450 CMD log-flush OK stored=464 blocks=29 us=0
+ 223.506 CMD log OK on=1 seq=464 stored=464 blocks=29 dropped=0 errors=0 flushes=29 flush_max_us=14829
+ 223.507 CMD log-get OK n=0 t_ms=201 raw=2048,3686,2048,2048 az=91 tilt=91 flags=3 ok=1
+ 223.562 CMD log-get OK n=90 t_ms=6225 raw=2048,2048,2048,2048 az=90 tilt=90 flags=8 ok=1
+ 223.585 CMD log-get OK n=180 t_ms=15651 raw=2048,410,2048,2048 az=11 tilt=11 flags=3 ok=1
+ 223.586 CMD button OK edges=
+ 223.588 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] Expected text matched: "CMD button OK edges="
+ 223.589 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 20ms
+ 224.265 2733 accepted=30 ignored=2703
+ 225.641 STAT task name=Sensor prio=7 run_us=799657 cpu_pm=16 stack=512 peak=376
+ 225.643 STAT task name=Control prio=6 run_us=561409 cpu_pm=11 stack=544 peak=408
+ 225.644 STAT task name=Bus prio=5 run_us=775145 cpu_pm=16 stack=496 peak=356
+ 225.689 STAT task name=Uart prio=4 run_us=1321561 cpu_pm=27 stack=400 peak=260
+ 225.690 STAT task name=Logger prio=2 run_us=244738 cpu_pm=5 stack=544 peak=416
+ 225.691 STAT task name=Capture prio=1 run_us=0 cpu_pm=0 stack=464 peak=116
+ 225.692 STAT task name=Console prio=3 run_us=163032 cpu_pm=3 stack=864 peak=672
+ 225.718 STAT task name=IDLE prio=0 run_us=43672181 cpu_pm=918 stack=256 peak=72
+ 225.721 STAT os tick_hz=1000 ticks=47537 switches=4404 log_dropped=0
+ 225.723 CMD tasks OK count=
+ 225.724 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] Expected text matched: "CMD tasks OK count="
+ 225.728 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 20ms
+ 226.395 8
+ 227.779 QUEUE Sensor max_used=1/8
+ 227.781 QUEUE Control max_used=2/16
+ 227.782 QUEUE Bus max_used=1/8
+ 227.784 QUEUE Uart max_used=2/8
+ 227.785 QUEUE Logger max_used=8/16
+ 227.787 QUEUE Capture max_used=0/8
+ 227.788 QUEUE Console max_used=3/16
+ 227.790 DEFER Bus min_free=5/5
+ 227.808 DEFER Uart min_free=4/5
+ 227.812 DEFER Console min_free=3/3
+ 227.814 DEFER Logger min_free=6/9
+ 227.815 POOL 1 min_free=6/12
+ 227.816 POOL 2 min_free=3/4
+ 227.817 POOL 3 min_free=2/4
+ 227.820 LOST lines=0 logs=0
+ 227.821 CMD qstat
+ 227.825 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] Expected text matched: "CMD qstat"
+ 227.827 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] delay 20ms
+ 228.485  OK count=14
+ 228.488 [s3-tasks: s3-worst (LR3) followed by tasks and qstat, for the per-task CPU, the stack peaks and the queue and pool levels after S3] Scenario completed successfully

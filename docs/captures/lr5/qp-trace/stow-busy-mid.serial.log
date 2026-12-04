@@ -6,6 +6,6 @@ SELFTEST spi OK
 SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
-SELFTEST END total=5 passed=5 failed=0EVT stow t_us=6093918 lat_us=329
-CMD sd-write OK block=16000 us=14913
-CMD button OK edges=146 accepted=1 ignored=145
+SELFTEST END total=5 passed=5 failed=0EVT stow t_us=6093912 lat_us=325
+CMD sd-write OK block=16000 us=14572
+CMD button OK edges=102 accepted=1 ignored=101

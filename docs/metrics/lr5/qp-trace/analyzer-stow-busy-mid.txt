@@ -1,12 +1,12 @@
 capture docs/captures/lr5/qp-trace/stow-busy-mid.vcd: 6208.428 ms
-edges per channel: D0=276  D1=278  D2=2  D3=297  D4=2549  D5=619  D6=7  D7=270
+edges per channel: D0=276  D1=278  D2=2  D3=211  D4=2549  D5=619  D6=7  D7=270
 
-button presses found: 1 (falling edges on PB5: 148), EVENT pulses (accepted presses): 1, EVT lines in the serial log: 1
+button presses found: 1 (falling edges on PB5: 105), EVENT pulses (accepted presses): 1, EVT lines in the serial log: 1
 
-press 1: first falling edge at 6098.591 ms, 148 falling edge(s) in the bounce, loop BUSY at the edge
-  the busy stretch that contained the edge: 6088.798 .. 6098.694 ms (9896.1 us), edge 9793.0 us after its start
-  EVENT pulse: starts 256.6 us after the edge, ends 340.1 us after the edge (handler 83.5 us)
-  firmware EVT line: lat_us=329 (cycle counter, from the interrupt time stamp to the end of the handler)
-  difference analyzer - firmware: +11.1 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
-  servo 1 pulse: 2000 us before, 1500 us after; the new pulse starts 9699.2 us and ends 11199.2 us after the edge (task deadline: 30000 us)
-  SD chip select was low around this press: 6090.333 .. 6104.450 ms
+press 1: first falling edge at 6098.585 ms, 105 falling edge(s) in the bounce, loop BUSY at the edge
+  the busy stretch that contained the edge: 6088.798 .. 6098.688 ms (9890.1 us), edge 9787.1 us after its start
+  EVENT pulse: starts 256.1 us after the edge, ends 339.8 us after the edge (handler 83.7 us)
+  firmware EVT line: lat_us=325 (cycle counter, from the interrupt time stamp to the end of the handler)
+  difference analyzer - firmware: +14.8 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
+  servo 1 pulse: 2000 us before, 1500 us after; the new pulse starts 9705.1 us and ends 11205.1 us after the edge (task deadline: 30000 us)
+  SD chip select was low around this press: 6090.333 .. 6104.109 ms

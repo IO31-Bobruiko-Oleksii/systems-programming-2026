@@ -1,0 +1,31 @@
+start-up from docs/captures/lr5/loop/stats.vcd (t = 0 is the reset, 3169.253 ms of capture)
+
+MILESTONES
+  first byte on the UART (start of the boot banner)                   3.495 ms  
+  first ADC conversion (self-test)                                    8.779 ms  
+  last of the 4 first conversions ends (all channels read once)       9.388 ms  
+  first SD chip select low after configuration                       16.787 ms  
+  last SD chip select release of the self-test                       30.960 ms  (init and the read of one block)
+  first servo 1 PWM pulse                                            25.706 ms  (width 1500 us)
+  self-test report finished, first wait for a byte                   46.488 ms  (D0 falls)
+  first normal loop pass starts                                      52.341 ms  (D0 rises again)
+  first T2 run starts                                                98.358 ms  
+  first T2 run ends: first tracking decision                         99.191 ms  
+
+UART LINES UNTIL THE FIRST T2 RUN (start of the first byte)
+       3.495 ms  Heliostat boot OK
+       6.391 ms  SELFTEST BEGIN version=1
+      10.264 ms  SELFTEST adc OK raw=1025,2050,3074,4095
+      14.179 ms  SELFTEST spi OK
+      31.640 ms  SELFTEST sd OK type=V2HC sig=55AA
+      35.367 ms  SELFTEST servo1 OK pulse_us=1500
+      38.997 ms  SELFTEST servo2 OK pulse_us=1500
+      42.718 ms  SELFTEST END total=5 passed=5 failed=0
+      72.864 ms  CMD stats-reset OK
+  note: a console line was answered before the first T2 run; a `load` command
+  restarts the 50 ms grid of T2, so the time of the first run depends on the scenario.
+  Use a capture without early commands (stats, stow, burst) for the T2 milestone.
+
+VERDICT
+  main loop running 52.3 ms after reset, deadline 1000 ms: ok
+  tracking decided 99.2 ms after reset
