@@ -6,8 +6,8 @@ SELFTEST spi OK
 SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
-SELFTEST END total=5 passed=5 failed=0EVT stow t_us=6082451 lat_us=225
+SELFTEST END total=5 passed=5 failed=0EVT stow t_us=6081867 lat_us=311
 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=122 missed=0 errors=0
-CMD button OK edges=217 accepted=1 ignored=216
-EVT stow t_us=6487833 lat_us=368
-CMD button OK edges=339 accepted=2 ignored=337
+CMD button OK edges=187 accepted=1 ignored=186
+EVT stow t_us=6487863 lat_us=341
+CMD button OK edges=288 accepted=2 ignored=286

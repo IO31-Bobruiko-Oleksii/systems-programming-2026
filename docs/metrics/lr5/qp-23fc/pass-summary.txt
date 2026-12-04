@@ -1,0 +1,16 @@
+lr5_pass qp: elf=firmware/build/qp/firmware.elf sha256=23fc69ac443b date=2026-12-04 15:12:22 selection=all
+s3-worst    OK                          220 s
+s2-nominal  OK                          232 s
+s1-idle     OK                          300 s
+e1-idle     OK                          142 s
+nosd-log    OK                           39 s
+park        OK                          203 s
+stow        OK                           33 s
+stow-busy   OK                           21 s
+stats       OK                           26 s
+burst       OK                           16 s
+flood       OK                           60 s
+sweep-uart  OK                          101 s
+sweep-ms    OK                           98 s
+load        OK                           18 s
+lr5_pass qp: 0 failed, 1509 s in all

@@ -3,4 +3,4 @@ version: 1
 steps:
   - delay: 900ms
   - write-serial: "inject qflood 20\n"
-  - delay: 5ms
+  - delay: 300ms
