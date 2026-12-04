@@ -1,19 +1,19 @@
-capture docs/captures/lr5/qp/sweep-uart.vcd: 4825.956 ms, load windows on D4: 11, in the serial log: 11
+capture docs/captures/lr5/qp/sweep-uart.vcd: 4826.183 ms, load windows on D4: 11, in the serial log: 11
 bytes sent per window: counted by the receive interrupt (isr_n); bytes lost: counted by the ring (dropped); byte time 86.7 us
 
 UART AND LOAD (P = work of one loop pass outside the UART wait, pin PB6; margin = byte time - largest P)
     X us   P avg   P max  margin  fw pm  pin pm    rx  lost  err  ok  bad  T2 in burst
-       0       -       -       -    170   172.6   192     0    0   4    0     0 of 4  
-      17       -       -       -    184   186.3   192     0    0   4    0     0 of 4  
-      25       -       -       -    181   183.5   192     0    0   4    0     0 of 4  
-      34       -       -       -    187   189.9   192     0    0   4    0     0 of 4  
-      42       -       -       -    187   190.2   192     0    0   4    0     0 of 4  
-      51       -       -       -    191   193.5   192     0    0   4    0     0 of 4  
+       0       -       -       -    167   172.4   192     0    0   4    0     0 of 4  
+      17       -       -       -    184   186.2   192     0    0   4    0     0 of 4  
+      25       -       -       -    181   183.4   192     0    0   4    0     0 of 4  
+      34       -       -       -    187   189.8   192     0    0   4    0     0 of 4  
+      42       -       -       -    187   190.1   192     0    0   4    0     0 of 4  
+      51       -       -       -    190   193.4   192     0    0   4    0     0 of 4  
       59       -       -       -    189   191.7   192     0    0   4    0     0 of 4  
-      68       -       -       -    188   191.1   192     0    0   4    0     0 of 4  
-      85       -       -       -    198   200.3   192     0    0   4    0     0 of 4  
-     100       -       -       -    200   202.5   192     0    0   4    0     0 of 4  
-       1       -       -       -    179   182.1   192     0    0   4    0     0 of 4    control
+      68       -       -       -    188   190.6   192     0    0   4    0     0 of 4  
+      85       -       -       -    197   200.2   192     0    0   4    0     0 of 4  
+     100       -       -       -    200   202.4   192     0    0   4    0     0 of 4  
+       1       -       -       -    180   182.1   192     0    0   4    0     0 of 4    control
 
 RECEIVE BUFFER (STAT rx; arrived = bytes the interrupt took, read = bytes the console took from the ring,
 left = still in the ring at the end of the window; isr times in CPU cycles of the 12 MHz clock)
@@ -42,7 +42,7 @@ DEADLINES (T2: late + duration within 25 ms; E1: firmware reaction within 10 ms)
       68        5175        9005        6       280       0      ok        0           -            -       -
       85        4439        9005        6       234       0      ok        0           -            -       -
      100        4373        7040        6       232       0      ok        0           -            -       -
-       1        4698       12982        6       233       0      ok        0           -            -       -
+       1        4698       12985        6       233       0      ok        0           -            -       -
 
 BREAKING POINTS (control and named windows left out, rows in order of growing X)
   bytes dropped by the ring: not reached in this sweep

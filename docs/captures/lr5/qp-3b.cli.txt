@@ -21,14 +21,14 @@ STAT task name=Bus prio=5 run_us=15046 cpu_pm=42 stack=496 peak=356
 STAT task name=Uart prio=4 run_us=25416 cpu_pm=71 stack=400 peak=260
 STAT task name=Logger prio=2
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "STAT task name=Logger prio=2"
- run_us=1590 cpu_pm=4 stack=544 peak=168
+ run_us=1561 cpu_pm=4 stack=544 peak=144
 STAT task name=Capture prio=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "STAT task name=Capture prio=1"
  run_us=130 cpu_pm=0 stack=464 peak=116
-STAT task name=Console prio=3 run_us=3065 cpu_pm=8 stack=864 peak=536
+STAT task name=Console prio=3 run_us=3065 cpu_pm=8 stack=864 peak=532
 STAT task name=IDLE prio=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "STAT task name=IDLE prio=0"
- run_us=290774 cpu_pm=819 stack=256 peak=72
+ run_us=290804 cpu_pm=819 stack=256 peak=72
 STAT os tick_hz=1000 ticks=346 switches=49 log_dropped=0
 CMD tasks OK count=8
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD tasks OK count=8"
@@ -36,7 +36,7 @@ CMD tasks OK count=8
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 10ms
-460820 lat_us=1421
+460809 lat_us=1326
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 300ms
 CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log OK on=0 seq=0 stored=0 blocks=0 dropped=0 errors=0 flushes=0 flush_max_us=0"
@@ -50,12 +50,12 @@ CMD log OK on=1
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 10ms
-856852 lat_us=326
+856872 lat_us=327
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 300ms
 CMD log-flush OK stored=1 blocks=0 us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log-flush OK stored=1 blocks=0 us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
-11886
+11874
 CMD log-flush OK stored=1 blocks=0 us=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log-flush OK stored=1 blocks=0 us=0"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
@@ -70,11 +70,11 @@ CMD log-get FAIL reason=range stored=1
 CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log OK on=1 seq=1 stored=1 blocks=0 dropped=0 errors=0 flushes=1"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
- flush_max_us=12498
+ flush_max_us=12484
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 10ms
-1338431 lat_us=291
+1338264 lat_us=332
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 300ms
 CMD inject OK target=bus count=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD inject OK target=bus count=1"
@@ -89,7 +89,7 @@ CMD log-flush OK stored=2 blocks=0 us=
 EVT stow t_us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "EVT stow t_us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 10ms
-1748487 lat_us=248
+1745511 lat_us=313
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 300ms
 CMD inject OK target=bus count=3
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD inject OK target=bus count=3"
@@ -113,7 +113,7 @@ EVT bus ok
 CMD log-flush OK stored=3 blocks=0 us=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log-flush OK stored=3 blocks=0 us="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
-11875
+11881
 CMD log OK on=1 seq=3 stored=3 blocks=0 dropped=0 errors=2 flushes=3
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD log OK on=1 seq=3 stored=3 blocks=0 dropped=0 errors=2 flushes=3"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
@@ -134,22 +134,22 @@ CMD load OK us=40 active=1
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD load OK us=40 active=1"
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
 STAT name=sense n=6 min_us=483 avg_us=483 max_us=483
-STAT name=track n=6 min_us=960 avg_us=961 max_us=967
-STAT name=late n=6 min_us=186 avg_us=209 max_us=233
-STAT name=period n=5 min_us=49954 avg_us=50009 max_us=50047
+STAT name=track n=6 min_us=917 avg_us=953 max_us=961
+STAT name=late n=6 min_us=186 avg_us=217 max_us=233
+STAT name=period n=5 min_us=49954 avg_us=50000 max_us=50047
 STAT name=cmd n=2 min_us=4352 avg_us=4622 max_us=4892
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
 STAT load window_ms=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "STAT load window_ms="
-305 busy_ms=45 load_pm=149
+301 busy_ms=45 load_pm=149
 STAT count runs=7 missed=0 rx_bytes=5 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=5 errors=0 isr_n=5 isr_avg=164 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 EVT load done us=40 ms=
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "EVT load done us=40 ms="
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 30ms
-304
+300
 CMD load OK us=40 active=0
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD load OK us=40 active=0"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms
@@ -163,14 +163,14 @@ CMD load OK us=1 ms=20
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD load OK us=1 ms=20"
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
 STAT name=sense n=0 min_us=0 avg_us=0 max_us=0
-STAT name=track n=1 min_us=919 avg_us=919 max_us=919
+STAT name=track n=0 min_us=0 avg_us=0 max_us=0
 STAT name=late n=1 min_us=186 avg_us=186 max_us=186
 STAT name=period n=0 min_us=0 avg_us=0 max_us=0
-STAT name=cmd n=1 min_us=4727 avg_us=4727 max_us=4727
+STAT name=cmd n=1 min_us=4726 avg_us=4726 max_us=4726
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
 STAT load window_ms=24 busy_ms=6 load_pm=253
-STAT count runs=2 missed=0 rx_bytes=0 rx_errors=0 passes=0
+STAT count runs=1 missed=0 rx_bytes=0 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=0 errors=0 isr_n=0 isr_avg=0 isr_max=0
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 EVT load done us=1 ms=
@@ -185,12 +185,12 @@ CMD time OK hz=
 STAT task name=Sensor prio=7 run_us=9325 cpu_pm=16 stack=512 peak=376
 STAT task name=Control prio=6 run_us=3470 cpu_pm=6 stack=544 peak=408
 STAT task name=Bus prio=5 run_us=0 cpu_pm=0 stack=496 peak=356
-STAT task name=Uart prio=4 run_us=86052 cpu_pm=149 stack=400 peak=260
-STAT task name=Logger prio=2 run_us=924 cpu_pm=1 stack=544 peak=416
-STAT task name=Capture prio=1 run_us=394140 cpu_pm=684 stack=464 peak=336
-STAT task name=Console prio=3 run_us=15381 cpu_pm=26 stack=864 peak=672
-STAT task name=IDLE prio=0 run_us=66672 cpu_pm=115 stack=256 peak=72
-STAT os tick_hz=1000 ticks=576 switches=87 log_dropped=0
+STAT task name=Uart prio=4 run_us=85308 cpu_pm=148 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=930 cpu_pm=1 stack=544 peak=416
+STAT task name=Capture prio=1 run_us=394113 cpu_pm=685 stack=464 peak=336
+STAT task name=Console prio=3 run_us=15293 cpu_pm=26 stack=864 peak=652
+STAT task name=IDLE prio=0 run_us=66524 cpu_pm=115 stack=256 peak=72
+STAT os tick_hz=1000 ticks=575 switches=87 log_dropped=0
 CMD tasks OK count=8
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] Expected text matched: "CMD tasks OK count=8"
 [qp-3b: Logger and Capture as active objects (log on/off/flush/get/status, flush during injected card faults, load, time) [pause 20 ms before each command and each button press]] delay 20ms

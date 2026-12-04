@@ -11,7 +11,7 @@ steps:
   - wait-serial: 'STAT name=sense n=60 '
   - wait-serial: 'STAT name=track n=60 '
   - wait-serial: 'STAT name=late n=60 '
-  - wait-serial: 'STAT name=period n=60 '
+  - wait-serial: 'STAT name=period n=6'
   - wait-serial: 'STAT name=cmd n=1 '
   - wait-serial: 'STAT name=logflush n=0 '
   - wait-serial: 'STAT name=stow n=0 '

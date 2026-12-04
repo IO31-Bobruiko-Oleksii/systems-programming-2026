@@ -9,29 +9,29 @@ SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
 SELFTEST END total=5 passed=5 failed=0CMD selftest OK failed=0CMD sd-init OK type=V2HCCMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
 CMD sd-write FAIL reason=protectedCMD sd-write OK block=16000 us=12494
-CMD foo FAIL reason=unknownCMD ? FAIL reason=too-longCMD stow OK az=90 tilt=90CMD resume OKEVT stow t_us=821538 lat_us=279
-CMD button OK edges=125 accepted=1 ignored=124
+CMD foo FAIL reason=unknownCMD ? FAIL reason=too-longCMD stow OK az=90 tilt=90CMD resume OKEVT stow t_us=821558 lat_us=272
+CMD button OK edges=49 accepted=1 ignored=48
 CMD resume OKSTAT name=loop n=0 min_us=0 avg_us=0 max_us=0
 STAT name=sense n=23 min_us=483 avg_us=483 max_us=483
 STAT name=track n=23 min_us=909 avg_us=927 max_us=952
 STAT name=late n=23 min_us=180 avg_us=204 max_us=228
 STAT name=period n=23 min_us=49953 avg_us=50002 max_us=50047
-STAT name=cmd n=16 min_us=2778 avg_us=10200 max_us=46977
+STAT name=cmd n=16 min_us=2778 avg_us=10195 max_us=47045
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
-STAT name=stow n=1 min_us=279 avg_us=279 max_us=279
+STAT name=stow n=1 min_us=272 avg_us=272 max_us=272
 STAT load window_ms=1183 busy_ms=268 load_pm=226
 STAT count runs=24 missed=0 rx_bytes=201 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=61 errors=0 isr_n=201 isr_avg=158 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 CMD stats OKSTAT task name=Sensor prio=7 run_us=35613 cpu_pm=27 stack=512 peak=376
-STAT task name=Control prio=6 run_us=21928 cpu_pm=16 stack=544 peak=408
-STAT task name=Bus prio=5 run_us=53977 cpu_pm=41 stack=496 peak=356
-STAT task name=Uart prio=4 run_us=213110 cpu_pm=163 stack=400 peak=260
-STAT task name=Logger prio=2 run_us=5192 cpu_pm=3 stack=544 peak=168
+STAT task name=Control prio=6 run_us=21942 cpu_pm=16 stack=544 peak=408
+STAT task name=Bus prio=5 run_us=53984 cpu_pm=41 stack=496 peak=356
+STAT task name=Uart prio=4 run_us=212960 cpu_pm=163 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=5141 cpu_pm=3 stack=544 peak=144
 STAT task name=Capture prio=1 run_us=130 cpu_pm=0 stack=464 peak=116
-STAT task name=Console prio=3 run_us=40289 cpu_pm=30 stack=864 peak=648
-STAT task name=IDLE prio=0 run_us=934845 cpu_pm=717 stack=256 peak=72
-STAT os tick_hz=1000 ticks=1294 switches=257 log_dropped=0
+STAT task name=Console prio=3 run_us=40244 cpu_pm=30 stack=864 peak=648
+STAT task name=IDLE prio=0 run_us=935070 cpu_pm=717 stack=256 peak=72
+STAT os tick_hz=1000 ticks=1294 switches=261 log_dropped=0
 CMD tasks OK count=8QUEUE Sensor max_used=1/8
 QUEUE Control max_used=1/16
 QUEUE Bus max_used=1/8

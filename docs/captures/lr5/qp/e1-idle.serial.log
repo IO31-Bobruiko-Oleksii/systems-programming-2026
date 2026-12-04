@@ -7,58 +7,58 @@ SELFTEST sd OK type=V2HC sig=55AA
 SELFTEST servo1 OK pulse_us=1500
 SELFTEST servo2 OK pulse_us=1500
 SELFTEST END total=5 passed=5 failed=0CMD stats-reset OK
-EVT stow t_us=6148052 lat_us=225
-EVT stow t_us=6448863 lat_us=359
-EVT stow t_us=6773893 lat_us=348
-EVT stow t_us=7099917 lat_us=353
-EVT stow t_us=7442959 lat_us=342
-EVT stow t_us=7716956 lat_us=376
-EVT stow t_us=8005977 lat_us=284
-EVT stow t_us=8343127 lat_us=298
-EVT stow t_us=8683064 lat_us=301
-EVT stow t_us=9015170 lat_us=248
-EVT stow t_us=9329220 lat_us=290
-EVT stow t_us=9663121 lat_us=298
-EVT stow t_us=9994155 lat_us=332
-EVT stow t_us=10348184 lat_us=332
-EVT stow t_us=10707243 lat_us=295
-EVT stow t_us=11030235 lat_us=334
-EVT stow t_us=11387264 lat_us=324
-EVT stow t_us=11746296 lat_us=317
-EVT stow t_us=12082320 lat_us=328
-EVT stow t_us=12399432 lat_us=299
-EVT stow t_us=12690387 lat_us=329
-EVT stow t_us=12951402 lat_us=324
-EVT stow t_us=13290431 lat_us=306
-EVT stow t_us=13561524 lat_us=721
-EVT stow t_us=13836556 lat_us=298
-EVT stow t_us=14133496 lat_us=321
-EVT stow t_us=14406513 lat_us=328
-EVT stow t_us=14724561 lat_us=328
-EVT stow t_us=14986562 lat_us=343
-EVT stow t_us=15334612 lat_us=309
-EVT stow t_us=15657822 lat_us=283
-EVT stow t_us=16004704 lat_us=337
-EVT stow t_us=16305804 lat_us=322
-EVT stow t_us=16593480 lat_us=248
-EVT stow t_us=16903791 lat_us=329
-EVT stow t_us=17196742 lat_us=368
-EVT stow t_us=17501805 lat_us=348
-EVT stow t_us=17807838 lat_us=341
-EVT stow t_us=18117887 lat_us=280
-EVT stow t_us=18472860 lat_us=367
+EVT stow t_us=6147843 lat_us=333
+EVT stow t_us=6448866 lat_us=355
+EVT stow t_us=6773948 lat_us=38235
+EVT stow t_us=7100427 lat_us=11854
+EVT stow t_us=7442958 lat_us=19178
+EVT stow t_us=7716952 lat_us=45183
+EVT stow t_us=8005983 lat_us=6200
+EVT stow t_us=8343083 lat_us=19053
+EVT stow t_us=8683049 lat_us=29133
+EVT stow t_us=9015082 lat_us=47054
+EVT stow t_us=9329095 lat_us=33041
+EVT stow t_us=9663125 lat_us=49057
+EVT stow t_us=9994199 lat_us=17983
+EVT stow t_us=10348187 lat_us=13950
+EVT stow t_us=10707215 lat_us=4968
+EVT stow t_us=11030255 lat_us=31881
+EVT stow t_us=11387265 lat_us=24916
+EVT stow t_us=11746302 lat_us=15834
+EVT stow t_us=12082350 lat_us=29832
+EVT stow t_us=12399366 lat_us=12886
+EVT stow t_us=12690392 lat_us=21790
+EVT stow t_us=12951445 lat_us=10824
+EVT stow t_us=13290428 lat_us=21754
+EVT stow t_us=13561449 lat_us=1099
+EVT stow t_us=13836474 lat_us=25662
+EVT stow t_us=14133531 lat_us=28604
+EVT stow t_us=14406533 lat_us=5650
+EVT stow t_us=14724601 lat_us=37536
+EVT stow t_us=14986576 lat_us=25606
+EVT stow t_us=15334609 lat_us=27527
+EVT stow t_us=15657738 lat_us=4398
+EVT stow t_us=16004646 lat_us=7537
+EVT stow t_us=16305669 lat_us=6513
+EVT stow t_us=16592700 lat_us=19482
+EVT stow t_us=16903720 lat_us=8461
+EVT stow t_us=17196742 lat_us=15440
+EVT stow t_us=17501790 lat_us=10471
+EVT stow t_us=17807811 lat_us=4371
+EVT stow t_us=18116836 lat_us=45300
+EVT stow t_us=18472869 lat_us=39313
 CMD resume OK
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
-STAT name=sense n=249 min_us=483 avg_us=484 max_us=572
-STAT name=track n=249 min_us=909 avg_us=916 max_us=2017
-STAT name=late n=249 min_us=179 avg_us=204 max_us=264
-STAT name=period n=250 min_us=49917 avg_us=50000 max_us=50084
-STAT name=cmd n=2 min_us=3214 avg_us=3223 max_us=3231
+STAT name=sense n=250 min_us=483 avg_us=484 max_us=593
+STAT name=track n=249 min_us=909 avg_us=44103 max_us=51032
+STAT name=late n=250 min_us=181 avg_us=204 max_us=249
+STAT name=period n=250 min_us=49933 avg_us=50000 max_us=50068
+STAT name=cmd n=2 min_us=3214 avg_us=16642 max_us=30071
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
-STAT name=stow n=40 min_us=225 avg_us=328 max_us=721
-STAT load window_ms=12454 busy_ms=644 load_pm=51
-STAT count runs=250 missed=0 rx_bytes=13 rx_errors=0 passes=0
-STAT rx init=0 dropped=0 ring_max=46 errors=0 isr_n=53 isr_avg=160 isr_max=175
+STAT name=stow n=40 min_us=333 avg_us=20457 max_us=49057
+STAT load window_ms=12481 busy_ms=540 load_pm=43
+STAT count runs=251 missed=0 rx_bytes=13 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=46 errors=0 isr_n=53 isr_avg=162 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 CMD stats OK
 CMD stats-reset OK
@@ -66,16 +66,16 @@ CMD time OK hz=12000000 read_cycles=91 backsteps=0
 CMD time OK hz=12000000 read_cycles=91 backsteps=0
 CMD time OK hz=12000000 read_cycles=91 backsteps=0
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
-STAT name=sense n=25 min_us=483 avg_us=483 max_us=483
-STAT name=track n=25 min_us=936 avg_us=937 max_us=939
-STAT name=late n=25 min_us=186 avg_us=208 max_us=233
-STAT name=period n=25 min_us=49953 avg_us=49999 max_us=50047
-STAT name=cmd n=4 min_us=3260 avg_us=308146 max_us=410765
+STAT name=sense n=24 min_us=483 avg_us=483 max_us=483
+STAT name=track n=24 min_us=50890 avg_us=50937 max_us=50985
+STAT name=late n=25 min_us=186 avg_us=210 max_us=233
+STAT name=period n=25 min_us=49953 avg_us=50002 max_us=50047
+STAT name=cmd n=4 min_us=3221 avg_us=307698 max_us=409395
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=1233 busy_ms=1233 load_pm=1000
+STAT load window_ms=1231 busy_ms=1231 load_pm=1000
 STAT count runs=26 missed=0 rx_bytes=21 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=28 errors=0 isr_n=0 isr_avg=0 isr_max=0
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 CMD stats OK
-CMD button OK edges=3873 accepted=40 ignored=3833
+CMD button OK edges=4249 accepted=40 ignored=4209

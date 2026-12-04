@@ -40,6 +40,7 @@ wanted() {
     return 1
 }
 
+wall="${LR5_WALL:-900}"
 export LR_ROOT=lr5 LR_TAG="$tag" LR_ELF="$elf"
 cap="docs/captures/lr5/$tag"
 met="docs/metrics/lr5/$tag"
@@ -60,9 +61,9 @@ for e in "${entries[@]}"; do
     t0=$(date +%s)
     rc=0
     if [ "$kind" = run ]; then
-        bash tools/lr3_run.sh "$name" "$tmo" > "$tmp/$name.out" 2>&1 || rc=$?
+        timeout -k 15 "$wall" bash tools/lr3_run.sh "$name" "$tmo" > "$tmp/$name.out" 2>&1 || rc=$?
     else
-        bash tools/lr3_capture.sh "$name" "$mode" "$tmo" > "$tmp/$name.out" 2>&1 || rc=$?
+        timeout -k 15 "$wall" bash tools/lr3_capture.sh "$name" "$mode" "$tmo" > "$tmp/$name.out" 2>&1 || rc=$?
     fi
     t1=$(date +%s)
     fatal=$(grep -a -c 'FATAL' "$cap/$name.serial.log" 2> /dev/null || true)

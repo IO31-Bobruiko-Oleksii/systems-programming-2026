@@ -18,7 +18,7 @@ STAT name=period n=6 min_us=49954 avg_us=49999 max_us=50046
 STAT name=cmd n=5 min_us=2921 avg_us=3305 max_us=4791
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=303 busy_ms=51 load_pm=170
+STAT load window_ms=303 busy_ms=50 load_pm=167
 STAT count runs=7 missed=0 rx_bytes=192 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=48 errors=0 isr_n=192 isr_avg=157 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
@@ -66,7 +66,7 @@ STAT name=sense n=6 min_us=483 avg_us=483 max_us=483
 STAT name=track n=6 min_us=936 avg_us=938 max_us=943
 STAT name=late n=6 min_us=187 avg_us=210 max_us=234
 STAT name=period n=6 min_us=49953 avg_us=49999 max_us=50046
-STAT name=cmd n=5 min_us=2916 avg_us=3322 max_us=4892
+STAT name=cmd n=5 min_us=2916 avg_us=3322 max_us=4893
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
 STAT load window_ms=302 busy_ms=56 load_pm=187
@@ -103,7 +103,7 @@ STAT name=period n=6 min_us=49951 avg_us=50000 max_us=50048
 STAT name=cmd n=5 min_us=2916 avg_us=3322 max_us=4892
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=302 busy_ms=57 load_pm=191
+STAT load window_ms=302 busy_ms=57 load_pm=190
 STAT count runs=8 missed=0 rx_bytes=192 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=48 errors=0 isr_n=192 isr_avg=157 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
@@ -134,7 +134,7 @@ STAT name=sense n=6 min_us=483 avg_us=483 max_us=483
 STAT name=track n=6 min_us=926 avg_us=931 max_us=935
 STAT name=late n=6 min_us=186 avg_us=240 max_us=280
 STAT name=period n=5 min_us=49907 avg_us=50000 max_us=50046
-STAT name=cmd n=5 min_us=2922 avg_us=3407 max_us=5206
+STAT name=cmd n=5 min_us=2921 avg_us=3395 max_us=5194
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
 STAT load window_ms=304 busy_ms=57 load_pm=188
@@ -154,7 +154,7 @@ STAT name=period n=6 min_us=49951 avg_us=50000 max_us=50047
 STAT name=cmd n=5 min_us=2916 avg_us=3314 max_us=4893
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=302 busy_ms=59 load_pm=198
+STAT load window_ms=302 busy_ms=59 load_pm=197
 STAT count runs=8 missed=0 rx_bytes=192 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=48 errors=0 isr_n=192 isr_avg=157 isr_max=175
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
@@ -181,14 +181,14 @@ CMD resume OK
 CMD resume OK
 CMD resume OK
 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
-STAT name=sense n=6 min_us=483 avg_us=511 max_us=574
-STAT name=track n=6 min_us=921 avg_us=983 max_us=1118
+STAT name=sense n=6 min_us=483 avg_us=511 max_us=573
+STAT name=track n=6 min_us=921 avg_us=983 max_us=1117
 STAT name=late n=6 min_us=186 avg_us=209 max_us=233
 STAT name=period n=5 min_us=49954 avg_us=50009 max_us=50047
-STAT name=cmd n=5 min_us=3012 avg_us=3562 max_us=5023
+STAT name=cmd n=5 min_us=3012 avg_us=3564 max_us=5034
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
-STAT load window_ms=305 busy_ms=54 load_pm=179
+STAT load window_ms=305 busy_ms=54 load_pm=180
 STAT count runs=7 missed=0 rx_bytes=192 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=56 errors=0 isr_n=192 isr_avg=157 isr_max=171
 STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624

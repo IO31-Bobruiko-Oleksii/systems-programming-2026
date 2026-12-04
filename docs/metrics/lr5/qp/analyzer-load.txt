@@ -1,12 +1,12 @@
-capture docs/captures/lr5/qp/load.vcd: 529.196 ms
+capture docs/captures/lr5/qp/load.vcd: 529.198 ms
 edges per channel: D0=142  D1=20  D2=0  D3=1  D4=6603  D5=51  D6=5  D7=88
 
-window 90.587 .. 395.290 ms (304.7 ms)
+window 90.589 .. 395.291 ms (304.7 ms)
 
 LOOP PASS (D0: rising edge to rising edge = one pass; high width = work of one pass outside the UART wait)
   pass period      n=65    min=    1964.3  avg=    4538.1  max=    4999.8 us
   pass work P      no data   (passes without a T2 run and up to 300 us)
-  longer passes without a T2 run: 60 (commands, log flushes), 476 .. 97985 us
+  longer passes without a T2 run: 60 (commands, log flushes), 476 .. 97975 us
 
 TASK T2 (D1)
   start to start   n=5     min=   49949.3  avg=   49986.7  max=   50042.8 us
@@ -17,7 +17,7 @@ T1 SENSE (D7: from the start of the first to the end of the fourth conversion)
 
 CPU TIME
   T2 pulses add up to 5.72 ms = 18.8 permille of the window
-  loop-busy pin high  42.74 ms = 140.3 permille (all work outside the UART wait, the per-pass cost P included)
+  loop-busy pin high  42.71 ms = 140.2 permille (all work outside the UART wait, the per-pass cost P included)
 
 COMPARISON with the firmware (STAT lines, cycle counter), all in us unless noted: min / avg / max
   metric                     firmware (cycle counter)           logic analyzer                     difference

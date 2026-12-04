@@ -695,6 +695,23 @@ static void the_log_flushes_by_itself_when_a_block_is_due(void)
     HAS_AFTER(cmd("log\r"), "blocks=1 ");
 }
 
+static void a_full_block_is_written_with_its_last_note_not_at_the_next_poll(void)
+{
+    uint32_t i;
+
+    boot();
+    cmd("log on\r");
+    for (i = 1U; i <= 15U; i++) {
+        post_note(i);
+        host_run();
+    }
+    CHECK_EQ(fake_sd_write_count(), 0);
+    post_note(16U);
+    host_run();
+    CHECK_EQ(fake_sd_write_count(), 1);
+    HAS_AFTER(cmd("log\r"), "CMD log OK on=1 seq=16 stored=16 blocks=1 dropped=0 ");
+}
+
 static void notes_that_arrive_during_a_flush_wait_for_it(void)
 {
     boot();
@@ -961,6 +978,7 @@ int main(void)
     RUN_ISOLATED(flush_writes_the_block_and_get_reads_a_record_back);
     RUN_ISOLATED(a_full_block_moves_on_and_the_status_counts_it);
     RUN_ISOLATED(the_log_flushes_by_itself_when_a_block_is_due);
+    RUN_ISOLATED(a_full_block_is_written_with_its_last_note_not_at_the_next_poll);
     RUN_ISOLATED(notes_that_arrive_during_a_flush_wait_for_it);
     RUN_ISOLATED(a_second_request_during_a_flush_is_deferred_not_refused);
     RUN_ISOLATED(a_failed_flush_is_reported_and_retried_after_the_back_off);

@@ -7,17 +7,17 @@ metric                             W1         W2   deadline  verdict
 window_ms                       12013         22             
 T2 runs                           241          2             
 T2 skipped (missed)                 0          0          0  ok
-T2 start late, max us             238        223      25000  ok
-T2 start late, avg us             212        223             
-T2 period, avg us               50000      50027             
-T2 period, max us               50047      50027             
+T2 start late, max us             238        224      25000  ok
+T2 start late, avg us             213        224             
+T2 period, avg us               50000      50030             
+T2 period, max us               50051      50030             
 T1 sense, max us                  483        483       5000  ok
 T2 body (track), max us           947        944             
 loop pass, avg us                   -          -             
 loop pass, max us                   -          -             
 T4 commands, n                      3          4             
-T4 command, avg us               6153       5270             
-T4 command, max us              12043       5969     100000  ok
+T4 command, avg us               6153       5268             
+T4 command, max us              12041       5969     100000  ok
 T5 log block writes, n              0          0             
 T5 log block write, max us          -          -             
 E1 stow, n                          0          0             

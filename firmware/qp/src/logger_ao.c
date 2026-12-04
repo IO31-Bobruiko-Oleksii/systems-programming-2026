@@ -107,6 +107,22 @@ static plat_status_t start_flush(Logger * const me, QActive *reply_to)
     return PLAT_OK;
 }
 
+static QState try_flush(Logger * const me)
+{
+    QState status = Q_HANDLED();
+
+    if (me->log_on != 0U && logger_due(&me->lg, bsp_ms()) != 0) {
+        plat_status_t st = start_flush(me, (QActive *)0);
+
+        if (st == PLAT_OK) {
+            status = Q_TRAN(&Logger_flushing);
+        } else {
+            flush_failed(me, st);
+        }
+    }
+    return status;
+}
+
 static plat_status_t start_read(Logger * const me, QActive *reply_to, uint32_t n)
 {
     BusReqEvt *r = Q_NEW_X(BusReqEvt, 0U, BUS_REQ_SIG);
@@ -249,17 +265,13 @@ static QState Logger_idle(Logger * const me, QEvt const * const e)
 
     switch (e->sig) {
     case LOGGER_POLL_SIG:
-        if (me->log_on != 0U && logger_due(&me->lg, bsp_ms()) != 0) {
-            plat_status_t st = start_flush(me, (QActive *)0);
-
-            if (st == PLAT_OK) {
-                status = Q_TRAN(&Logger_flushing);
-            } else {
-                flush_failed(me, st);
-                status = Q_HANDLED();
-            }
-        } else {
-            status = Q_HANDLED();
+        status = try_flush(me);
+        break;
+    case LOG_NOTE_SIG:
+        add_note(me, Q_EVT_CAST(LogNoteEvt));
+        status = (me->lg.count >= LOGGER_RECORDS_PER_BLOCK) ? try_flush(me) : Q_HANDLED();
+        if (status == Q_RET_HANDLED) {
+            (void)QActive_recall(&me->super, &me->deferQ);
         }
         break;
     case BUS_FAULT_SIG:
