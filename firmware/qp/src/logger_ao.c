@@ -43,6 +43,7 @@ void Logger_ctor(void)
     QTimeEvt_ctorX(&me->poll, &me->super, LOGGER_POLL_SIG, 0U);
     QTimeEvt_ctorX(&me->tmo, &me->super, LOGGER_RETRY_SIG, 0U);
     QEQueue_init(&me->deferQ, me->deferSto, DEFER_LEN);
+    bsp_defer_register("Logger", &me->deferQ);
 }
 
 static void add_note(Logger * const me, LogNoteEvt const * const n)

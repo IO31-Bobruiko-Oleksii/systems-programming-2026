@@ -129,8 +129,71 @@ plat_status_t bsp_rx_start(void) { return plat_uart_rx_start(); }
 void bsp_btn_ack(void) { l_btnPending = 0U; }
 void bsp_rx_ack(void) { l_rxPending = 0U; }
 
-static void start_ao(QActive *ao, uint8_t prio, QEvtPtr *q, size_t qlen)
+#define HOST_MAX_DEFER   4U
+#define HOST_POOLS       3U
+
+typedef struct {
+    const char *name;
+    uint8_t     prio;
+    uint8_t     qlen;
+} host_q_t;
+
+typedef struct {
+    const char    *name;
+    const QEQueue *q;
+} host_defer_t;
+
+static host_q_t     l_hq[QF_MAX_ACTIVE];
+static unsigned     l_nhq;
+static host_defer_t l_hdefer[HOST_MAX_DEFER];
+static unsigned     l_nhdefer;
+
+void bsp_defer_register(const char *name, const QEQueue *q)
 {
+    l_hdefer[l_nhdefer].name = name;
+    l_hdefer[l_nhdefer].q = q;
+    l_nhdefer++;
+}
+
+unsigned bsp_qstat_count(void)
+{
+    return l_nhq + l_nhdefer + HOST_POOLS;
+}
+
+void bsp_qstat_row(unsigned i, bsp_qrow_t *r)
+{
+    static const uint8_t pool_len[HOST_POOLS] = { POOL0_BLOCKS, POOL1_BLOCKS, POOL2_BLOCKS };
+
+    r->label = "min_free";
+    if (i < l_nhq) {
+        r->kind = "QUEUE";
+        r->name = l_hq[i].name;
+        r->label = "max_used";
+        r->val = (uint32_t)l_hq[i].qlen + 1U - (uint32_t)QActive_getQueueMin(l_hq[i].prio);
+        r->len = l_hq[i].qlen;
+    } else if (i < l_nhq + l_nhdefer) {
+        const host_defer_t *d = &l_hdefer[i - l_nhq];
+
+        r->kind = "DEFER";
+        r->name = d->name;
+        r->val = d->q->nMin;
+        r->len = (uint32_t)d->q->end + 1U;
+    } else {
+        unsigned p = i - l_nhq - l_nhdefer;
+
+        r->kind = "POOL";
+        r->name = &"1\0002\0003"[p * 2U];
+        r->val = QF_getPoolMin(p + 1U);
+        r->len = pool_len[p];
+    }
+}
+
+static void start_ao(QActive *ao, const char *name, uint8_t prio, QEvtPtr *q, size_t qlen)
+{
+    l_hq[l_nhq].name = name;
+    l_hq[l_nhq].prio = prio;
+    l_hq[l_nhq].qlen = (uint8_t)qlen;
+    l_nhq++;
     QActive_start(ao, prio, q, qlen, (void *)0, 0U, (void *)0);
 }
 
@@ -142,6 +205,8 @@ void host_start(void)
     fake_time_set(l_now_cycles);
     l_now_ms = 0U;
     l_window_start_ms = 0U;
+    l_nhq = 0U;
+    l_nhdefer = 0U;
     QF_init();
     bsp_meter_reset();
     QF_poolInit(l_pool0, sizeof l_pool0, sizeof l_pool0[0]);
@@ -155,13 +220,13 @@ void host_start(void)
     Console_ctor();
     Logger_ctor();
     Capture_ctor();
-    start_ao(AO_Sensor, 7U, l_qSensor, Q_DIM(l_qSensor));
-    start_ao(AO_Controller, 6U, l_qController, Q_DIM(l_qController));
-    start_ao(AO_Bus, 5U, l_qBus, Q_DIM(l_qBus));
-    start_ao(AO_Uart, 4U, l_qUart, Q_DIM(l_qUart));
-    start_ao(AO_Logger, 2U, l_qLogger, Q_DIM(l_qLogger));
-    start_ao(AO_Capture, 1U, l_qCapture, Q_DIM(l_qCapture));
-    start_ao(AO_Console, 3U, l_qConsole, Q_DIM(l_qConsole));
+    start_ao(AO_Sensor, "Sensor", 7U, l_qSensor, Q_DIM(l_qSensor));
+    start_ao(AO_Controller, "Control", 6U, l_qController, Q_DIM(l_qController));
+    start_ao(AO_Bus, "Bus", 5U, l_qBus, Q_DIM(l_qBus));
+    start_ao(AO_Uart, "Uart", 4U, l_qUart, Q_DIM(l_qUart));
+    start_ao(AO_Logger, "Logger", 2U, l_qLogger, Q_DIM(l_qLogger));
+    start_ao(AO_Capture, "Capture", 1U, l_qCapture, Q_DIM(l_qCapture));
+    start_ao(AO_Console, "Console", 3U, l_qConsole, Q_DIM(l_qConsole));
 }
 
 void host_run(void)

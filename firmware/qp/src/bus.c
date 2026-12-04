@@ -51,6 +51,7 @@ void Bus_ctor(void)
     QActive_ctor(&me->super, Q_STATE_CAST(&Bus_initial));
     QTimeEvt_ctorX(&me->retry, &me->super, BUS_RETRY_SIG, 0U);
     QEQueue_init(&me->deferQ, me->deferSto, DEFER_LEN);
+    bsp_defer_register("Bus", &me->deferQ);
 }
 
 static uint8_t step_of(uint8_t op)

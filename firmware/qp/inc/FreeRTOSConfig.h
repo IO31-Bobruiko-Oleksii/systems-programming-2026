@@ -5,6 +5,7 @@
 
 extern uint32_t plat_time_cycles(void);
 extern void bsp_trace_switched_in(void);
+extern void bsp_trace_queue_rx(const void *q, unsigned n);
 
 #ifndef RTOS_TICK_HZ
 #define RTOS_TICK_HZ     1000
@@ -54,10 +55,11 @@ extern void bsp_trace_switched_in(void);
 #define configASSERT(x)                         ((void)0)
 
 #define traceTASK_SWITCHED_IN()                 bsp_trace_switched_in()
+#define traceQUEUE_RECEIVE(pxQueue)             bsp_trace_queue_rx((pxQueue), (unsigned)(pxQueue)->uxMessagesWaiting)
 #define INCLUDE_vTaskDelay                      0
 #define INCLUDE_xTaskDelayUntil                 0
 #define INCLUDE_vTaskDelete                     0
-#define INCLUDE_vTaskSuspend                    0
+#define INCLUDE_vTaskSuspend                    1
 #define INCLUDE_uxTaskPriorityGet               0
 #define INCLUDE_uxTaskGetStackHighWaterMark     1
 #define INCLUDE_xTaskGetIdleTaskHandle          1

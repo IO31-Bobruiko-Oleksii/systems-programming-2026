@@ -84,10 +84,23 @@ typedef struct {
     const char *name;
     uint16_t    bytes;
     uint8_t     prio;
+    uint8_t     qlen;
 } bsp_task_t;
+
+typedef struct {
+    const char    *name;
+    const QEQueue *q;
+} bsp_defer_t;
+
+#define BSP_MAX_DEFER       4U
+#define BSP_POOLS           3U
 
 static bsp_task_t      l_tasks[BSP_MAX_TASKS - 1U];
 static unsigned        l_ntasks;
+static const void    *l_qHandle[BSP_MAX_TASKS - 1U];
+static uint8_t         l_qMax[BSP_MAX_TASKS - 1U];
+static bsp_defer_t     l_defer[BSP_MAX_DEFER];
+static unsigned        l_ndefer;
 static uint32_t        l_baseRun[BSP_MAX_TASKS];
 static uint32_t        l_baseRt;
 static uint32_t        l_baseTicks;
@@ -157,6 +170,20 @@ void bsp_trace_switched_in(void)
         plat_probe_clear(PLAT_PROBE_BUSY);
     } else {
         plat_probe_set(PLAT_PROBE_BUSY);
+    }
+}
+
+void bsp_trace_queue_rx(const void *q, unsigned n)
+{
+    unsigned i;
+
+    for (i = 0U; i < l_ntasks; i++) {
+        if (l_qHandle[i] == q) {
+            if (n > (unsigned)l_qMax[i]) {
+                l_qMax[i] = (uint8_t)n;
+            }
+            break;
+        }
     }
 }
 
@@ -246,12 +273,7 @@ void bsp_count_add(bsp_count_t id, uint32_t n)
 
 uint32_t bsp_count_get(bsp_count_t id)
 {
-    uint32_t v;
-
-    taskENTER_CRITICAL();
-    v = l_count[id];
-    taskEXIT_CRITICAL();
-    return v;
+    return l_count[id];
 }
 
 void bsp_meter_reset(void)
@@ -348,6 +370,46 @@ void bsp_task_row(unsigned i, const bsp_task_snap_t *s, bsp_task_row_t *row)
     row->cpu_pm = perf_muldiv(s->run[i], 1000U, s->window);
 }
 
+void bsp_defer_register(const char *name, const QEQueue *q)
+{
+    l_defer[l_ndefer].name = name;
+    l_defer[l_ndefer].q = q;
+    l_ndefer++;
+}
+
+unsigned bsp_qstat_count(void)
+{
+    return l_ntasks + l_ndefer + BSP_POOLS;
+}
+
+void bsp_qstat_row(unsigned i, bsp_qrow_t *r)
+{
+    static const uint8_t pool_len[BSP_POOLS] = { POOL0_BLOCKS, POOL1_BLOCKS, POOL2_BLOCKS };
+
+    r->label = "min_free";
+    if (i < l_ntasks) {
+        r->kind = "QUEUE";
+        r->name = l_tasks[i].name;
+        r->label = "max_used";
+        r->val = l_qMax[i];
+        r->len = l_tasks[i].qlen;
+    } else if (i < l_ntasks + l_ndefer) {
+        const QEQueue *q = l_defer[i - l_ntasks].q;
+
+        r->kind = "DEFER";
+        r->name = l_defer[i - l_ntasks].name;
+        r->val = q->nMin;
+        r->len = (uint32_t)q->end + 1U;
+    } else {
+        unsigned p = i - l_ntasks - l_ndefer;
+
+        r->kind = "POOL";
+        r->name = &"1\0002\0003"[p * 2U];
+        r->val = QF_getPoolMin(p + 1U);
+        r->len = pool_len[p];
+    }
+}
+
 static void meter_init(void)
 {
     unsigned i;
@@ -366,8 +428,10 @@ static void start_ao(QActive *ao, uint8_t prio, const char *name, QEvtPtr *q, si
     l_tasks[l_ntasks].name = name;
     l_tasks[l_ntasks].bytes = (uint16_t)(words * sizeof(StackType_t));
     l_tasks[l_ntasks].prio = prio;
+    l_tasks[l_ntasks].qlen = (uint8_t)qlen;
     QActive_setAttr(ao, TASK_NAME_ATTR, name);
     QActive_start(ao, prio, q, qlen, stk, words * sizeof(StackType_t), (void *)0);
+    l_qHandle[l_ntasks] = (const void *)ao->eQueue;
     l_ntasks++;
 }
 

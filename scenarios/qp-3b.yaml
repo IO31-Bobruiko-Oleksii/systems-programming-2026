@@ -144,4 +144,12 @@ steps:
   - delay: 20ms
   - write-serial: "tasks\n"
   - wait-serial: 'CMD tasks OK count=8'
+  - delay: 20ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'QUEUE Sensor max_used='
+  - wait-serial: 'QUEUE Console max_used='
+  - wait-serial: 'DEFER Logger min_free='
+  - wait-serial: 'POOL 3 min_free='
+  - wait-serial: 'LOST lines=0 logs=0'
+  - wait-serial: 'CMD qstat OK count=14'
   - delay: 100ms

@@ -1,5 +1,6 @@
 #define _POSIX_C_SOURCE 200809L
 #include <stdint.h>
+#include <stdlib.h>
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
@@ -213,7 +214,7 @@ static void commands_have_the_lr4_replies(void)
     CHECK_STR_EQ(cmd("resume\r"), "CMD resume OK" EOL);
     HAS_AFTER(cmd("track\r"), "stowed=0");
     CHECK_STR_EQ(cmd("button\r"), "CMD button OK edges=0 accepted=0 ignored=0" EOL);
-    CHECK_STR_EQ(cmd("heap\r"), "CMD heap OK total=0 free=0 used=0" EOL);
+    CHECK_STR_EQ(cmd("heap\r"), "CMD heap FAIL reason=unknown" EOL);
     CHECK_STR_EQ(cmd("nonsense 1 2\r"), "CMD nonsense FAIL reason=unknown" EOL);
 }
 
@@ -331,8 +332,58 @@ static void tasks_report(void)
     HAS("STAT task name=Capture prio=1 ");
     HAS("STAT task name=IDLE prio=0 ");
     HAS("STAT os tick_hz=1000 ticks=0 switches=7 log_dropped=0" EOL);
-    HAS("STAT qp print_dropped=0" EOL);
+    HAS_NOT("STAT qp");
     HAS("CMD tasks OK count=8" EOL);
+}
+
+static unsigned value_of(const char *label)
+{
+    const char *p = strstr(fake_uart_output(), label);
+
+    return (p == NULL) ? 9999U : (unsigned)strtoul(p + strlen(label), NULL, 10);
+}
+
+static void qstat_report(void)
+{
+    boot();
+    cmd("qstat\r");
+    HAS("QUEUE Sensor max_used=");
+    HAS("/8" EOL "QUEUE Control max_used=");
+    HAS("/16" EOL "QUEUE Bus max_used=");
+    HAS("/8" EOL "QUEUE Uart max_used=");
+    HAS("/8" EOL "QUEUE Logger max_used=");
+    HAS("/16" EOL "QUEUE Capture max_used=");
+    HAS("/8" EOL "QUEUE Console max_used=");
+    HAS("/16" EOL "DEFER Bus min_free=");
+    HAS("/5" EOL "DEFER Uart min_free=");
+    HAS("/5" EOL "DEFER Console min_free=");
+    HAS("/3" EOL "DEFER Logger min_free=");
+    HAS("/9" EOL "POOL 1 min_free=");
+    HAS("/12" EOL "POOL 2 min_free=");
+    HAS("/4" EOL "POOL 3 min_free=");
+    HAS("/4" EOL "LOST lines=0 logs=0" EOL);
+    HAS("CMD qstat OK count=14" EOL);
+    CHECK_EQ(count_of(EOL), 16);
+}
+
+static void qstat_follows_the_load(void)
+{
+    unsigned console_max;
+    unsigned pool2_min;
+
+    boot();
+    cmd("sd read 0\r");
+    cmd("log on\r");
+    host_advance_ms(500U);
+    cmd("qstat\r");
+    console_max = value_of("QUEUE Console max_used=");
+    pool2_min = value_of("POOL 2 min_free=");
+    CHECK(console_max >= 1U && console_max <= 16U);
+    CHECK(value_of("QUEUE Sensor max_used=") >= 1U);
+    CHECK(value_of("QUEUE Bus max_used=") >= 1U);
+    CHECK(pool2_min >= 1U && pool2_min <= 4U);
+    CHECK(value_of("DEFER Logger min_free=") <= 9U);
+    HAS("LOST lines=0 logs=0" EOL);
 }
 
 static void the_tracker_follows_the_light_every_50_ms(void)
@@ -890,6 +941,8 @@ int main(void)
     RUN_ISOLATED(a_burst_longer_than_one_drain_is_all_processed);
     RUN_ISOLATED(stats_report);
     RUN_ISOLATED(tasks_report);
+    RUN_ISOLATED(qstat_report);
+    RUN_ISOLATED(qstat_follows_the_load);
     RUN_ISOLATED(the_tracker_follows_the_light_every_50_ms);
     RUN_ISOLATED(the_dark_parks_the_heliostat_after_20_samples);
     RUN_ISOLATED(the_button_stows_and_the_lockout_ignores_a_bounce);

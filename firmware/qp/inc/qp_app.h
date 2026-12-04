@@ -79,6 +79,18 @@ typedef struct {
     uint32_t    peak;
 } bsp_task_row_t;
 
+typedef struct {
+    const char *kind;
+    const char *name;
+    const char *label;
+    uint32_t    val;
+    uint32_t    len;
+} bsp_qrow_t;
+
+unsigned bsp_qstat_count(void);
+void     bsp_qstat_row(unsigned i, bsp_qrow_t *r);
+void     bsp_defer_register(const char *name, const QEQueue *q);
+
 unsigned bsp_task_count(void);
 void     bsp_task_snapshot(bsp_task_snap_t *s);
 void     bsp_task_row(unsigned i, const bsp_task_snap_t *s, bsp_task_row_t *row);

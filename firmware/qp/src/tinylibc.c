@@ -95,4 +95,8 @@ int *__errno(void)
 {
     return &tl_errno;
 }
+
+void __libc_init_array(void)
+{
+}
 #endif

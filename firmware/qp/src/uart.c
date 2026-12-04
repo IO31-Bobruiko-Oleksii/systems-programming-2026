@@ -39,6 +39,7 @@ void Uart_ctor(void)
 
     QActive_ctor(&me->super, Q_STATE_CAST(&Uart_initial));
     QEQueue_init(&me->deferQ, me->deferSto, DEFER_LEN);
+    bsp_defer_register("Uart", &me->deferQ);
 }
 
 static bool say_v(QActive *done_to, uint8_t last, uint8_t ok, const char *fmt, va_list ap)

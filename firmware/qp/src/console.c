@@ -21,7 +21,7 @@
 #define DEFER_LEN          2U
 
 typedef enum { WAIT_NONE = 0, WAIT_SD_INIT, WAIT_SD_READ, WAIT_SD_WRITE } wait_t;
-typedef enum { REP_STATS = 0, REP_TASKS, REP_LOAD } report_t;
+typedef enum { REP_STATS = 0, REP_TASKS, REP_LOAD, REP_QSTAT } report_t;
 
 typedef struct {
     QActive         super;
@@ -74,6 +74,7 @@ void Console_ctor(void)
     QActive_ctor(&me->super, Q_STATE_CAST(&Console_initial));
     QTimeEvt_ctorX(&me->tmo, &me->super, CONSOLE_TMO_SIG, 0U);
     QEQueue_init(&me->deferQ, me->deferSto, DEFER_LEN);
+    bsp_defer_register("Console", &me->deferQ);
 }
 
 static void arm_tmo(Console * const me, uint32_t ms)
@@ -308,11 +309,32 @@ static void say_mem(Console * const me)
                    (unsigned long)mi.stack_free);
 }
 
+static void report_qstat(Console * const me)
+{
+    unsigned n = bsp_qstat_count();
+
+    if (me->step < n) {
+        bsp_qrow_t r;
+
+        bsp_qstat_row(me->step, &r);
+        (void)Uart_say(&me->super, "%s %s %s=%lu/%lu", r.kind, r.name, r.label,
+                       (unsigned long)r.val, (unsigned long)r.len);
+    } else if (me->step == n) {
+        (void)Uart_say(&me->super, "LOST lines=%lu logs=%lu",
+                       (unsigned long)bsp_count_get(CNT_PRINT_DROPPED),
+                       (unsigned long)bsp_count_get(CNT_LOG_DROPPED));
+    } else {
+        (void)Uart_sayLast(&me->super, "CMD qstat OK count=%u", n);
+    }
+}
+
 static void report_next(Console * const me)
 {
     unsigned step = me->step;
 
-    if (me->report != REP_TASKS) {
+    if (me->report == REP_QSTAT) {
+        report_qstat(me);
+    } else if (me->report != REP_TASKS) {
         switch (step) {
         case 0U:  say_loop(me); break;
         case 1U:  say_stat(me, STAT_SENSE); break;
@@ -353,9 +375,6 @@ static void report_next(Console * const me)
                            (unsigned long)BSP_TICK_HZ, (unsigned long)me->snap.ticks,
                            (unsigned long)me->snap.switches,
                            (unsigned long)bsp_count_get(CNT_LOG_DROPPED));
-        } else if (step == n + 1U) {
-            (void)Uart_say(&me->super, "STAT qp print_dropped=%lu",
-                           (unsigned long)bsp_count_get(CNT_PRINT_DROPPED));
         } else {
             (void)Uart_sayLast(&me->super, "CMD tasks OK count=%u", n);
         }
@@ -538,6 +557,27 @@ static QState cmd_stats(Console * const me, unsigned argc, char *argv[])
     return Q_TRAN(&Console_reporting);
 }
 
+enum {
+    C_HELP, C_SELFTEST, C_ADC, C_SERVO, C_SD, C_TRACK, C_DEADBAND, C_ZERO, C_STOW, C_RESUME,
+    C_BUTTON, C_STATS, C_TASKS, C_QSTAT, C_INJECT, C_TIME, C_LOG, C_LOAD, C_UNKNOWN
+};
+
+static const char l_cmdNames[] =
+    "help\0selftest\0adc\0servo\0sd\0track\0deadband\0zero\0stow\0resume\0button\0stats\0"
+    "tasks\0qstat\0inject\0time\0log\0load";
+
+static unsigned cmd_id(const char *name)
+{
+    const char *p = l_cmdNames;
+    unsigned id = 0U;
+
+    while (id < (unsigned)C_UNKNOWN && strcmp(name, p) != 0) {
+        p += strlen(p) + 1U;
+        id++;
+    }
+    return id;
+}
+
 static QState dispatch(Console * const me)
 {
     char *argv[MAX_ARGS];
@@ -554,55 +594,66 @@ static QState dispatch(Console * const me)
     me->name[NAME_MAX_CHARS] = '\0';
     me->wait = WAIT_NONE;
 
-    if (strcmp(argv[0], "help") == 0) {
+    switch (cmd_id(argv[0])) {
+    case C_HELP:
         return reply_now(me, 1U,
             "CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,"
             "button,log,stats,load");
-    } else if (strcmp(argv[0], "selftest") == 0) {
+    case C_SELFTEST:
         me->is_cmd = 1U;
         return Q_TRAN(&Console_adcCheck);
-    } else if (strcmp(argv[0], "adc") == 0) {
+    case C_ADC:
         post_adc(me, ADC_CMD);
-    } else if (strcmp(argv[0], "servo") == 0) {
+        break;
+    case C_SERVO:
         return cmd_servo(me, argc, argv);
-    } else if (strcmp(argv[0], "sd") == 0) {
+    case C_SD:
         return cmd_sd(me, argc, argv);
-    } else if (strcmp(argv[0], "track") == 0) {
+    case C_TRACK:
         post_ctrl(me, CTRL_TRACK, 0U, 0U, 0U);
-    } else if (strcmp(argv[0], "deadband") == 0) {
+        break;
+    case C_DEADBAND:
         if (argc != 2U || parse_uint(argv[1], UINT32_MAX, &a) != 0) {
             return fail(me, "deadband", "usage");
         }
         post_ctrl(me, CTRL_DEADBAND, 0U, a, 0U);
-    } else if (strcmp(argv[0], "zero") == 0) {
+        break;
+    case C_ZERO:
         if (argc != 3U || parse_uint(argv[1], UINT32_MAX, &a) != 0 ||
             parse_uint(argv[2], UINT32_MAX, &b) != 0) {
             return fail(me, "zero", "usage");
         }
         post_ctrl(me, CTRL_ZERO, 0U, a, b);
-    } else if (strcmp(argv[0], "stow") == 0) {
+        break;
+    case C_STOW:
         post_ctrl(me, CTRL_STOW, 0U, 0U, 0U);
-    } else if (strcmp(argv[0], "resume") == 0) {
+        break;
+    case C_RESUME:
         post_ctrl(me, CTRL_RESUME, 0U, 0U, 0U);
-    } else if (strcmp(argv[0], "button") == 0) {
+        break;
+    case C_BUTTON:
         post_ctrl(me, CTRL_BUTTON, 0U, 0U, 0U);
-    } else if (strcmp(argv[0], "stats") == 0) {
+        break;
+    case C_STATS:
         return cmd_stats(me, argc, argv);
-    } else if (strcmp(argv[0], "tasks") == 0) {
+    case C_TASKS:
         me->report = REP_TASKS;
         return Q_TRAN(&Console_reporting);
-    } else if (strcmp(argv[0], "heap") == 0) {
-        return reply_now(me, 1U, "CMD heap OK total=0 free=0 used=0");
-    } else if (strcmp(argv[0], "inject") == 0) {
+    case C_QSTAT:
+        me->report = REP_QSTAT;
+        return Q_TRAN(&Console_reporting);
+    case C_INJECT:
         return cmd_inject(me, argc, argv);
-    } else if (strcmp(argv[0], "time") == 0) {
+    case C_TIME:
         post_load(me, (uint8_t)LOAD_TIME, 0U, 0U);
-    } else if (strcmp(argv[0], "log") == 0) {
+        break;
+    case C_LOG:
         return cmd_log(me, argc, argv);
-    } else if (strcmp(argv[0], "load") == 0) {
+    case C_LOAD:
         return cmd_load(me, argc, argv);
-    } else {
+    default:
         (void)Uart_failReason(&me->super, argv[0], "unknown");
+        break;
     }
     return Q_TRAN(&Console_waitReply);
 }
