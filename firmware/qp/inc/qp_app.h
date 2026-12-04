@@ -8,7 +8,14 @@
 #include "plat_status.h"
 #include "qp_boot.h"
 
+#ifdef QPF_TICK_HZ
+#define BSP_TICK_HZ           QPF_TICK_HZ
+#else
 #define BSP_TICK_HZ           1000U
+#endif
+#if defined(QPF_MUTEX) && !defined(QPF_BUSCLI)
+#define QPF_BUSCLI            1
+#endif
 #define BSP_MS_TO_TICKS(ms_)  ((((uint32_t)(ms_)) * BSP_TICK_HZ + 999U) / 1000U)
 
 extern QActive * const AO_Sensor;
@@ -38,7 +45,11 @@ bool Uart_failStatus(QActive *done_to, const char *cmd, int status);
 bool Uart_failStep(QActive *done_to, const char *cmd, const char *step, int status);
 
 typedef enum {
-    STAT_SENSE, STAT_TRACK, STAT_LATE, STAT_PERIOD, STAT_CMD, STAT_LOGFLUSH, STAT_STOW, STAT_N
+    STAT_SENSE, STAT_TRACK, STAT_LATE, STAT_PERIOD, STAT_CMD, STAT_LOGFLUSH, STAT_STOW,
+#ifdef QPF_BUSCLI
+    STAT_BUSWAIT,
+#endif
+    STAT_N
 } bsp_stat_t;
 
 typedef enum {
@@ -50,6 +61,20 @@ void     bsp_meter_get(bsp_stat_t id, perf_stat_t *out);
 void     bsp_meter_reset(void);
 void     bsp_count_add(bsp_count_t id, uint32_t n);
 uint32_t bsp_count_get(bsp_count_t id);
+
+#ifdef QPF_MUTEX
+void bsp_bus_lock(void);
+void bsp_bus_unlock(void);
+#endif
+#ifdef QPF_FAULTS
+void bsp_fault_isr(uint16_t n, uint8_t x);
+#endif
+#ifdef QPF_HOG
+void bsp_hog_kick(void);
+#define QPF_HOG_KICK() bsp_hog_kick()
+#else
+#define QPF_HOG_KICK() ((void)0)
+#endif
 
 uint32_t bsp_ms(void);
 uint32_t bsp_window_ms(void);

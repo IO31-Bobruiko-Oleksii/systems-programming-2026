@@ -7,6 +7,9 @@
 #include "qp_app.h"
 #include "sdcard.h"
 #include "signals.h"
+#if defined(QPF_BUS_DELAY_MS) || defined(QPF_BUS_POLL_BLOCK)
+#include "task.h"
+#endif
 
 Q_DEFINE_THIS_MODULE("bus")
 
@@ -24,6 +27,9 @@ typedef struct {
     sdcard_write_t w;
     BusReqEvt      cur;
     uint32_t       t0;
+#ifdef QPF_FAULTS
+    uint32_t       spin_end;
+#endif
     uint16_t       inject;
     plat_status_t  spi_init;
     uint8_t        fails;
@@ -36,6 +42,9 @@ QActive * const AO_Bus = &l_bus.super;
 static const QEvt l_busFault = QEVT_INITIALIZER(BUS_FAULT_SIG);
 static const QEvt l_busOk = QEVT_INITIALIZER(BUS_OK_SIG);
 static const QEvt l_busPoll = QEVT_INITIALIZER(BUS_POLL_SIG);
+#ifdef QPF_FAULTS
+static const QEvt l_spin = QEVT_INITIALIZER(FAULT_SPIN2_SIG);
+#endif
 
 static QState Bus_initial(Bus * const me, QEvt const * const e);
 static QState Bus_active(Bus * const me, QEvt const * const e);
@@ -70,15 +79,28 @@ static QStateHandler idle_state(Bus const * const me)
 
 static void begin(Bus * const me, BusReqEvt const * const req)
 {
+#ifdef QPF_MUTEX
+    bsp_bus_lock();
+#endif
+#ifdef QPF_BUS_DELAY_MS
+    vTaskDelay(pdMS_TO_TICKS(QPF_BUS_DELAY_MS));
+#endif
     me->cur = *req;
     me->t0 = plat_time_cycles();
+    if (req->op == (uint8_t)BUS_OP_WRITE_DATA) {
+        QPF_HOG_KICK();
+    }
 }
 
 static void reply(Bus * const me, plat_status_t st, uint8_t step)
 {
     BusReqEvt const * const req = &me->cur;
-    BusDoneEvt *bd = Q_NEW_X(BusDoneEvt, 0U, BUS_DONE_SIG);
+    BusDoneEvt *bd;
 
+#ifdef QPF_MUTEX
+    bsp_bus_unlock();
+#endif
+    bd = Q_NEW_X(BusDoneEvt, 0U, BUS_DONE_SIG);
     if (bd == (BusDoneEvt *)0) {
         bsp_count_add(CNT_PRINT_DROPPED, 1U);
         return;
@@ -186,14 +208,38 @@ static QStateHandler run_request(Bus * const me, BusReqEvt const * const req)
         if (st != PLAT_OK) {
             return finish(me, st, BUS_STEP_WRITE);
         }
+#ifdef QPF_BUS_POLL_BLOCK
+        do {
+            vTaskDelay(1U);
+            st = sdcard_write_poll(&me->sd, &me->w, 1U);
+        } while (st == PLAT_OK && me->w.done == 0U);
+        return finish(me, st, BUS_STEP_WRITE);
+#else
         QACTIVE_POST(&me->super, &l_busPoll, me);
         return Q_STATE_CAST(&Bus_writing);
+#endif
     }
+#ifdef QPF_BUSCLI
+    case BUS_OP_PROBE: {
+        uint8_t tx = 0xFFU;
+        uint8_t rx = 0U;
+
+        (void)plat_spi_transfer(&tx, &rx, 1U);
+        return finish(me, PLAT_OK, BUS_STEP_NONE);
+    }
+#endif
     default:
         Q_ERROR();
         return idle_state(me);
     }
 }
+
+#ifdef QPF_MUTEX
+const sdcard_t *Bus_sd(void)
+{
+    return &l_bus.sd;
+}
+#endif
 
 static QState Bus_initial(Bus * const me, QEvt const * const e)
 {
@@ -226,6 +272,19 @@ static QState Bus_active(Bus * const me, QEvt const * const e)
         me->inject = Q_EVT_CAST(InjectEvt)->count;
         status = Q_HANDLED();
         break;
+#ifdef QPF_FAULTS
+    case FAULT_SPIN_SIG:
+        me->spin_end = plat_time_cycles() + Q_EVT_CAST(InjectEvt)->count * (plat_time_hz() / 1000U);
+        QACTIVE_POST(&me->super, &l_spin, me);
+        status = Q_HANDLED();
+        break;
+    case FAULT_SPIN2_SIG:
+        if ((int32_t)(plat_time_cycles() - me->spin_end) < 0) {
+            QACTIVE_POST(&me->super, &l_spin, me);
+        }
+        status = Q_HANDLED();
+        break;
+#endif
     default:
         status = Q_SUPER(&QHsm_top);
         break;

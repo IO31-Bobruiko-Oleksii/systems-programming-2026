@@ -3,6 +3,7 @@
 #include "events.h"
 #include "plat_adc.h"
 #include "plat_probe.h"
+#include "plat_spi.h"
 #include "plat_time.h"
 #include "pots.h"
 #include "qp_app.h"
@@ -19,6 +20,9 @@ typedef struct {
     uint32_t      base;
     uint32_t      grid_n;
     uint32_t      last_start;
+#ifdef QPF_BUSCLI
+    uint32_t      t_probe;
+#endif
     uint16_t      inject;
     uint8_t       fails;
     uint8_t       have_base;
@@ -116,6 +120,33 @@ static int sample(Sensor * const me, uint32_t *t_start)
         me->inject--;
         return 0;
     }
+#if defined(QPF_MUTEX)
+    {
+        uint32_t t_w = plat_time_cycles();
+        uint8_t tx = 0xFFU;
+        uint8_t rx = 0U;
+
+        bsp_bus_lock();
+        (void)plat_spi_transfer(&tx, &rx, 1U);
+        bsp_bus_unlock();
+        bsp_meter_add(STAT_BUSWAIT, plat_time_cycles() - t_w);
+    }
+#elif defined(QPF_BUSCLI)
+    {
+        BusReqEvt *r = Q_NEW_X(BusReqEvt, 0U, BUS_REQ_SIG);
+
+        if (r != (BusReqEvt *)0) {
+            r->replyTo = &me->super;
+            r->data = (const uint8_t *)0;
+            r->block = 0U;
+            r->win_off = 0U;
+            r->win_len = 0U;
+            r->op = (uint8_t)BUS_OP_PROBE;
+            me->t_probe = plat_time_cycles();
+            QACTIVE_POST(AO_Bus, &r->super, me);
+        }
+    }
+#endif
     t_read = plat_time_cycles();
     st = read_all(me, &at);
     if (st != PLAT_OK) {
@@ -159,6 +190,29 @@ static QState Sensor_active(Sensor * const me, QEvt const * const e)
         me->have_last = 0U;
         status = Q_HANDLED();
         break;
+#if defined(QPF_BUSCLI) && !defined(QPF_MUTEX)
+    case BUS_DONE_SIG:
+        bsp_meter_add(STAT_BUSWAIT, plat_time_cycles() - me->t_probe);
+        status = Q_HANDLED();
+        break;
+#endif
+#ifdef QPF_FAULTS
+    case FAULT_QFLOOD_SIG:
+    case FAULT_QFLOODX_SIG: {
+        static const QEvt flood = QEVT_INITIALIZER(LOGGER_POLL_SIG);
+        uint16_t n = Q_EVT_CAST(InjectEvt)->count;
+
+        while (n-- != 0U) {
+            if (e->sig == (QSignal)FAULT_QFLOOD_SIG) {
+                QACTIVE_POST(AO_Logger, &flood, me);
+            } else if (!QACTIVE_POST_X(AO_Logger, &flood, 2U, me)) {
+                bsp_count_add(CNT_LOG_DROPPED, 1U);
+            }
+        }
+        status = Q_HANDLED();
+        break;
+    }
+#endif
     default:
         status = Q_SUPER(&QHsm_top);
         break;

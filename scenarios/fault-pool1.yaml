@@ -1,0 +1,32 @@
+name: 'fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "sd init\n"
+  - delay: 300ms
+  - write-serial: "log on\n"
+  - delay: 300ms
+  - write-serial: "stats reset\n"
+  - delay: 100ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "sd write 16000\nsd read 0\ntrack\n"
+  - delay: 1000ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 3000ms
+  - write-serial: "stats\n"
+  - delay: 5500ms
+  - write-serial: "track\n"
+  - delay: 500ms
+  - write-serial: "stats\n"
+  - delay: 5500ms
+  - write-serial: "track\n"
+  - delay: 500ms

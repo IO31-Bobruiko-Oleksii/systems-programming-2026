@@ -1,0 +1,15 @@
+name: 'fault-spin: Bus (priority 5) posts events to itself for 300 ms; a command sent 20 ms after the start is answered only when the spin ends, the Sensor (priority 7) is not delayed'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "stats reset\n"
+  - wait-serial: 'CMD stats-reset OK'
+  - delay: 20ms
+  - write-serial: "inject spin 300\n"
+  - delay: 20ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'CMD tasks OK count='
+  - delay: 20ms
+  - write-serial: "stats\n"
+  - wait-serial: 'CMD stats OK'
+  - delay: 5ms

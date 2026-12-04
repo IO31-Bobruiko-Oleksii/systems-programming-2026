@@ -191,7 +191,11 @@ static QState Capture_burning(Capture * const me, QEvt const * const e)
         status = Q_HANDLED();
         break;
     case LOAD_SLICE_SIG: {
+#ifdef QPF_ONESTEP
+        uint32_t slice = me->quota;
+#else
         uint32_t slice = plat_time_hz() / 2000U;
+#endif
 
         me->pending = 0U;
         if (me->quota != 0U) {

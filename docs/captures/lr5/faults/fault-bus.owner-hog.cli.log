@@ -1,0 +1,122 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 300ms
+CMD sd-init OK type=V2HC
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 200ms
+CMD log OK on=1
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 50ms
+CMD stats-reset OK
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14278
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=14004
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14284
+CMD sd-write OK block=16000 us=12468
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=13991
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14298
+CMD sd-write OK block=16000 us=12468
+CMD sd-write OK block=16000 us=12468
+CMD sd-write OK block=16000 us=13998
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=12505
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=12473
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14228
+CMD sd-write OK block=16000 us=12469
+CMD sd-write OK block=16000 us=12468
+CMD sd-write OK block=16000 us=13941
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14242
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12467
+CMD sd-write OK block=16000 us=13942
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14292
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12473
+CMD sd-write OK block=16000 us=13941
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14294
+CMD sd-write OK block=16000 us=12469
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=13934
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14321
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12455
+CMD sd-write OK block=16000 us=13935
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14190
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12474
+CMD sd-write OK block=16000 us=13941
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14198
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12461
+CMD sd-write OK block=16000 us=13941
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 1000ms
+CMD sd-write OK block=16000 us=14214
+CMD sd-write OK block=16000 us=12475
+CMD sd-write OK block=16000 us=12473
+CMD sd-write OK block=16000 us=13941
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=241 min_us=483 avg_us=483 max_us=483
+STAT name=track n=242 min_us=985 avg_us=1010 max_us=1029
+STAT name=late n=242 min_us=182 avg_us=205 max_us=237
+STAT name=period n=242 min_us=49953 avg_us=50000 max_us=50047
+STAT name=cmd n=49 min_us=3233 avg_us=19221 max_us=21085
+STAT name=logflush n=4 min_us=112826 avg_us=132185 max_us=190263
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=12049 busy_ms=1875 load_pm=155
+STAT count runs=243 missed=0 rx_bytes=726 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=60 errors=0 isr_n=726 isr_avg=156 isr_max=175
+STAT mem ram=12288 static=10560 heap_used=0 heap_res=512 stack_used=476 stack_res=1024 stack_free=1252
+STAT name=buswait n=243 min_us=1460 avg_us=1921 max_us=11207
+CMD stats OK
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] Expected text matched: "CMD stats OK"
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 20ms
+STAT task name=Sensor prio=7 run_us=280428 cpu_pm=23 stack=512 peak=264
+STAT task name=Control prio=6 run_us=80660 cpu_pm=6 stack=544 peak=240
+STAT task name=Bus prio=5 run_us=799345 cpu_pm=65 stack=496 peak=360
+STAT task name=Uart prio=4 run_us=296876 cpu_pm=24 stack=400 peak=256
+STAT task name=Logger prio=2 run_us=40810 cpu_pm=3 stack=544 peak=376
+STAT task name=Capture prio=1 run_us=0 cpu_pm=0 stack=464 peak=112
+STAT task name=Console prio=3 run_us=106598 cpu_pm=8 stack=864 peak=668
+STAT task name=IDLE prio=0 run_us=10192437 cpu_pm=836 stack=256 peak=76
+STAT os tick_hz=1000 ticks=12181 switches=1844 log_dropped=0
+CMD tasks OK count=
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] Expected text matched: "CMD tasks OK count="
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 20ms
+8
+QUEUE Sensor max_used=1/8
+QUEUE Control max_used=1/16
+QUEUE Bus max_used=2/8
+QUEUE Uart max_used=1/8
+QUEUE Logger max_used=6/16
+QUEUE Capture max_used=0/8
+QUEUE Console max_used=2/16
+DEFER Bus min_free=4/5
+DEFER Uart min_free=5/5
+DEFER Console min_free=3/3
+DEFER Logger min_free=9/9
+POOL 1 min_free=6/12
+POOL 2 min_free=1/4
+POOL 3 min_free=3/4
+LOST lines=0 logs=0
+CMD qstat OK count=
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] Expected text matched: "CMD qstat OK count="
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] delay 5ms
+14
+[fault-bus: 12 s of bus traffic (sd write x4 per second, log flush every 800 ms) for the bus owner / mutex / semaphore / hog / blocking variants] Scenario completed successfully

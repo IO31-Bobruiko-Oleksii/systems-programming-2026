@@ -5,6 +5,10 @@
 #include "plat_time.h"
 #include "qp_app.h"
 #include "signals.h"
+#ifdef QPF_MUTEX
+#include "sdcard.h"
+const sdcard_t *Bus_sd(void);
+#endif
 
 #define DEFER_LEN       8U
 #define POLL_TICKS      100U
@@ -92,6 +96,29 @@ static plat_status_t start_flush(Logger * const me, QActive *reply_to)
     if (me->lg.blocks >= LOGGER_BLOCKS) {
         return PLAT_ERR_ARG;
     }
+#ifdef QPF_MUTEX
+    {
+        BusDoneEvt *d = Q_NEW_X(BusDoneEvt, 0U, BUS_DONE_SIG);
+        plat_status_t st;
+
+        if (d == (BusDoneEvt *)0) {
+            return PLAT_ERR_BUS;
+        }
+        me->t_req = plat_time_cycles();
+        bsp_bus_lock();
+        QPF_HOG_KICK();
+        st = sdcard_write_block(Bus_sd(), LOGGER_FIRST_BLOCK + me->lg.blocks, me->lg.buf);
+        bsp_bus_unlock();
+        d->us = 0U;
+        d->status = (uint8_t)st;
+        d->op = (uint8_t)BUS_OP_WRITE_DATA;
+        d->type = 0U;
+        d->step = (uint8_t)BUS_STEP_NONE;
+        d->win_len = 0U;
+        QACTIVE_POST(&me->super, &d->super, me);
+        return PLAT_OK;
+    }
+#endif
     r = Q_NEW_X(BusReqEvt, 0U, BUS_REQ_SIG);
     if (r == (BusReqEvt *)0) {
         return PLAT_ERR_BUS;

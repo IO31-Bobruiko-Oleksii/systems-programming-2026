@@ -41,6 +41,11 @@ enum AppSignals {
     LOAD_PASS_SIG,
     LOAD_DONE_SIG,
 
+    FAULT_QFLOOD_SIG,
+    FAULT_QFLOODX_SIG,
+    FAULT_SPIN_SIG,
+    FAULT_SPIN2_SIG,
+
     MAX_SIG
 };
 

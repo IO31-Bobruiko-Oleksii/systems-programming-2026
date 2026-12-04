@@ -31,7 +31,11 @@ extern void bsp_trace_queue_rx(const void *q, unsigned n);
 #define configSTACK_DEPTH_TYPE                  uint32_t
 #define configMAX_TASK_NAME_LEN                 8
 
+#ifdef QPF_MUTEX
+#define configUSE_MUTEXES                       1
+#else
 #define configUSE_MUTEXES                       0
+#endif
 #define configUSE_RECURSIVE_MUTEXES             0
 #define configUSE_COUNTING_SEMAPHORES           0
 #define configUSE_TASK_NOTIFICATIONS            0
@@ -56,7 +60,11 @@ extern void bsp_trace_queue_rx(const void *q, unsigned n);
 
 #define traceTASK_SWITCHED_IN()                 bsp_trace_switched_in()
 #define traceQUEUE_RECEIVE(pxQueue)             bsp_trace_queue_rx((pxQueue), (unsigned)(pxQueue)->uxMessagesWaiting)
+#if defined(QPF_HOG) || defined(QPF_BUS_DELAY_MS) || defined(QPF_BUS_POLL_BLOCK)
+#define INCLUDE_vTaskDelay                      1
+#else
 #define INCLUDE_vTaskDelay                      0
+#endif
 #define INCLUDE_xTaskDelayUntil                 0
 #define INCLUDE_vTaskDelete                     0
 #define INCLUDE_vTaskSuspend                    1

@@ -1,0 +1,25 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 300ms
+CMD sd-init OK type=V2HC
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 200ms
+CMD sd-write OK block=16000 us=12494
+CMD sd FAIL reason=timeout
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 200ms
+CMD track OK az=117 tilt=63 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=27 missed=0 errors=0
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 400ms
+CMD sd-write OK block=16000 us=12468
+CMD sd FAIL reason=timeout
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd FAIL reason=timeout
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 400ms
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd FAIL reason=timeout
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] delay 300ms
+CMD track OK az=137 tilt=43 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=47 missed=0 errors=0
+[fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command] Scenario completed successfully

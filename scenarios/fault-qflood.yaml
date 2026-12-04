@@ -1,0 +1,6 @@
+name: 'fault-qflood: 20 static events into the 16-deep Logger queue with QACTIVE_POST (expect FATAL qf_port 130)'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "inject qflood 20\n"
+  - delay: 5ms

@@ -1,0 +1,206 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 300ms
+CMD sd-init OK type=V2HC
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD stow OK az=90 tilt=90
+CMD resume OK
+CMD log OK on=1
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 50ms
+CMD stats-reset OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=26 missed=0 errors=0
+CMD button OK edges=0 accepted=0 ignored=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD sd-write OK block=16000 us=12494
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 3ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=1548419 lat_us=271
+CMD sd-write OK block=16000 us=18168
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 5ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=1813428 lat_us=331
+CMD sd-write OK block=16000 us=18845
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 7ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=2080446 lat_us=305
+CMD sd-write OK block=16000 us=14934
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD log OK on=1 seq=87 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12631
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=126 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 121ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT stow t_us=6561835 lat_us=625
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 9ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+ stow t_us=6830850 lat_us=359
+CMD sd-write OK block=16000 us=14915
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 11ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT stow t_us=71
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+01861 lat_us=371
+CMD sd-write OK block=16000 us=14975
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 13ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT stow t_us=7374884 lat_us=348
+C
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+MD sd-write OK block=16000 us=14826
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD button OK edges=752 accepted=7 ignored=745
+CMD log OK on=1 seq=91 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12631
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=232 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 300ms
+CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=234 missed=0 errors=0
+CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=234 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=235 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=235 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=235 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=235 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=236 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=236 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=236 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=236 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=237 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=237 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=237 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=237 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=238 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=238 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=238 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=238 missed=0 errors=0
+CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=239 missed=0 errors=0
+CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=239 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 15ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT stow t_us=12050269 lat_us=336
+CMD sd-write OK block=16
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+000 us=14818
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 17ms
+CM
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+D sd-write OK block=16000 us=12468
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=12327357 lat_us=34779
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 19ms
+CMD sd-write OK block=1600
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+0 us=12501
+EVT stow t_us=12606478 lat_u
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+s=5704
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD button OK edges=1037 accepted=10 ignored=1027
+CMD log OK on=1 seq=182 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=12845
+CMD track OK az=10 tilt=10 ban
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+d=100 zero=90,90 parked=0 stowed=0 dark=0 runs=338 missed=0 errors=0
+CMD sd-write OK block=16000 us=12487
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 21ms
+CMD sd-write OK block=16000 us=12499
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=17087711 lat_us=24476
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 23ms
+CMD sd-write OK block=16000 us=13725
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=17370762 lat_us=41420
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 25ms
+CMD sd-write OK block=16000 us=12499
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+EVT stow t_us=17655750 l
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+at_us=6386
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD button OK edges=1425 accepted=13 ignored=1412
+CMD log OK on=1 seq=185 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=12845
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 327ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=22343184 lat_us=18957
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 27ms
+CMD sd-write OK block=16000 us=13770
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=22630157 lat_us=31979
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 3ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+CMD sd-write OK block=16000 us=13340
+EVT stow t_us=22893223 lat_us=18963
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 5ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=23158190 lat_us=3941
+CMD sd-write OK block=16000 us=15825
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 100ms
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=548 missed=0 errors=0
+CMD button OK edges=1926 accepted=17 ignored=1909
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 300ms
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=550 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=551 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=552 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=553 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=554 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 7ms
+ parked=0 stowed=0 dark=0 runs=555 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+556 missed=0 errors=0
+EVT stow t_us=27825620 lat_us=13144
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=556 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=557 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=558 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=559 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=560 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 9ms
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=561 
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+missed=0 errors=0
+EVT stow t_us=28094658 lat_us=12726
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=561 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=562 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=563 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=564 missed=0 errors=0
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=565 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 11ms
+CMD track OK az=90 
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 10ms
+tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=566 missed=0 errors=0
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 250ms
+EVT stow t_us=28365626 lat_us=9313
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=567 missed=0 errors=0
+CMD sd-write OK block=16000 us=12500
+CMD sd-write OK block=16000 us=12499
+CMD sd-write OK block=16000 us=12463
+[s3-fault: s3-worst for the variant builds (no boot selftest, no adc and help commands)] delay 4000ms
+CMD resume OK
+
+Timeout: simulation did not finish in 30000ms

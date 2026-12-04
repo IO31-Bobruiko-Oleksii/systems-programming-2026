@@ -1,0 +1,26 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD stats-reset OKCMD inject OK target=spin count=300
+STAT task name=Sensor prio=7 run_us=5812 cpu_pm=17 stack=512 peak=264
+STAT task name=Control prio=6 run_us=2873 cpu_pm=8 stack=544 peak=248
+STAT task name=Bus prio=5 run_us=292793 cpu_pm=885 stack=496 peak=264
+STAT task name=Uart prio=4 run_us=6516 cpu_pm=19 stack=400 peak=220
+STAT task name=Logger prio=2 run_us=268 cpu_pm=0 stack=544 peak=140
+STAT task name=Capture prio=1 run_us=0 cpu_pm=0 stack=464 peak=112
+STAT task name=Console prio=3 run_us=2606 cpu_pm=7 stack=864 peak=536
+STAT task name=IDLE prio=0 run_us=19752 cpu_pm=59 stack=256 peak=72
+STAT os tick_hz=1000 ticks=331 switches=30 log_dropped=0
+CMD tasks OK count=8
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=9 min_us=483 avg_us=483 max_us=483
+STAT name=track n=9 min_us=929 avg_us=932 max_us=936
+STAT name=late n=9 min_us=184 avg_us=204 max_us=233
+STAT name=period n=9 min_us=49951 avg_us=50004 max_us=50049
+STAT name=cmd n=3 min_us=3228 avg_us=131023 max_us=305598
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=434 busy_ms=396 load_pm=914
+STAT count runs=10 missed=0 rx_bytes=28 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=16 errors=0 isr_n=28 isr_avg=160 isr_max=175
+STAT mem ram=12288 static=10136 heap_used=0 heap_res=512 stack_used=484 stack_res=1024 stack_free=1668
+CMD stats OK

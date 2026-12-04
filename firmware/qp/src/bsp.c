@@ -10,6 +10,12 @@
 #include "plat_uart.h"
 #include "qp_app.h"
 #include "signals.h"
+#if defined(QPF_MUTEX) || defined(QPF_HOG)
+#include "semphr.h"
+#endif
+#ifdef QPF_HOG
+#include "task.h"
+#endif
 
 void xPortSysTickHandler(void);
 
@@ -39,7 +45,11 @@ Q_DEFINE_THIS_MODULE("bsp")
 #define WORDS_CONTROLLER    136U
 #define WORDS_BUS           124U
 #define WORDS_UART          100U
+#ifdef QPF_WORDS_CONSOLE
+#define WORDS_CONSOLE       QPF_WORDS_CONSOLE
+#else
 #define WORDS_CONSOLE       216U
+#endif
 #define WORDS_LOGGER        136U
 #define WORDS_CAPTURE       116U
 
@@ -109,9 +119,16 @@ static volatile uint32_t l_switches;
 
 static const char * const l_statName[STAT_N] = {
     "sense", "track", "late", "period", "cmd", "logflush", "stow"
+#ifdef QPF_BUSCLI
+    , "buswait"
+#endif
 };
 static perf_stat_t     l_stat[STAT_N];
 static uint32_t        l_count[CNT_N];
+#ifdef QPF_FAULTS
+static volatile uint16_t l_isrBurst;
+static volatile uint8_t  l_isrX;
+#endif
 
 Q_NORETURN Q_onError(char const * const module, int_t const id)
 {
@@ -160,8 +177,31 @@ void vApplicationTickHook(void)
             QACTIVE_POST_FROM_ISR(AO_Console, &l_rxNotify, &woken, (void *)0);
         }
     }
+#ifdef QPF_FAULTS
+    if (l_isrBurst != 0U) {
+        static const QEvt f = QEVT_INITIALIZER(LOGGER_POLL_SIG);
+        uint16_t n = l_isrBurst;
+
+        l_isrBurst = 0U;
+        while (n-- != 0U) {
+            if (l_isrX == 0U) {
+                QACTIVE_POST_FROM_ISR(AO_Logger, &f, &woken, (void *)0);
+            } else if (!QACTIVE_POST_X_FROM_ISR(AO_Logger, &f, 2U, &woken, (void *)0)) {
+                l_count[CNT_LOG_DROPPED]++;
+            }
+        }
+    }
+#endif
     portYIELD_FROM_ISR(woken);
 }
+
+#ifdef QPF_FAULTS
+void bsp_fault_isr(uint16_t n, uint8_t x)
+{
+    l_isrX = x;
+    l_isrBurst = n;
+}
+#endif
 
 void bsp_trace_switched_in(void)
 {
@@ -194,8 +234,67 @@ void qp_systick(void)
     }
 }
 
+#ifdef QPF_MUTEX
+static StaticSemaphore_t l_busMtxBuf;
+static SemaphoreHandle_t l_busMtx;
+
+void bsp_bus_lock(void)
+{
+    (void)xSemaphoreTake(l_busMtx, portMAX_DELAY);
+}
+
+void bsp_bus_unlock(void)
+{
+    (void)xSemaphoreGive(l_busMtx);
+}
+#endif
+
+#ifdef QPF_HOG
+#define HOG_WORDS  64U
+#ifndef QPF_HOG_MS
+#define QPF_HOG_MS         100U
+#endif
+
+static StaticTask_t l_hogTcb;
+static StackType_t  l_hogStack[HOG_WORDS];
+static StaticSemaphore_t l_hogSemBuf;
+static SemaphoreHandle_t l_hogSem;
+
+void bsp_hog_kick(void)
+{
+    (void)xSemaphoreGive(l_hogSem);
+}
+
+static void hog_task(void *arg)
+{
+    const uint32_t n = (plat_time_hz() / 1000U) * QPF_HOG_MS;
+
+    (void)arg;
+    for (;;) {
+        uint32_t t0;
+
+        (void)xSemaphoreTake(l_hogSem, portMAX_DELAY);
+        t0 = plat_time_cycles();
+        while ((uint32_t)(plat_time_cycles() - t0) < n) {
+        }
+    }
+}
+#endif
+
 void QF_onStartup(void)
 {
+#ifdef QPF_MUTEX
+#if QPF_MUTEX == 2
+    l_busMtx = xSemaphoreCreateBinaryStatic(&l_busMtxBuf);
+    (void)xSemaphoreGive(l_busMtx);
+#else
+    l_busMtx = xSemaphoreCreateMutexStatic(&l_busMtxBuf);
+#endif
+#endif
+#ifdef QPF_HOG
+    l_hogSem = xSemaphoreCreateBinaryStatic(&l_hogSemBuf);
+    (void)xTaskCreateStatic(hog_task, "hog", HOG_WORDS, (void *)0, 4U, l_hogStack, &l_hogTcb);
+#endif
 }
 
 void QF_onCleanup(void)

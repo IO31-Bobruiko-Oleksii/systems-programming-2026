@@ -1,0 +1,37 @@
+name: 'fault-busfail: three failed SD writes (inject bus 3) put the Bus AO in Fault, a command during Fault fails at once, the retry after 1 s publishes BUS_OK'
+version: 1
+steps:
+  - wait-serial: 'SELFTEST END'
+  - delay: 100ms
+  - write-serial: "sd init\n"
+  - wait-serial: 'CMD sd-init OK'
+  - delay: 20ms
+  - write-serial: "log on\n"
+  - wait-serial: 'CMD log OK'
+  - delay: 20ms
+  - write-serial: "stats reset\n"
+  - wait-serial: 'CMD stats-reset OK'
+  - delay: 20ms
+  - write-serial: "inject bus 3\n"
+  - wait-serial: 'CMD inject OK target=bus'
+  - delay: 20ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "track\n"
+  - wait-serial: 'CMD track OK'
+  - delay: 20ms
+  - delay: 1200ms
+  - write-serial: "sd write 16000\n"
+  - delay: 300ms
+  - write-serial: "stats\n"
+  - wait-serial: 'CMD stats OK'
+  - delay: 20ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'CMD qstat OK'
+  - delay: 5ms

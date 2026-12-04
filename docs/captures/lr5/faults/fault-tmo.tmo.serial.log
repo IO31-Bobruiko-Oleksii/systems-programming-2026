@@ -1,0 +1,13 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD sd-init OK type=V2HC
+CMD sd-write OK block=16000 us=12494
+CMD sd FAIL reason=timeout
+CMD track OK az=117 tilt=63 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=27 missed=0 errors=0
+CMD sd-write OK block=16000 us=12468
+CMD sd FAIL reason=timeout
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd FAIL reason=timeout
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD sd FAIL reason=timeout
+CMD track OK az=137 tilt=43 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=47 missed=0 errors=0

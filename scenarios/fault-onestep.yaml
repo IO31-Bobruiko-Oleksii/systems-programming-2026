@@ -1,0 +1,26 @@
+name: 'fault-onestep: load with a 40 ms pass, a second load command while the first runs, a button press during the load'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "stats reset\n"
+  - delay: 100ms
+  - write-serial: "load 40000 3000\n"
+  - delay: 500ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 500ms
+  - write-serial: "load 100 100\n"
+  - delay: 4000ms
+  - write-serial: "stats\n"
+  - wait-serial: 'CMD stats OK'
+  - delay: 20ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'CMD tasks OK count='
+  - delay: 5ms

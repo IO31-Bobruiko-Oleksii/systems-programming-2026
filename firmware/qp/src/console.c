@@ -15,7 +15,11 @@
 #define SELFTEST_VERSION   1U
 #define RX_DRAIN_MAX       64U
 #define TMO_SELFTEST_MS    1000U
+#ifdef QPF_TMO_MS
+#define TMO_CMD_MS         QPF_TMO_MS
+#else
 #define TMO_CMD_MS         5000U
+#endif
 #define INJECT_MAX         60000U
 #define NAME_MAX_CHARS     11U
 #define DEFER_LEN          2U
@@ -348,6 +352,9 @@ static void report_next(Console * const me)
         case 9U:  say_count(me); break;
         case 10U: say_rx(me); break;
         case 11U: say_mem(me); break;
+#ifdef QPF_BUSCLI
+        case 12U: say_stat(me, STAT_BUSWAIT); break;
+#endif
         default:
             if (me->report == REP_LOAD) {
                 (void)Uart_sayLast(&me->super, "EVT load done us=%lu ms=%lu",
@@ -485,9 +492,51 @@ static QState cmd_sd(Console * const me, unsigned argc, char *argv[])
     return Q_TRAN(&Console_waitReply);
 }
 
+#ifdef QPF_FAULTS
+static const char l_faultNames[] = "qflood\0qfloodx\0isr\0isrx\0spin";
+
+static void post_fault(unsigned k, uint32_t n)
+{
+    if (k >= 4U) {
+        InjectEvt *r = Q_NEW_X(InjectEvt, 0U, FAULT_SPIN_SIG);
+
+        if (r != (InjectEvt *)0) {
+            r->count = (uint16_t)n;
+            QACTIVE_POST(AO_Bus, &r->super, AO_Console);
+        }
+    } else if (k >= 2U) {
+        bsp_fault_isr((uint16_t)n, (uint8_t)(k - 2U));
+    } else {
+        InjectEvt *r = Q_NEW_X(InjectEvt, 0U, FAULT_QFLOOD_SIG + k);
+
+        if (r != (InjectEvt *)0) {
+            r->count = (uint16_t)n;
+            QACTIVE_POST(AO_Sensor, &r->super, AO_Console);
+        }
+    }
+}
+#endif
+
 static QState cmd_inject(Console * const me, unsigned argc, char *argv[])
 {
     uint32_t n;
+#ifdef QPF_FAULTS
+    unsigned k = 0U;
+    const char *fp = l_faultNames;
+
+    if (argc == 3U) {
+        while (k < 5U && strcmp(argv[1], fp) != 0) {
+            fp += strlen(fp) + 1U;
+            k++;
+        }
+        if (k < 5U && parse_uint(argv[2], INJECT_MAX, &n) == 0) {
+            post_fault(k, n);
+            (void)Uart_sayLast(&me->super, "CMD inject OK target=%s count=%lu", argv[1],
+                           (unsigned long)n);
+            return Q_TRAN(&Console_waitReply);
+        }
+    }
+#endif
 
     if (argc != 3U || parse_uint(argv[2], INJECT_MAX, &n) != 0 ||
         (strcmp(argv[1], "sensor") != 0 && strcmp(argv[1], "bus") != 0)) {
@@ -595,6 +644,7 @@ static QState dispatch(Console * const me)
     me->wait = WAIT_NONE;
 
     switch (cmd_id(argv[0])) {
+#ifndef QP_SLIM
     case C_HELP:
         return reply_now(me, 1U,
             "CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,"
@@ -607,11 +657,13 @@ static QState dispatch(Console * const me)
         break;
     case C_SERVO:
         return cmd_servo(me, argc, argv);
+#endif
     case C_SD:
         return cmd_sd(me, argc, argv);
     case C_TRACK:
         post_ctrl(me, CTRL_TRACK, 0U, 0U, 0U);
         break;
+#ifndef QP_SLIM
     case C_DEADBAND:
         if (argc != 2U || parse_uint(argv[1], UINT32_MAX, &a) != 0) {
             return fail(me, "deadband", "usage");
@@ -625,6 +677,7 @@ static QState dispatch(Console * const me)
         }
         post_ctrl(me, CTRL_ZERO, 0U, a, b);
         break;
+#endif
     case C_STOW:
         post_ctrl(me, CTRL_STOW, 0U, 0U, 0U);
         break;
@@ -644,9 +697,11 @@ static QState dispatch(Console * const me)
         return Q_TRAN(&Console_reporting);
     case C_INJECT:
         return cmd_inject(me, argc, argv);
+#ifndef QP_SLIM
     case C_TIME:
         post_load(me, (uint8_t)LOAD_TIME, 0U, 0U);
         break;
+#endif
     case C_LOG:
         return cmd_log(me, argc, argv);
     case C_LOAD:
@@ -711,7 +766,11 @@ static QState Console_initial(Console * const me, QEvt const * const e)
     QActive_subscribe(&me->super, BUS_FAULT_SIG);
     QActive_subscribe(&me->super, BUS_OK_SIG);
     me->is_cmd = 0U;
+#ifdef QPF_NOSELFTEST
+    return Q_TRAN(&Console_idle);
+#else
     return Q_TRAN(&Console_adcCheck);
+#endif
 }
 
 static QState Console_active(Console * const me, QEvt const * const e)

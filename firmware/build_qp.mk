@@ -20,6 +20,7 @@ C_DEFS += -DUSE_FREERTOS -DUSE_QP -DPERF_NO_INT64
 ifeq ($(QP_SDPROBE),1)
 C_DEFS += -DQP_SDPROBE
 endif
+C_DEFS += $(QP_DEFS)
 C_INCLUDES += -Iqp/inc -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 \
               -I$(QPC)/include -I$(QPC)/ports/freertos
 OBJECTS += $(QP_APP_OBJECTS) $(QP_LIB_OBJECTS) $(KERNEL_OBJECTS)

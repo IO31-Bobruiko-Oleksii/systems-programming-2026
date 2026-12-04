@@ -1,0 +1,30 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD stats-reset OK
+CMD inject OK target=isrx count=20
+STAT task name=Sensor prio=7 run_us=10006 cpu_pm=16 stack=512 peak=264
+STAT task name=Control prio=6 run_us=5024 cpu_pm=8 stack=544 peak=248
+STAT task name=Bus prio=5 run_us=0 cpu_pm=0 stack=496 peak=112
+STAT task name=Uart prio=4 run_us=6412 cpu_pm=10 stack=400 peak=256
+STAT task name=Logger prio=2 run_us=3836 cpu_pm=6 stack=544 peak=140
+STAT task name=Capture prio=1 run_us=0 cpu_pm=0 stack=464 peak=112
+STAT task name=Console prio=3 run_us=3485 cpu_pm=5 stack=864 peak=536
+STAT task name=IDLE prio=0 run_us=570236 cpu_pm=952 stack=256 peak=72
+STAT os tick_hz=1000 ticks=599 switches=57 log_dropped=6
+CMD tasks OK count=8
+QUEUE Sensor max_used=1/8
+QUEUE Control max_used=1/16
+QUEUE Bus max_used=0/8
+QUEUE Uart max_used=1/8
+QUEUE Logger max_used=14/16
+QUEUE Capture max_used=0/8
+QUEUE Console max_used=1/16
+DEFER Bus min_free=5/5
+DEFER Uart min_free=5/5
+DEFER Console min_free=3/3
+DEFER Logger min_free=9/9
+POOL 1 min_free=8/12
+POOL 2 min_free=4/4
+POOL 3 min_free=3/4
+LOST lines=0 logs=6
+CMD qstat OK count=14

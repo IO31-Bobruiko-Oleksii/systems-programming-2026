@@ -1,0 +1,41 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD stats-reset OK
+CMD load OK us=40000 ms=3000
+EVT stow t_us=1495786 lat_us=257
+CMD load OK us=100 ms=100
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=3 min_us=483 avg_us=483 max_us=483
+STAT name=track n=3 min_us=910 avg_us=914 max_us=919
+STAT name=late n=3 min_us=186 avg_us=214 max_us=230
+STAT name=period n=2 min_us=49959 avg_us=50002 max_us=50044
+STAT name=cmd n=1 min_us=6449 avg_us=6449 max_us=6449
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=101 busy_ms=17 load_pm=174
+STAT count runs=4 missed=0 rx_bytes=0 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=0 errors=0 isr_n=0 isr_avg=0 isr_max=0
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=476 stack_res=1024 stack_free=1684
+EVT load done us=100 ms=100
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=81 min_us=483 avg_us=483 max_us=483
+STAT name=track n=81 min_us=909 avg_us=909 max_us=919
+STAT name=late n=81 min_us=181 avg_us=205 max_us=230
+STAT name=period n=80 min_us=49953 avg_us=50000 max_us=50049
+STAT name=cmd n=1 min_us=6449 avg_us=6449 max_us=6449
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=3998 busy_ms=208 load_pm=52
+STAT count runs=82 missed=0 rx_bytes=6 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=6 isr_avg=164 isr_max=175
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=476 stack_res=1024 stack_free=1684
+CMD stats OKSTAT task name=Sensor prio=7 run_us=69192 cpu_pm=16 stack=512 peak=268
+STAT task name=Control prio=6 run_us=25838 cpu_pm=6 stack=544 peak=376
+STAT task name=Bus prio=5 run_us=0 cpu_pm=0 stack=496 peak=116
+STAT task name=Uart prio=4 run_us=161950 cpu_pm=39 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=7870 cpu_pm=1 stack=544 peak=144
+STAT task name=Capture prio=1 run_us=11646 cpu_pm=2 stack=464 peak=316
+STAT task name=Console prio=3 run_us=30206 cpu_pm=7 stack=864 peak=680
+STAT task name=IDLE prio=0 run_us=3809138 cpu_pm=925 stack=256 peak=72
+STAT os tick_hz=1000 ticks=4116 switches=392 log_dropped=0
+CMD tasks OK count=8

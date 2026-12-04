@@ -1,0 +1,48 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0
+CMD sd-init OK type=V2HC
+CMD log OK on=1
+CMD stats-reset OKCMD inject OK target=bus count=3
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+EVT bus fault
+CMD sd-write FAIL step=write status=3
+CMD track OK az=118 tilt=62 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=28 missed=0 errors=0
+EVT bus ok
+CMD sd-write OK block=16000 us=12500
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=56 min_us=483 avg_us=483 max_us=483
+STAT name=track n=56 min_us=926 avg_us=934 max_us=944
+STAT name=late n=56 min_us=181 avg_us=208 max_us=238
+STAT name=period n=57 min_us=49949 avg_us=50001 max_us=50049
+STAT name=cmd n=8 min_us=4582 avg_us=9103 max_us=18332
+STAT name=logflush n=2 min_us=12629 avg_us=12660 max_us=12692
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=2775 busy_ms=189 load_pm=68
+STAT count runs=57 missed=0 rx_bytes=100 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=15 errors=0 isr_n=100 isr_avg=157 isr_max=175
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OKQUEUE Sensor max_used=1/8
+QUEUE Control max_used=1/16
+QUEUE Bus max_used=1/8
+QUEUE Uart max_used=2/8
+QUEUE Logger max_used=3/16
+QUEUE Capture max_used=0/8
+QUEUE Console max_used=2/16
+DEFER Bus min_free=5/5
+DEFER Uart min_free=4/5
+DEFER Console min_free=3/3
+DEFER Logger min_free=8/9
+POOL 1 min_free=8/12
+POOL 2 min_free=3/4
+POOL 3 min_free=2/4
+LOST lines=0 logs=0
+CMD qstat OK count=14

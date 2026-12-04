@@ -1,0 +1,6 @@
+name: 'fault-isr: 20 static events from the tick hook with QACTIVE_POST_FROM_ISR (expect FATAL qf_port 630)'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "inject isr 20\n"
+  - delay: 5ms

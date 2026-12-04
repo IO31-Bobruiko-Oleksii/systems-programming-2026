@@ -1,0 +1,13 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD stats-reset OK
+[fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)] Expected text matched: "CMD stats-reset OK"
+[fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)] delay 20ms
+[fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)] delay 2500ms
+FATAL QP error module=qf_port id=630
+[fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)] Scenario completed successfully

@@ -113,6 +113,16 @@ static void process_sample(Controller * const me, SampleReadyEvt const * const s
     plat_status_t st;
     unsigned i;
 
+#ifdef QPF_CTL30
+    {
+        const uint32_t n30 = (plat_time_hz() / 1000U) * 30U;
+        const uint32_t t30 = plat_time_cycles();
+
+        while ((uint32_t)(plat_time_cycles() - t30) < n30) {
+        }
+    }
+#endif
+
     for (i = 0U; i < TRACKER_SENSORS; i++) {
         me->raw[i] = sr->raw[i];
     }
