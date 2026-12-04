@@ -1,0 +1,12 @@
+capture docs/captures/lr5/rtos/stow-busy-mid.vcd: 6192.252 ms
+edges per channel: D0=1714  D1=244  D2=2  D3=69  D4=2637  D5=618  D6=7  D7=984
+
+button presses found: 1 (falling edges on PB5: 34), EVENT pulses (accepted presses): 1, EVT lines in the serial log: 1
+
+press 1: first falling edge at 6083.684 ms, 34 falling edge(s) in the bounce, loop BUSY at the edge
+  the busy stretch that contained the edge: 6073.007 .. 6096.714 ms (23707.1 us), edge 10677.8 us after its start
+  EVENT pulse: starts 114.9 us after the edge, ends 280.7 us after the edge (handler 165.8 us)
+  firmware EVT line: lat_us=268 (cycle counter, from the interrupt time stamp to the end of the handler)
+  difference analyzer - firmware: +12.7 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
+  servo 1 pulse: 2000 us before, 1500 us after; the new pulse starts 3675.9 us and ends 5175.9 us after the edge (task deadline: 30000 us)
+  SD chip select was low around this press: 6074.458 .. 6091.986 ms
