@@ -36,12 +36,12 @@ Q_DEFINE_THIS_MODULE("bsp")
 #define QLEN_LOGGER         16U
 #define QLEN_CAPTURE        8U
 #define WORDS_SENSOR        128U
-#define WORDS_CONTROLLER    144U
-#define WORDS_BUS           144U
-#define WORDS_UART          96U
-#define WORDS_CONSOLE       224U
-#define WORDS_LOGGER        128U
-#define WORDS_CAPTURE       112U
+#define WORDS_CONTROLLER    136U
+#define WORDS_BUS           124U
+#define WORDS_UART          100U
+#define WORDS_CONSOLE       216U
+#define WORDS_LOGGER        136U
+#define WORDS_CAPTURE       116U
 
 Q_ASSERT_STATIC(BSP_TICK_HZ == (uint32_t)configTICK_RATE_HZ);
 

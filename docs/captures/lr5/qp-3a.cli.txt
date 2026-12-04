@@ -78,12 +78,12 @@ CMD resume OK
 EVT stow t_us=
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "EVT stow t_us="
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 10ms
-801568 lat_us=287
+801569 lat_us=288
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 300ms
 CMD button OK edges=
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "CMD button OK edges="
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 20ms
-114 accepted=1 ignored=113
+106 accepted=1 ignored=105
 CMD resume OK
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "CMD resume OK"
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 20ms
@@ -98,35 +98,35 @@ STAT name=track n=
 23 min_us=909 avg_us=925 max_us=937
 STAT name=late n=23 min_us=180 avg_us=203 max_us=228
 STAT name=period n=22 min_us=49953 avg_us=50000 max_us=50047
-STAT name=cmd n=16 min_us=2810 avg_us=10570 max_us=46978
+STAT name=cmd n=16 min_us=2810 avg_us=10578 max_us=46977
 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
-STAT name=stow n=1 min_us=287 avg_us=287 max_us=287
+STAT name=stow n=1 min_us=288 avg_us=288 max_us=288
 STAT load window_ms=
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "STAT load window_ms="
-1163 busy_ms=268 load_pm=230
+1163 busy_ms=268 load_pm=231
 STAT count runs=24 missed=0 rx_bytes=201 rx_errors=0 passes=0
 STAT rx init=0 dropped=0 ring_max=61 errors=0 isr_n=201 isr_avg=158 isr_max=175
 STAT mem ram=
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "STAT mem ram="
-12288 static=10208 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1544
+12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
 CMD stats OK
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "CMD stats OK"
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 20ms
 STAT task name=Sensor prio=7
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "STAT task name=Sensor prio=7"
- run_us=35593 cpu_pm=27 stack=512 peak=376
-STAT task name=Control prio=6 run_us=21670 cpu_pm=16 stack=576 peak=408
-STAT task name=Bus prio=5 run_us=53977 cpu_pm=42 stack=576 peak=356
-STAT task name=Uart prio=4 run_us=211970 cpu_pm=165 stack=384 peak=260
-STAT task name=Logger prio=2 run_us=5358 cpu_pm=4 stack=512 peak=168
-STAT task name=Capture prio=1 run_us=132 cpu_pm=0 stack=448 peak=116
-STAT task name=Console prio=3 run_us=41228 cpu_pm=32 stack=896 peak=680
+ run_us=35594 cpu_pm=27 stack=512 peak=376
+STAT task name=Control prio=6 run_us=22036 cpu_pm=17 stack=544 peak=400
+STAT task name=Bus prio=5 run_us=53977 cpu_pm=42 stack=496 peak=356
+STAT task name=Uart prio=4 run_us=212065 cpu_pm=165 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=5322 cpu_pm=4 stack=544 peak=168
+STAT task name=Capture prio=1 run_us=130 cpu_pm=0 stack=464 peak=116
+STAT task name=Console prio=3 run_us=41280 cpu_pm=32 stack=864 peak=672
 STAT task name=IDLE prio=0
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "STAT task name=IDLE prio=0"
- run_us=915156 cpu_pm=713 stack=256 peak=72
+ run_us=914680 cpu_pm=713 stack=256 peak=72
 STAT os tick_hz=1000
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "STAT os tick_hz=1000"
- ticks=1274 switches=257 log_dropped=0
+ ticks=1274 switches=258 log_dropped=0
 CMD tasks OK count=8
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] Expected text matched: "CMD tasks OK count=8"
 [qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command]] delay 20ms
