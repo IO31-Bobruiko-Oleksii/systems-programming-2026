@@ -1,0 +1,14 @@
+name: 'fault-qfloodx: 20 static events with QACTIVE_POST_X margin 2 (events lost with a counter)'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "stats reset\n"
+  - delay: 100ms
+  - write-serial: "inject qfloodx 20\n"
+  - delay: 500ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'CMD tasks OK count='
+  - delay: 20ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'CMD qstat OK count='
+  - delay: 5ms

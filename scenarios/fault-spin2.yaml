@@ -1,0 +1,9 @@
+name: 'fault-spin2: Bus (priority 5) posts events to itself for 1500 ms; the starved Logger queue overflows (expect FATAL qf_port 630)'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "stats reset\n"
+  - wait-serial: 'CMD stats-reset OK'
+  - delay: 20ms
+  - write-serial: "inject spin 1500\n"
+  - delay: 2500ms

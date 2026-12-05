@@ -52,6 +52,8 @@ int logger_due(const logger_t *lg, uint32_t now_ms);
 
 plat_status_t logger_flush(logger_t *lg, const sdcard_t *sd, uint32_t now_ms);
 
+void logger_flushed(logger_t *lg);
+
 void logger_failed(logger_t *lg, uint32_t now_ms);
 
 uint32_t logger_total(const logger_t *lg);

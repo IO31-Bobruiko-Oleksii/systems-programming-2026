@@ -1,0 +1,194 @@
+Heliostat boot OK
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0CMD load OK us=0 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=238 min_us=81 avg_us=1286 max_us=6006
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=833 avg_us=835 max_us=837
+STAT name=late n=6 min_us=1683 avg_us=3683 max_us=5682
+STAT name=period n=6 min_us=48001 avg_us=50947 max_us=53999
+STAT name=cmd n=5 min_us=1764 avg_us=2081 max_us=3346
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=306 busy_ms=15 load_pm=50
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=238
+STAT rx init=0 dropped=0 ring_max=1 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=932 stack_res=1024 stack_free=8756
+EVT load done us=0 ms=306
+CMD load OK us=17 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=238 min_us=82 avg_us=1286 max_us=6002
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=832 avg_us=835 max_us=836
+STAT name=late n=6 min_us=1650 avg_us=3647 max_us=5645
+STAT name=period n=6 min_us=48002 avg_us=50941 max_us=53995
+STAT name=cmd n=5 min_us=1764 avg_us=2112 max_us=3505
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=306 busy_ms=19 load_pm=65
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=238
+STAT rx init=0 dropped=0 ring_max=1 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=17 ms=306
+CMD load OK us=25 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=238 min_us=82 avg_us=1286 max_us=6004
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=832 avg_us=834 max_us=837
+STAT name=late n=6 min_us=1510 avg_us=3513 max_us=5512
+STAT name=period n=6 min_us=47996 avg_us=50919 max_us=54002
+STAT name=cmd n=5 min_us=1764 avg_us=2113 max_us=3508
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=306 busy_ms=23 load_pm=78
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=238
+STAT rx init=0 dropped=0 ring_max=1 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=25 ms=306
+CMD load OK us=34 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=238 min_us=84 avg_us=1286 max_us=6002
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=835 avg_us=836 max_us=836
+STAT name=late n=6 min_us=1494 avg_us=3494 max_us=5492
+STAT name=period n=6 min_us=47998 avg_us=50915 max_us=53999
+STAT name=cmd n=5 min_us=1762 avg_us=2111 max_us=3507
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=306 busy_ms=25 load_pm=81
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=238
+STAT rx init=0 dropped=0 ring_max=5 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=34 ms=306
+CMD load OK us=42 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=237 min_us=93 avg_us=1270 max_us=6004
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=834 avg_us=835 max_us=836
+STAT name=late n=6 min_us=467 avg_us=3467 max_us=4469
+STAT name=period n=6 min_us=47998 avg_us=50078 max_us=54468
+STAT name=cmd n=5 min_us=1764 avg_us=2113 max_us=3507
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=301 busy_ms=27 load_pm=91
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=237
+STAT rx init=0 dropped=0 ring_max=10 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=42 ms=301
+CMD load OK us=51 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=237 min_us=100 avg_us=1270 max_us=6003
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=834 avg_us=834 max_us=835
+STAT name=late n=6 min_us=461 avg_us=3461 max_us=4463
+STAT name=period n=6 min_us=48000 avg_us=50077 max_us=54461
+STAT name=cmd n=5 min_us=1762 avg_us=2111 max_us=3507
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=301 busy_ms=29 load_pm=97
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=237
+STAT rx init=0 dropped=0 ring_max=13 errors=0 isr_n=192 isr_avg=110 isr_max=117
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=51 ms=301
+CMD load OK us=59 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=237 min_us=109 avg_us=1274 max_us=6004
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=830 avg_us=831 max_us=831
+STAT name=late n=6 min_us=1342 avg_us=4341 max_us=5344
+STAT name=period n=6 min_us=47997 avg_us=50224 max_us=55339
+STAT name=cmd n=5 min_us=1764 avg_us=2113 max_us=3508
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=302 busy_ms=30 load_pm=102
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=237
+STAT rx init=0 dropped=0 ring_max=14 errors=0 isr_n=192 isr_avg=110 isr_max=117
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=59 ms=302
+CMD load OK us=68 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=237 min_us=118 avg_us=1274 max_us=6012
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=828 avg_us=830 max_us=831
+STAT name=late n=6 min_us=1101 avg_us=4102 max_us=5103
+STAT name=period n=6 min_us=47996 avg_us=50184 max_us=55103
+STAT name=cmd n=5 min_us=1762 avg_us=2111 max_us=3508
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=302 busy_ms=33 load_pm=109
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=237
+STAT rx init=0 dropped=0 ring_max=16 errors=0 isr_n=192 isr_avg=110 isr_max=116
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=68 ms=302
+CMD load OK us=85 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=234 min_us=136 avg_us=1295 max_us=6006
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=829 avg_us=830 max_us=831
+STAT name=late n=6 min_us=93 avg_us=1096 max_us=4095
+STAT name=period n=6 min_us=47999 avg_us=50349 max_us=54002
+STAT name=cmd n=5 min_us=1764 avg_us=2113 max_us=3508
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=303 busy_ms=35 load_pm=118
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=234
+STAT rx init=0 dropped=0 ring_max=20 errors=0 isr_n=192 isr_avg=110 isr_max=118
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=85 ms=303
+CMD load OK us=100 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=234 min_us=155 avg_us=1299 max_us=6005
+STAT name=sense n=6 min_us=629 avg_us=629 max_us=629
+STAT name=track n=6 min_us=827 avg_us=830 max_us=831
+STAT name=late n=6 min_us=1189 avg_us=2192 max_us=5194
+STAT name=period n=6 min_us=48001 avg_us=50532 max_us=54004
+STAT name=cmd n=5 min_us=1764 avg_us=2144 max_us=3664
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=304 busy_ms=40 load_pm=132
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=234
+STAT rx init=0 dropped=0 ring_max=23 errors=0 isr_n=192 isr_avg=110 isr_max=117
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=100 ms=304
+CMD load OK us=1 ms=300CMD resume OK
+CMD resume OK
+CMD resume OK
+CMD resume OK
+STAT name=loop n=238 min_us=58 avg_us=1265 max_us=6005
+STAT name=sense n=6 min_us=629 avg_us=660 max_us=724
+STAT name=track n=6 min_us=828 avg_us=873 max_us=963
+STAT name=late n=6 min_us=79 avg_us=1124 max_us=4149
+STAT name=period n=6 min_us=47997 avg_us=50025 max_us=54005
+STAT name=cmd n=5 min_us=1764 avg_us=2113 max_us=3344
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=301 busy_ms=18 load_pm=60
+STAT count runs=6 missed=0 rx_bytes=192 rx_errors=0 passes=238
+STAT rx init=0 dropped=0 ring_max=31 errors=0 isr_n=192 isr_avg=110 isr_max=117
+STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=936 stack_res=1024 stack_free=8752
+EVT load done us=1 ms=301

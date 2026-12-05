@@ -1,0 +1,177 @@
+   0.109 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.752 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   5.209 Starting simulation...
+   7.524 Heliostat boot OK
+   7.526 QP up tick_hz=1000 core_hz=12000000 active=7
+   7.527 SELFTEST BEGIN version=1
+   7.528 SELFTEST adc OK raw=1025,2050,3074,4095
+   7.529 SELFTEST spi OK
+   7.632 SELFTEST sd OK type=V2HC sig=55AA
+   7.634 SELFTEST servo1 OK pulse_us=1500
+   7.636 SELFTEST servo2 OK pulse_us=1500
+   7.637 SELFTEST END total=5 passed=5 failed=0
+   7.638 [park: 39 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+  12.898 [park: 39 s (LR3)] delay 500ms
+  13.609 CMD stow OK az=90 tilt=90
+  13.610 CMD resume OK
+  14.732 [park: 39 s (LR3)] delay 920ms
+  16.986 [park: 39 s (LR3)] delay 110ms
+  17.680 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=19 runs=29 missed=0 errors=0
+  18.418 [park: 39 s (LR3)] delay 100ms
+  19.113 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=31 missed=0 errors=0
+  19.820 [park: 39 s (LR3)] delay 157ms
+  21.286 [park: 39 s (LR3)] delay 900ms
+  23.521 [park: 39 s (LR3)] delay 100ms
+  24.913 [park: 39 s (LR3)] delay 120ms
+  25.603 CMD track OK az=85 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=56 missed=0 errors=0
+  26.325 [park: 39 s (LR3)] delay 920ms
+  28.579 [park: 39 s (LR3)] delay 110ms
+  29.273 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=77 missed=0 errors=0
+  29.990 [park: 39 s (LR3)] delay 100ms
+  30.682 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=79 missed=0 errors=0
+  31.382 [park: 39 s (LR3)] delay 182ms
+  32.861 [park: 39 s (LR3)] delay 900ms
+  35.110 [park: 39 s (LR3)] delay 100ms
+  36.501 [park: 39 s (LR3)] delay 132ms
+  37.190 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=105 missed=0 errors=0
+  37.934 [park: 39 s (LR3)] delay 920ms
+  40.187 [park: 39 s (LR3)] delay 110ms
+  40.873 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=19 runs=126 missed=0 errors=0
+  41.590 [park: 39 s (LR3)] delay 100ms
+  42.280 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=128 missed=0 errors=0
+  42.984 [park: 39 s (LR3)] delay 191ms
+  44.472 [park: 39 s (LR3)] delay 900ms
+  46.709 [park: 39 s (LR3)] delay 100ms
+  48.104 [park: 39 s (LR3)] delay 106ms
+  48.797 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=154 missed=0 errors=0
+  49.508 [park: 39 s (LR3)] delay 920ms
+  51.765 [park: 39 s (LR3)] delay 110ms
+  52.458 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=174 missed=0 errors=0
+  53.178 [park: 39 s (LR3)] delay 100ms
+  53.867 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=177 missed=0 errors=0
+  54.571 [park: 39 s (LR3)] delay 164ms
+  56.042 [park: 39 s (LR3)] delay 900ms
+  58.272 [park: 39 s (LR3)] delay 100ms
+  59.686 [park: 39 s (LR3)] delay 138ms
+  60.386 CMD track OK az=85 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=202 missed=0 errors=0
+  61.140 [park: 39 s (LR3)] delay 920ms
+  63.398 [park: 39 s (LR3)] delay 110ms
+  64.102 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=223 missed=0 errors=0
+  64.851 [park: 39 s (LR3)] delay 100ms
+  65.540 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=225 missed=0 errors=0
+  66.242 [park: 39 s (LR3)] delay 189ms
+  67.744 [park: 39 s (LR3)] delay 900ms
+  69.980 [park: 39 s (LR3)] delay 100ms
+  71.373 [park: 39 s (LR3)] delay 135ms
+  72.079 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=251 missed=0 errors=0
+  72.818 [park: 39 s (LR3)] delay 920ms
+  75.070 [park: 39 s (LR3)] delay 110ms
+  75.761 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=272 missed=0 errors=0
+  76.480 [park: 39 s (LR3)] delay 100ms
+  77.171 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=274 missed=0 errors=0
+  77.882 [park: 39 s (LR3)] delay 176ms
+  79.349 [park: 39 s (LR3)] delay 900ms
+  81.598 [park: 39 s (LR3)] delay 100ms
+  82.995 [park: 39 s (LR3)] delay 136ms
+  83.680 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=300 missed=0 errors=0
+  84.432 [park: 39 s (LR3)] delay 920ms
+  86.475 [park: 39 s (LR3)] delay 110ms
+  87.175 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=321 missed=0 errors=0
+  87.908 [park: 39 s (LR3)] delay 100ms
+  88.599 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=323 missed=0 errors=0
+  89.300 [park: 39 s (LR3)] delay 185ms
+  90.787 [park: 39 s (LR3)] delay 900ms
+  93.027 [park: 39 s (LR3)] delay 100ms
+  94.422 [park: 39 s (LR3)] delay 146ms
+  95.117 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=349 missed=0 errors=0
+  95.859 [park: 39 s (LR3)] delay 920ms
+  98.150 [park: 39 s (LR3)] delay 110ms
+  98.843 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=370 missed=0 errors=0
+  99.560 [park: 39 s (LR3)] delay 100ms
+ 100.251 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=372 missed=0 errors=0
+ 100.960 [park: 39 s (LR3)] delay 199ms
+ 102.467 [park: 39 s (LR3)] delay 900ms
+ 104.707 [park: 39 s (LR3)] delay 100ms
+ 106.103 [park: 39 s (LR3)] delay 149ms
+ 106.794 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=398 missed=0 errors=0
+ 107.560 [park: 39 s (LR3)] delay 920ms
+ 109.829 [park: 39 s (LR3)] delay 110ms
+ 110.520 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=19 runs=420 missed=0 errors=0
+ 111.232 [park: 39 s (LR3)] delay 100ms
+ 111.921 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=422 missed=0 errors=0
+ 112.627 [park: 39 s (LR3)] delay 181ms
+ 114.124 [park: 39 s (LR3)] delay 900ms
+ 116.363 [park: 39 s (LR3)] delay 100ms
+ 117.757 [park: 39 s (LR3)] delay 148ms
+ 118.445 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=448 missed=0 errors=0
+ 119.202 [park: 39 s (LR3)] delay 920ms
+ 121.457 [park: 39 s (LR3)] delay 110ms
+ 122.149 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=469 missed=0 errors=0
+ 122.853 [park: 39 s (LR3)] delay 100ms
+ 123.545 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=471 missed=0 errors=0
+ 124.249 [park: 39 s (LR3)] delay 199ms
+ 125.744 [park: 39 s (LR3)] delay 900ms
+ 127.983 [park: 39 s (LR3)] delay 100ms
+ 129.374 [park: 39 s (LR3)] delay 137ms
+ 130.067 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=497 missed=0 errors=0
+ 130.808 [park: 39 s (LR3)] delay 920ms
+ 133.064 [park: 39 s (LR3)] delay 110ms
+ 133.758 CMD track OK az=81 tilt=99 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=518 missed=0 errors=0
+ 134.477 [park: 39 s (LR3)] delay 100ms
+ 135.170 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=520 missed=0 errors=0
+ 135.872 [park: 39 s (LR3)] delay 178ms
+ 137.356 [park: 39 s (LR3)] delay 900ms
+ 139.994 [park: 39 s (LR3)] delay 100ms
+ 141.427 [park: 39 s (LR3)] delay 115ms
+ 142.278 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=546 missed=0 errors=0
+ 143.022 [park: 39 s (LR3)] delay 920ms
+ 145.391 [park: 39 s (LR3)] delay 110ms
+ 146.109 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=19 runs=567 missed=0 errors=0
+ 146.887 [park: 39 s (LR3)] delay 100ms
+ 147.600 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=569 missed=0 errors=0
+ 148.315 [park: 39 s (LR3)] delay 150ms
+ 149.797 [park: 39 s (LR3)] delay 900ms
+ 152.055 [park: 39 s (LR3)] delay 100ms
+ 153.558 [park: 39 s (LR3)] delay 139ms
+ 154.282 CMD track OK az=85 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=594 missed=0 errors=0
+ 155.031 [park: 39 s (LR3)] delay 920ms
+ 157.329 [park: 39 s (LR3)] delay 110ms
+ 158.030 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=615 missed=0 errors=0
+ 158.757 [park: 39 s (LR3)] delay 100ms
+ 159.452 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=617 missed=0 errors=0
+ 160.161 [park: 39 s (LR3)] delay 155ms
+ 161.613 [park: 39 s (LR3)] delay 900ms
+ 163.893 [park: 39 s (LR3)] delay 100ms
+ 165.286 [park: 39 s (LR3)] delay 107ms
+ 165.974 CMD track OK az=85 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=642 missed=0 errors=0
+ 166.702 [park: 39 s (LR3)] delay 920ms
+ 168.957 [park: 39 s (LR3)] delay 110ms
+ 169.662 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=663 missed=0 errors=0
+ 170.375 [park: 39 s (LR3)] delay 100ms
+ 171.067 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=665 missed=0 errors=0
+ 171.767 [park: 39 s (LR3)] delay 168ms
+ 173.258 [park: 39 s (LR3)] delay 900ms
+ 175.500 [park: 39 s (LR3)] delay 100ms
+ 176.916 [park: 39 s (LR3)] delay 106ms
+ 177.647 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=691 missed=0 errors=0
+ 178.402 [park: 39 s (LR3)] delay 920ms
+ 180.718 [park: 39 s (LR3)] delay 110ms
+ 181.437 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=711 missed=0 errors=0
+ 182.236 [park: 39 s (LR3)] delay 100ms
+ 182.976 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=713 missed=0 errors=0
+ 183.705 [park: 39 s (LR3)] delay 178ms
+ 185.181 [park: 39 s (LR3)] delay 900ms
+ 187.489 [park: 39 s (LR3)] delay 100ms
+ 188.909 [park: 39 s (LR3)] delay 100ms
+ 189.604 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=739 missed=0 errors=0
+ 190.307 [park: 39 s (LR3)] delay 920ms
+ 192.571 [park: 39 s (LR3)] delay 110ms
+ 193.283 CMD track OK az=82 tilt=98 band=100 zero=90,90 parked=0 stowed=0 dark=18 runs=759 missed=0 errors=0
+ 194.011 [park: 39 s (LR3)] delay 100ms
+ 194.713 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=1 stowed=0 dark=20 runs=761 missed=0 errors=0
+ 195.423 [park: 39 s (LR3)] delay 193ms
+ 196.922 [park: 39 s (LR3)] delay 900ms
+ 199.178 [park: 39 s (LR3)] delay 100ms
+ 200.570 [park: 39 s (LR3)] delay 131ms
+ 201.276 CMD track OK az=84 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=787 missed=0 errors=0
+ 201.693 [park: 39 s (LR3)] Scenario completed successfully

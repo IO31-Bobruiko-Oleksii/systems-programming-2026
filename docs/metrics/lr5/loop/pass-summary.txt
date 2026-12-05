@@ -1,0 +1,16 @@
+lr5_pass loop: elf=firmware/build/ref/loop/firmware.elf sha256=3de2a6d9372c date=2026-12-04 12:09:34 selection=all
+s3-worst    OK                          226 s
+s2-nominal  OK                          235 s
+s1-idle     OK                          312 s
+e1-idle     OK                          140 s
+nosd-log    OK                           41 s
+park        OK                          208 s
+stow        OK                           33 s
+stow-busy   OK                           25 s
+stats       OK                           28 s
+burst       OK                           16 s
+flood       OK                           61 s
+sweep-uart  OK                          102 s
+sweep-ms    OK                           98 s
+load        OK                           18 s
+lr5_pass loop: 0 failed, 1544 s in all

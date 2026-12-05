@@ -1,0 +1,30 @@
+Heliostat boot OK
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0PROBE BEGIN core_hz=12000000
+PROBE init run=1 st=0 type=3 us=3865
+PROBE init run=2 st=0 type=3 us=3864
+PROBE init run=3 st=0 type=3 us=3858
+PROBE read run=1 st=0 sig=55AA us=10157
+PROBE read run=2 st=0 sig=55AA us=10157
+PROBE read run=3 st=0 sig=55AA us=10151
+PROBE read run=4 st=0 sig=55AA us=10157
+PROBE read run=5 st=0 sig=55AA us=10151
+PROBE wblock run=1 st=3 us=10000
+PROBE wblock run=2 st=3 us=10000
+PROBE wblock run=3 st=3 us=10000
+PROBE write mode=tight16 run=1 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=0
+PROBE write mode=tight16 run=2 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=0
+PROBE write mode=tight16 run=3 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=0
+PROBE write mode=paced16 run=1 st=3 start_us=9993 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE write mode=paced16 run=2 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE write mode=paced16 run=3 st=3 start_us=9993 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE write mode=paced1 run=1 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE write mode=paced1 run=2 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE write mode=paced1 run=3 st=3 start_us=9999 busy_us=9 polls=0 steps=0 step_max_us=0 pace_us=1000
+PROBE uart8 n=163 min_us=694 avg_us=727 max_us=736
+PROBE DONE

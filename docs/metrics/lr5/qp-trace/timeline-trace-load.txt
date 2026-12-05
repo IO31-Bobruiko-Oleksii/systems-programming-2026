@@ -1,0 +1,42 @@
+docs/captures/lr5/qp-trace/trace-load.vcd: button falling edge number 0 at 230.531 ms of the capture
+code changes in the capture: 171
+
+AO timeline, ms after the edge (-70 .. 70 ms):
+   -70.000 ..  -64.246    5.754 ms  Capture (prio 1)
+   -64.246 ..  -63.417    0.828 ms  Sensor (prio 7)
+   -63.417 ..  -62.987    0.431 ms  Control (prio 6)
+   -62.987 ..  -62.773    0.214 ms  Logger (prio 2)
+   -62.773 ..  -50.940   11.833 ms  Capture (prio 1)
+   -50.940 ..  -46.231    4.709 ms  Idle (prio 0)
+   -46.231 ..  -14.204   32.027 ms  Capture (prio 1)
+   -14.204 ..  -13.376    0.828 ms  Sensor (prio 7)
+   -13.376 ..  -12.960    0.416 ms  Control (prio 6)
+   -12.960 ..  -12.688    0.272 ms  Logger (prio 2)
+   -12.688 ..   -6.023    6.664 ms  Capture (prio 1)
+    -6.023 ..   -1.234    4.790 ms  Idle (prio 0)
+    -1.234 ..    0.096    1.330 ms  Capture (prio 1)
+     0.096 ..    1.081    0.985 ms  Control (prio 6)
+     1.081 ..    4.752    3.671 ms  Uart (prio 4)
+     4.752 ..    4.966    0.214 ms  Logger (prio 2)
+     4.966 ..   26.811   21.845 ms  Capture (prio 1)
+    26.811 ..   27.040    0.230 ms  Control (prio 6)
+    27.040 ..   27.579    0.539 ms  Capture (prio 1)
+    27.579 ..   27.839    0.261 ms  Control (prio 6)
+    27.839 ..   28.142    0.302 ms  Capture (prio 1)
+    28.142 ..   28.750    0.609 ms  Control (prio 6)
+    28.750 ..   35.746    6.995 ms  Capture (prio 1)
+    35.746 ..   36.573    0.827 ms  Sensor (prio 7)
+    36.573 ..   36.895    0.322 ms  Control (prio 6)
+    36.895 ..   44.170    7.275 ms  Capture (prio 1)
+    44.170 ..   48.761    4.591 ms  Idle (prio 0)
+    48.761 ..   70.000   21.239 ms  Capture (prio 1)
+
+share of the window:
+  Sensor     2.484 ms    1.8 %
+  Control    3.253 ms    2.3 %
+  Uart       3.671 ms    2.6 %
+  Logger     0.700 ms    0.5 %
+  Capture  115.803 ms   82.7 %
+  Idle      14.090 ms   10.1 %
+EVENT pulse 0.165 .. 0.237 ms (72.2 us); running at its start: Control
+figure: docs/captures/lr5/qp-trace/trace-load-timeline.png

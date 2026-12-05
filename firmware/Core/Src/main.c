@@ -24,7 +24,9 @@
 #include "plat_uart.h"
 #include "plat_mem.h"
 #include "app.h"
-#ifdef USE_FREERTOS
+#if defined(USE_QP)
+#include "qp_boot.h"
+#elif defined(USE_FREERTOS)
 #include "rtos_app.h"
 #endif
 /* USER CODE END Includes */
@@ -54,7 +56,9 @@ TIM_HandleTypeDef htim3;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+#if !defined(USE_QP)
 static app_t app;
+#endif
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -110,11 +114,15 @@ int main(void)
   /* USER CODE BEGIN 2 */
   static const char banner[] = "Heliostat boot OK\r\n";
   (void)plat_uart_write((const uint8_t *)banner, sizeof banner - 1U);
-  app_init(&app);
-  (void)app_selftest(&app);
-  app_start(&app);
-  #ifdef USE_FREERTOS
-    rtos_start(&app);
+  #if defined(USE_QP)
+    qp_start();
+  #else
+    app_init(&app);
+    (void)app_selftest(&app);
+    app_start(&app);
+    #if defined(USE_FREERTOS)
+      rtos_start(&app);
+    #endif
   #endif
   /* USER CODE END 2 */
 

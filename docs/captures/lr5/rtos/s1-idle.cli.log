@@ -1,0 +1,57 @@
+   0.119 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.201 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   6.168 Starting simulation...
+   8.818 Heliostat boot OK
+   8.819 SELFTEST BEGIN version=1
+   8.821 SELFTEST adc OK raw=1025,2050,3074,4095
+   8.822 SELFTEST spi OK
+   8.919 SELFTEST sd OK type=V2HC sig=55AA
+   8.922 SELFTEST servo1 OK pulse_us=1500
+   8.923 SELFTEST servo2 OK pulse_us=1500
+   8.925 SELFTEST END total=5 passed=5 failed=0
+   8.926 [s1-idle: 250 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+   8.927 [s1-idle: 250 s (LR3)] delay 6025ms
+   9.714 RTOS up tick_hz=1000 core_hz=12000000 heap_free=1432 tasks=5
+  17.712 CMD stats-reset OK
+  17.714 [s1-idle: 250 s (LR3)] Expected text matched: "CMD stats-reset OK"
+  17.715 [s1-idle: 250 s (LR3)] delay 10000ms
+  28.987 [s1-idle: 250 s (LR3)] delay 10000ms
+  40.187 [s1-idle: 250 s (LR3)] delay 10000ms
+  51.341 [s1-idle: 250 s (LR3)] delay 10000ms
+  62.687 [s1-idle: 250 s (LR3)] delay 10000ms
+  73.881 [s1-idle: 250 s (LR3)] delay 10000ms
+  85.122 [s1-idle: 250 s (LR3)] delay 10000ms
+  96.378 [s1-idle: 250 s (LR3)] delay 10000ms
+ 107.589 [s1-idle: 250 s (LR3)] delay 10000ms
+ 118.832 [s1-idle: 250 s (LR3)] delay 10000ms
+ 130.028 [s1-idle: 250 s (LR3)] delay 10000ms
+ 141.247 [s1-idle: 250 s (LR3)] delay 10000ms
+ 152.585 [s1-idle: 250 s (LR3)] delay 10000ms
+ 163.723 [s1-idle: 250 s (LR3)] delay 10000ms
+ 175.021 [s1-idle: 250 s (LR3)] delay 10000ms
+ 186.241 [s1-idle: 250 s (LR3)] delay 10000ms
+ 197.451 [s1-idle: 250 s (LR3)] delay 10000ms
+ 208.755 [s1-idle: 250 s (LR3)] delay 10000ms
+ 220.005 [s1-idle: 250 s (LR3)] delay 10000ms
+ 231.288 [s1-idle: 250 s (LR3)] delay 10000ms
+ 242.462 [s1-idle: 250 s (LR3)] delay 10000ms
+ 253.690 [s1-idle: 250 s (LR3)] delay 10000ms
+ 264.900 [s1-idle: 250 s (LR3)] delay 10000ms
+ 276.163 [s1-idle: 250 s (LR3)] delay 10000ms
+ 287.398 [s1-idle: 250 s (LR3)] delay 10000ms
+ 300.030 STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+ 300.031 STAT name=sense n=5000 min_us=630 avg_us=640 max_us=672
+ 300.033 STAT name=track n=5001 min_us=883 avg_us=897 max_us=930
+ 300.034 STAT name=late n=5001 min_us=83 avg_us=149 max_us=339
+ 300.156 STAT name=period n=5001 min_us=49744 avg_us=50000 max_us=50254
+ 300.157 STAT name=cmd n=1 min_us=2507 avg_us=2507 max_us=2507
+ 300.159 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+ 300.160 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+ 300.161 STAT load window_ms=250031 busy_ms=13222 load_pm=52
+ 300.227 STAT count runs=5002 missed=0 rx_bytes=6 rx_errors=0 passes=0
+ 300.228 STAT rx init=0 dropped=0 ring_max=6 errors=0 isr_n=6 isr_avg=260 isr_max=574
+ 300.229 STAT mem ram=12288 static=9232 heap_used=0 heap_res=512 stack_used=448 stack_res=1024 stack_free=2608
+ 300.231 CMD stats OK
+ 300.232 [s1-idle: 250 s (LR3)] Expected text matched: "CMD stats OK"
+ 300.234 [s1-idle: 250 s (LR3)] delay 5ms
+ 300.898 [s1-idle: 250 s (LR3)] Scenario completed successfully

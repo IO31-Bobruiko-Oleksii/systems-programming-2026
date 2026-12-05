@@ -357,6 +357,27 @@ static void test_reading_reports_card_errors_and_bad_arguments(void)
     CHECK_EQ(logger_read(&sd, 0U, scratch, &r, NULL), PLAT_ERR_ARG);
 }
 
+static void test_flushed_is_the_bookkeeping_of_a_write_done_by_somebody_else(void)
+{
+    world();
+    add_many(3U, 100U);
+    lg.retry_wait = 1U;
+    logger_flushed(&lg);
+    CHECK_EQ(lg.saved, 3);
+    CHECK_EQ(lg.count, 3);
+    CHECK_EQ(lg.blocks, 0);
+    CHECK_EQ(lg.retry_wait, 0);
+    CHECK_EQ(logger_stored(&lg), 3);
+    add_many(13U, 200U);
+    logger_flushed(&lg);
+    CHECK_EQ(lg.blocks, 1);
+    CHECK_EQ(lg.count, 0);
+    CHECK_EQ(lg.saved, 0);
+    CHECK_EQ(lg.buf[0], 0);
+    CHECK_EQ(logger_stored(&lg), 16);
+    logger_flushed(NULL);
+}
+
 int main(void)
 {
     RUN(test_a_record_is_32_bytes_little_endian_with_a_check_word);
@@ -377,5 +398,6 @@ int main(void)
     RUN(test_flush_refuses_missing_arguments);
     RUN(test_a_record_is_read_back_from_the_card_with_its_check_result);
     RUN(test_reading_reports_card_errors_and_bad_arguments);
+    RUN(test_flushed_is_the_bookkeeping_of_a_write_done_by_somebody_else);
     return REPORT();
 }

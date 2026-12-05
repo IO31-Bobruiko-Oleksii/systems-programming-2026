@@ -1,0 +1,17 @@
+name: 'fault-sensor: 40 failed ADC samples (2 s) give EVT sensor fault after the third, EVT sensor ok at the first good sample'
+version: 1
+steps:
+  - wait-serial: 'SELFTEST END'
+  - delay: 100ms
+  - write-serial: "stats reset\n"
+  - wait-serial: 'CMD stats-reset OK'
+  - delay: 100ms
+  - write-serial: "inject sensor 40\n"
+  - wait-serial: 'CMD inject OK target=sensor'
+  - delay: 3000ms
+  - write-serial: "track\n"
+  - wait-serial: 'CMD track OK'
+  - delay: 20ms
+  - write-serial: "stats\n"
+  - wait-serial: 'CMD stats OK'
+  - delay: 5ms

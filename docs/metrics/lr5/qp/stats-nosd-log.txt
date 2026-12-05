@@ -1,0 +1,42 @@
+serial log docs/captures/lr5/qp/nosd-log.serial.log: 2 statistics window(s), 0 EVT stow line(s), 3 FAIL line(s)
+  FAIL: CMD sd-write FAIL step=write status=3
+  FAIL: CMD sd-write FAIL step=write status=3
+  FAIL: CMD sd-write FAIL step=write status=3
+
+metric                             W1         W2   deadline  verdict
+window_ms                       12013         22             
+T2 runs                           241          2             
+T2 skipped (missed)                 0          0          0  ok
+T2 start late, max us             238        224      25000  ok
+T2 start late, avg us             213        224             
+T2 period, avg us               50000      50030             
+T2 period, max us               50051      50030             
+T1 sense, max us                  483        483       5000  ok
+T2 body (track), max us           947        944             
+loop pass, avg us                   -          -             
+loop pass, max us                   -          -             
+T4 commands, n                      3          4             
+T4 command, avg us               6153       5268             
+T4 command, max us              12041       5969     100000  ok
+T5 log block writes, n              0          0             
+T5 log block write, max us          -          -             
+E1 stow, n                          0          0             
+E1 stow, avg us                     -          -             
+E1 stow, max us                     -          -      10000  
+CPU load, per mille                34       1000             
+rx bytes taken                     17         51             
+rx bytes dropped                    0          0          0  ok
+rx errors                           0          0          0  ok
+rx ring max (of 256)               76         58             
+rx interrupt avg, cycles          160          0             
+stack used, bytes                 536        536             
+heap used, bytes                    0          0             
+W1: T2 runs 241, window_ms / 50 = 240
+W2: T2 runs 2, window_ms / 50 = 0
+
+E1 (stow) latency per window, from the EVT lines:
+  W1           none
+  W2           none
+
+button: edges 0, accepted 0, ignored 0
+log: on 1, seq 16, stored 0, blocks 0, dropped 144, errors 11, flushes 0, flush_max_us 0

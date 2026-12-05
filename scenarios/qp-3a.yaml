@@ -1,0 +1,150 @@
+name: 'qp-3a: Sensor, Controller, Bus, Uart and Console as active objects on FreeRTOS (selftest, commands, button, injected faults) [pause 20 ms before each command and each button press]'
+version: 1
+steps:
+  - wait-serial: 'QP up tick_hz=1000'
+  - wait-serial: 'SELFTEST BEGIN version=1'
+  - wait-serial: 'SELFTEST adc OK raw=1025,2050,3074,4095'
+  - wait-serial: 'SELFTEST spi OK'
+  - wait-serial: 'SELFTEST sd OK type=V2HC sig=55AA'
+  - wait-serial: 'SELFTEST servo1 OK pulse_us=1500'
+  - wait-serial: 'SELFTEST servo2 OK pulse_us=1500'
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 300ms
+  - write-serial: "help\n"
+  - wait-serial: 'CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load'
+  - delay: 20ms
+  - write-serial: "adc\n"
+  - wait-serial: 'CMD adc OK raw=1025,2050,3074,4095'
+  - delay: 20ms
+  - write-serial: "servo 1 45\n"
+  - wait-serial: 'CMD servo OK ch=1 angle=45 pulse_us=1250'
+  - delay: 20ms
+  - write-serial: "track\n"
+  - wait-serial: 'CMD track OK az='
+  - delay: 20ms
+  - write-serial: "deadband 50\n"
+  - wait-serial: 'CMD deadband OK value=50'
+  - delay: 20ms
+  - write-serial: "zero 90 90\n"
+  - wait-serial: 'CMD zero OK az=90 tilt=90'
+  - delay: 20ms
+  - write-serial: "selftest\n"
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - wait-serial: 'CMD selftest OK failed=0'
+  - delay: 20ms
+  - write-serial: "sd init\n"
+  - wait-serial: 'CMD sd-init OK type=V2HC'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read OK block=0 sig=55AA'
+  - delay: 20ms
+  - write-serial: "sd write 100\n"
+  - wait-serial: 'CMD sd-write FAIL reason=protected'
+  - delay: 20ms
+  - write-serial: "sd write 16000\n"
+  - wait-serial: 'CMD sd-write OK block=16000 us='
+  - delay: 20ms
+  - write-serial: "foo\n"
+  - wait-serial: 'CMD foo FAIL reason=unknown'
+  - delay: 20ms
+  - write-serial: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"
+  - wait-serial: 'CMD ? FAIL reason=too-long'
+  - delay: 20ms
+  - write-serial: "stow\n"
+  - wait-serial: 'CMD stow OK az=90 tilt=90'
+  - delay: 20ms
+  - write-serial: "resume\n"
+  - wait-serial: 'CMD resume OK'
+  - delay: 20ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - wait-serial: 'EVT stow t_us='
+  - delay: 10ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - delay: 300ms
+  - write-serial: "button\n"
+  - wait-serial: 'CMD button OK edges='
+  - delay: 20ms
+  - write-serial: "resume\n"
+  - wait-serial: 'CMD resume OK'
+  - delay: 20ms
+  - write-serial: "stats\n"
+  - wait-serial: 'STAT name=loop n=0'
+  - wait-serial: 'STAT name=sense n='
+  - wait-serial: 'STAT name=track n='
+  - wait-serial: 'STAT load window_ms='
+  - wait-serial: 'STAT mem ram='
+  - wait-serial: 'CMD stats OK'
+  - delay: 20ms
+  - write-serial: "tasks\n"
+  - wait-serial: 'STAT task name=Sensor prio=7'
+  - wait-serial: 'STAT task name=IDLE prio=0'
+  - wait-serial: 'STAT os tick_hz=1000'
+  - wait-serial: 'CMD tasks OK count=8'
+  - delay: 20ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'QUEUE Sensor max_used='
+  - wait-serial: 'QUEUE Console max_used='
+  - wait-serial: 'DEFER Logger min_free='
+  - wait-serial: 'POOL 3 min_free='
+  - wait-serial: 'LOST lines=0 logs=0'
+  - wait-serial: 'CMD qstat OK count=14'
+  - delay: 20ms
+  - write-serial: "log\n"
+  - wait-serial: 'CMD log OK on=0 seq=0 '
+  - delay: 20ms
+  - write-serial: "inject sensor 3\n"
+  - wait-serial: 'CMD inject OK target=sensor count=3'
+  - wait-serial: 'EVT sensor fault'
+  - wait-serial: 'EVT sensor ok'
+  - delay: 200ms
+  - write-serial: "track\n"
+  - wait-serial: 'CMD track OK az='
+  - delay: 20ms
+  - write-serial: "inject bus 3\n"
+  - wait-serial: 'CMD inject OK target=bus count=3'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - wait-serial: 'EVT bus fault'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read FAIL step=read status=3'
+  - wait-serial: 'EVT bus ok'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read OK block=0 sig=55AA'
+  - delay: 20ms
+  - write-serial: "sd write 20000\n"
+  - wait-serial: 'CMD sd-write FAIL step=write status=3'
+  - delay: 20ms
+  - write-serial: "sd write 20000\n"
+  - wait-serial: 'CMD sd-write FAIL step=write status=3'
+  - delay: 20ms
+  - write-serial: "sd write 20000\n"
+  - wait-serial: 'CMD sd-write FAIL step=write status=3'
+  - wait-serial: 'EVT bus fault'
+  - wait-serial: 'EVT bus ok'
+  - delay: 20ms
+  - write-serial: "sd read 0\n"
+  - wait-serial: 'CMD sd-read OK block=0 sig=55AA'
+  - delay: 20ms
+  - write-serial: "qstat\n"
+  - wait-serial: 'QUEUE Sensor max_used='
+  - wait-serial: 'QUEUE Console max_used='
+  - wait-serial: 'DEFER Logger min_free='
+  - wait-serial: 'POOL 3 min_free='
+  - wait-serial: 'LOST lines=0 logs=0'
+  - wait-serial: 'CMD qstat OK count=14'
+  - delay: 100ms

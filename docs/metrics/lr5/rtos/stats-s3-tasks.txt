@@ -1,0 +1,58 @@
+serial log docs/captures/lr5/rtos/s3-tasks.serial.log: 1 statistics window(s), 30 EVT stow line(s), 1 FAIL line(s)
+  FAIL: CMD qstat FAIL reason=unknown
+
+metric                             W1   deadline  verdict
+window_ms                       47357             
+T2 runs                           948             
+T2 skipped (missed)                 0          0  ok
+T2 start late, max us            2435      25000  ok
+T2 start late, avg us             124             
+T2 period, avg us               50000             
+T2 period, max us               52350             
+T1 sense, max us                 3138       5000  ok
+T2 body (track), max us          3386             
+loop pass, avg us                   -             
+loop pass, max us                   -             
+T4 commands, n                    136             
+T4 command, avg us              12520             
+T4 command, max us              27158     100000  ok
+T5 log block writes, n             28             
+T5 log block write, max us      15710             
+E1 stow, n                         30             
+E1 stow, avg us                   344             
+E1 stow, max us                   951      10000  ok
+CPU load, per mille               101             
+rx bytes taken                   1067             
+rx bytes dropped                    0          0  ok
+rx errors                           0          0  ok
+rx ring max (of 256)              114             
+rx interrupt avg, cycles          216             
+stack used, bytes                 464             
+heap used, bytes                    0             
+W1: T2 runs 948, window_ms / 50 = 947
+
+E1 (stow) latency per window, from the EVT lines:
+  W1           n  30  min    273  avg    343  median    320  p90    348  p99    951  max    951 us  over 10 ms: 0
+
+E1 by kind of press (scenario scenarios/s3-tasks.yaml):
+  random       n   3  min    318  avg    335  median    329  p90    358  p99    358  max    358 us  over 10 ms: 0
+  sd           n  27  min    273  avg    344  median    318  p90    348  p99    951  max    951 us  over 10 ms: 0
+
+  press during an sd write: ms after the line was sent -> latency us
+     3 ms:    951     322     314
+     5 ms:    299     348
+     7 ms:    317     317
+     9 ms:    290     348
+    11 ms:    343     310
+    13 ms:    348     315
+    15 ms:    345     347
+    17 ms:    302     342
+    19 ms:    273     310
+    21 ms:    306     325
+    23 ms:    347     332
+    25 ms:    318     329
+    27 ms:    303     313
+
+button: edges 2923, accepted 30, ignored 2893 (presses sent: 30)
+log: on 1, seq 464, stored 463, blocks 28, dropped 0, errors 0, flushes 29, flush_max_us 15710
+log records read back with `log get`: 3, checksum ok: 3

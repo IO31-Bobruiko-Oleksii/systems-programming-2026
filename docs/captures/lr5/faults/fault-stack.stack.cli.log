@@ -1,0 +1,14 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] delay 500ms
+CMD track OK az=107 tilt=73 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=17 missed=0 errors=0
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] delay 1500ms
+FATAL stack overflow in Console
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] delay 1500ms
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] delay 1500ms
+[fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands] Scenario completed successfully

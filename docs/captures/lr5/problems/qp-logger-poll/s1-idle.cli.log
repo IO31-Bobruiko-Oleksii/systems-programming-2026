@@ -1,0 +1,32 @@
+   0.117 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.167 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   9.955 Starting simulation...
+  13.279 Heliostat boot OK
+  13.281 QP up tick_hz=1000 core_hz=12000000 active=7
+  13.282 SELFTEST BEGIN version=1
+  13.283 SELFTEST adc OK raw=1025,2050,3074,4095
+  13.285 SELFTEST spi OK
+  13.537 SELFTEST sd OK type=V2HC sig=55AA
+  13.540 SELFTEST servo1 OK pulse_us=1500
+  13.541 SELFTEST servo2 OK pulse_us=1500
+  13.543 SELFTEST END total=5 passed=5 failed=0
+  13.544 [s1-idle: 250 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+  13.545 [s1-idle: 250 s (LR3)] delay 6025ms
+  21.918 CMD stats-reset OK
+  21.920 [s1-idle: 250 s (LR3)] Expected text matched: "CMD stats-reset OK"
+  21.921 [s1-idle: 250 s (LR3)] delay 10000ms
+  33.250 [s1-idle: 250 s (LR3)] delay 10000ms
+  44.737 [s1-idle: 250 s (LR3)] delay 10000ms
+  60.537 [s1-idle: 250 s (LR3)] delay 10000ms
+ 104.251 [s1-idle: 250 s (LR3)] delay 10000ms
+ 157.574 [s1-idle: 250 s (LR3)] delay 10000ms
+ 221.203 [s1-idle: 250 s (LR3)] delay 10000ms
+ 260.193 [s1-idle: 250 s (LR3)] delay 10000ms
+ 271.533 [s1-idle: 250 s (LR3)] delay 10000ms
+ 282.723 [s1-idle: 250 s (LR3)] delay 10000ms
+ 294.034 [s1-idle: 250 s (LR3)] delay 10000ms
+ 305.229 [s1-idle: 250 s (LR3)] delay 10000ms
+ 316.537 [s1-idle: 250 s (LR3)] delay 10000ms
+ 327.910 [s1-idle: 250 s (LR3)] delay 10000ms
+ 409.402 [s1-idle: 250 s (LR3)] delay 10000ms
+ 602.875 API Error: Connection timed out after 10 minutes. Upgrade your plan at https://wokwi.com/pricing for a longer timeout.

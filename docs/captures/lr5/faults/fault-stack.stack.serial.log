@@ -1,0 +1,4 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+CMD track OK az=107 tilt=73 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=17 missed=0 errors=0
+FATAL stack overflow in Console

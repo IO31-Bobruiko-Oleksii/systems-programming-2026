@@ -1,0 +1,36 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 300ms
+CMD sd-init OK type=V2HC
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 300ms
+CMD log OK on=1
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 100ms
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 300ms
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 1000ms
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 10ms
+EVT stow t_us=2895400 lat_us=298
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 3000ms
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 5500ms
+CMD log FAIL reason=timeout
+CMD stats-reset OK
+CMD sd-write OK block=16000 us=13398
+CMD sd-write OK block=16000 us=12493
+CMD sd-read OK block=0 sig=55AA first16=00000000000000000000000000000000
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=124 missed=0 errors=0
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=2 min_us=483 avg_us=483 max_us=483
+CMD stats FAIL reason=timeout
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 500ms
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=226 missed=0 errors=0
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 5500ms
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=115 min_us=483 avg_us=483 max_us=483
+CMD stats FAIL reason=timeout
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] delay 500ms
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=346 missed=0 errors=0
+[fault-pool1: pool 1 with one block; commands, log and bus traffic; a multi-line report loses a line when the pool is empty and the console waits for its command timeout (5 s)] Scenario completed successfully

@@ -11,8 +11,8 @@ scn="scenarios/$name.yaml"
 cap="docs/captures/lr3"
 met="docs/metrics"
 if [ -n "${LR_TAG:-}" ]; then
-    cap="docs/captures/lr4/$LR_TAG"
-    met="docs/metrics/lr4/$LR_TAG"
+    cap="docs/captures/${LR_ROOT:-lr4}/$LR_TAG"
+    met="docs/metrics/${LR_ROOT:-lr4}/$LR_TAG"
 fi
 elf_args=()
 if [ -n "${LR_ELF:-}" ]; then

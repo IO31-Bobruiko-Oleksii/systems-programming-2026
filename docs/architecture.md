@@ -7,6 +7,11 @@ in [pinout.md](pinout.md); the logic-analyzer evidence of LR2 is in [captures/an
 tasks and their deadlines are in [tasks.md](tasks.md); how the timing is measured is in
 [instrumentation.md](instrumentation.md); where the loop reaches its limits is in [limitations.md](limitations.md).
 
+This document describes the super-loop firmware of LR3 (the tool versions in section 8 were updated for LR5). The
+FreeRTOS firmware (LR4) is described in [rtos-design.md](rtos-design.md), the QP/C firmware (LR5) in
+[qp-design.md](qp-design.md) and [statecharts/README.md](statecharts/README.md); the three are compared in
+[comparison.md](comparison.md).
+
 ## 1. Component diagram
 
 ```mermaid
@@ -266,8 +271,8 @@ toolchain did not change. The LR3 timing tools are Python scripts in `tools/` th
 
 | Tool | Version | Where it was read |
 |---|---|---|
-| Docker base image | `ubuntu:22.04` | `docker/Dockerfile` |
-| ARM toolchain in the image | `gcc-arm-none-eabi` package 15:10.3-2021.07-4, GCC 10.3.1 20210621 | `.comment` section of `firmware.elf` |
+| Docker base image | `ubuntu:24.04` (was `ubuntu:22.04` up to LR4; changed in LR5 step 3b because the QP/C firmware does not fit 32 KB with GCC 10.3.1) | `docker/Dockerfile` |
+| ARM toolchain in the image | `gcc-arm-none-eabi` package 15:13.2.rel1-2, GCC 13.2.1 20231009 (LR3 and LR4 were built with package 15:10.3-2021.07-4, GCC 10.3.1 20210621; the LR5 comparison rebuilds all three firmwares with GCC 13.2.1) | `arm-none-eabi-gcc --version` in the image, `docs/metrics/lr5/refs/toolchain.txt` |
 | STM32CubeMX | 6.18.1 (database DB.6.0.181) | `firmware/firmware.ioc` |
 | Firmware package | STM32Cube FW_C0 V1.4.1 (CMSIS device 1.4.1) | `firmware/firmware.ioc`, `stm32c0xx.h` |
 | Host compiler for the tests | gcc 11.4.0 (Ubuntu 22.04); the CI job uses the gcc of the `ubuntu-latest` runner | `gcc --version` |

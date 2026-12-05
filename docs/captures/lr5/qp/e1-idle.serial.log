@@ -1,0 +1,81 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0CMD stats-reset OK
+EVT stow t_us=6147822 lat_us=348
+EVT stow t_us=6448881 lat_us=349
+EVT stow t_us=6773978 lat_us=323
+EVT stow t_us=7099914 lat_us=360
+EVT stow t_us=7443088 lat_us=248
+EVT stow t_us=7716993 lat_us=342
+EVT stow t_us=8005005 lat_us=1361
+EVT stow t_us=8343026 lat_us=343
+EVT stow t_us=8683068 lat_us=248
+EVT stow t_us=9015074 lat_us=256
+EVT stow t_us=9329136 lat_us=302
+EVT stow t_us=9663153 lat_us=310
+EVT stow t_us=9994154 lat_us=347
+EVT stow t_us=10348193 lat_us=324
+EVT stow t_us=10707202 lat_us=313
+EVT stow t_us=11030242 lat_us=309
+EVT stow t_us=11387267 lat_us=331
+EVT stow t_us=11746329 lat_us=306
+EVT stow t_us=12082333 lat_us=318
+EVT stow t_us=12399355 lat_us=336
+EVT stow t_us=12690397 lat_us=320
+EVT stow t_us=12951398 lat_us=317
+EVT stow t_us=13290427 lat_us=324
+EVT stow t_us=13561454 lat_us=787
+EVT stow t_us=13836511 lat_us=302
+EVT stow t_us=14133503 lat_us=324
+EVT stow t_us=14406534 lat_us=309
+EVT stow t_us=14724563 lat_us=328
+EVT stow t_us=14986578 lat_us=317
+EVT stow t_us=15334601 lat_us=317
+EVT stow t_us=15657616 lat_us=324
+EVT stow t_us=16004676 lat_us=360
+EVT stow t_us=16305687 lat_us=256
+EVT stow t_us=16592704 lat_us=353
+EVT stow t_us=16903726 lat_us=368
+EVT stow t_us=17196757 lat_us=279
+EVT stow t_us=17501781 lat_us=363
+EVT stow t_us=17807807 lat_us=4375
+EVT stow t_us=18116834 lat_us=45302
+EVT stow t_us=18472857 lat_us=39325
+CMD resume OK
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=250 min_us=483 avg_us=484 max_us=593
+STAT name=track n=249 min_us=904 avg_us=4294 max_us=50956
+STAT name=late n=250 min_us=180 avg_us=204 max_us=306
+STAT name=period n=250 min_us=49875 avg_us=50000 max_us=50125
+STAT name=cmd n=2 min_us=3214 avg_us=16642 max_us=30071
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=40 min_us=248 avg_us=2558 max_us=45302
+STAT load window_ms=12481 busy_ms=636 load_pm=50
+STAT count runs=251 missed=0 rx_bytes=13 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=46 errors=0 isr_n=53 isr_avg=162 isr_max=175
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD stats-reset OK
+CMD time OK hz=12000000 read_cycles=91 backsteps=0
+CMD time OK hz=12000000 read_cycles=91 backsteps=0
+CMD time OK hz=12000000 read_cycles=91 backsteps=0
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=24 min_us=483 avg_us=483 max_us=483
+STAT name=track n=24 min_us=50889 avg_us=50937 max_us=50985
+STAT name=late n=25 min_us=186 avg_us=210 max_us=233
+STAT name=period n=25 min_us=49953 avg_us=50002 max_us=50047
+STAT name=cmd n=4 min_us=3221 avg_us=307739 max_us=409488
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=1231 busy_ms=1231 load_pm=1000
+STAT count runs=26 missed=0 rx_bytes=21 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=28 errors=0 isr_n=0 isr_avg=0 isr_max=0
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD button OK edges=4018 accepted=40 ignored=3978

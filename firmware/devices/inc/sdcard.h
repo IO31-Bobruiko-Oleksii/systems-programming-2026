@@ -27,6 +27,14 @@ plat_status_t sdcard_init(sdcard_t *sd);
 
 plat_status_t sdcard_read_block(const sdcard_t *sd, uint32_t block, uint8_t *buf);
 
+typedef struct {
+    uint16_t polls;
+    uint8_t  done;
+} sdcard_write_t;
+
+plat_status_t sdcard_write_start(const sdcard_t *sd, uint32_t block, const uint8_t *buf,
+                                 sdcard_write_t *w);
+plat_status_t sdcard_write_poll(const sdcard_t *sd, sdcard_write_t *w, unsigned max_polls);
 plat_status_t sdcard_write_block(const sdcard_t *sd, uint32_t block, const uint8_t *buf);
 
 int sdcard_boot_signature_ok(const uint8_t *block);

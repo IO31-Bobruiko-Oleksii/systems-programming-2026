@@ -1,0 +1,222 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0CMD stow OK az=90 tilt=90
+CMD resume OK
+CMD log OK on=1
+CMD stats-reset OK
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=3 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=0 accepted=0 ignored=0
+CMD sd-write OK block=16000 us=13863
+EVT stow t_us=409354 lat_us=306
+CMD sd-write OK block=16000 us=18072
+EVT stow t_us=674410 lat_us=302
+CMD sd-write OK block=16000 us=17145
+EVT stow t_us=941400 lat_us=340
+CMD sd-write OK block=16000 us=17177
+CMD resume OK
+CMD log OK on=1 seq=87 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12625
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=104 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+EVT stow t_us=5422839 lat_us=335
+EVT stow t_us=5691927 lat_us=321
+CMD sd-write OK block=16000 us=15121
+EVT stow t_us=5962816 lat_us=359
+CMD sd-write OK block=16000 us=16222
+EVT stow t_us=6235831 lat_us=363
+CMD sd-write OK block=16000 us=14899
+CMD resume OK
+CMD button OK edges=829 accepted=7 ignored=822
+CMD log OK on=1 seq=91 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=12625
+CMD track OK az=89 tilt=89 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=210 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=216 missed=0 errors=0
+EVT stow t_us=10911380 lat_us=896
+CMD sd-write OK block=16000 us=15533
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=11188304 lat_us=300
+CMD sd-write OK block=16000 us=13719
+EVT stow t_us=11467323 lat_us=291
+CMD resume OK
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=1018 accepted=10 ignored=1008
+CMD log OK on=1 seq=182 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=14282
+CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=314 missed=0 errors=0
+CMD sd-write OK block=16000 us=12499
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=15948661 lat_us=303
+CMD sd-write OK block=16000 us=13771
+EVT stow t_us=16231663 lat_us=328
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=16516692 lat_us=363
+CMD resume OK
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=1371 accepted=13 ignored=1358
+CMD log OK on=1 seq=185 stored=176 blocks=11 dropped=0 errors=0 flushes=11 flush_max_us=14282
+EVT stow t_us=21204112 lat_us=319
+CMD sd-write OK block=16000 us=12493
+EVT stow t_us=21491217 lat_us=290
+EVT stow t_us=21754167 lat_us=301
+CMD sd-write OK block=16000 us=16846
+EVT stow t_us=22019166 lat_us=309
+CMD sd-write OK block=16000 us=17348
+CMD resume OK
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=525 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=1610 accepted=17 ignored=1593
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=527 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=528 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=529 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=530 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=531 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=532 missed=0 errors=0
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=532 missed=0 errors=0
+EVT stow t_us=26686538 lat_us=318
+CMD sd-write OK block=16000 us=17388
+EVT stow t_us=26955558 lat_us=316
+CMD sd-write OK block=16000 us=16308
+EVT stow t_us=27226662 lat_us=248
+CMD sd-write OK block=16000 us=14839
+CMD resume OK
+CMD log OK on=1 seq=280 stored=272 blocks=17 dropped=0 errors=0 flushes=17 flush_max_us=14282
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=629 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD sd-write OK block=16000 us=12493
+EVT stow t_us=31699973 lat_us=363
+CMD sd-write OK block=16000 us=14780
+CMD sd-write OK block=16000 us=12462
+EVT stow t_us=31977172 lat_us=246
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=32252013 lat_us=370
+CMD resume OK
+CMD button OK edges=2196 accepted=23 ignored=2173
+CMD log OK on=1 seq=367 stored=352 blocks=22 dropped=0 errors=0 flushes=22 flush_max_us=14282
+CMD track OK az=10 tilt=10 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=730 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+EVT stow t_us=37126427 lat_us=326
+CMD sd-write OK block=16000 us=12494
+EVT stow t_us=37405439 lat_us=330
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=37686475 lat_us=328
+CMD sd-write OK block=16000 us=13718
+EVT stow t_us=37969483 lat_us=302
+CMD resume OK
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=2621 accepted=27 ignored=2594
+CMD log OK on=1 seq=371 stored=368 blocks=23 dropped=0 errors=0 flushes=23 flush_max_us=14829
+CMD track OK az=91 tilt=91 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=845 missed=0 errors=0
+CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+CMD track OK az=92 tilt=92 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=846 missed=0 errors=0
+CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+CMD track OK az=93 tilt=93 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=847 missed=0 errors=0
+CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+CMD track OK az=94 tilt=94 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=848 missed=0 errors=0
+CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+CMD track OK az=95 tilt=95 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=849 missed=0 errors=0
+CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+CMD track OK az=96 tilt=96 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=850 missed=0 errors=0
+CMD track OK az=97 tilt=97 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=851 missed=0 errors=0
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=42656173 lat_us=253
+CMD sd-write OK block=16000 us=12499
+EVT stow t_us=42941898 lat_us=348
+EVT stow t_us=43205024 lat_us=265
+CMD sd-write OK block=16000 us=17936
+CMD resume OK
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=947 min_us=483 avg_us=483 max_us=549
+STAT name=track n=947 min_us=904 avg_us=942 max_us=12507
+STAT name=late n=947 min_us=178 avg_us=204 max_us=264
+STAT name=period n=947 min_us=49924 avg_us=50000 max_us=50084
+STAT name=cmd n=136 min_us=2810 avg_us=13661 max_us=28332
+STAT name=logflush n=28 min_us=12618 avg_us=12762 max_us=14829
+STAT name=stow n=30 min_us=246 avg_us=335 max_us=896
+STAT load window_ms=47307 busy_ms=3652 load_pm=77
+STAT count runs=948 missed=0 rx_bytes=1067 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=114 errors=0 isr_n=1121 isr_avg=156 isr_max=175
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD log-flush OK stored=464 blocks=29 us=0
+CMD log OK on=1 seq=464 stored=464 blocks=29 dropped=0 errors=0 flushes=29 flush_max_us=14829
+CMD log-get OK n=0 t_ms=201 raw=2048,3686,2048,2048 az=91 tilt=91 flags=3 ok=1
+CMD log-get OK n=90 t_ms=6225 raw=2048,2048,2048,2048 az=90 tilt=90 flags=8 ok=1
+CMD log-get OK n=180 t_ms=15651 raw=2048,410,2048,2048 az=11 tilt=11 flags=3 ok=1
+CMD button OK edges=2733 accepted=30 ignored=2703
+STAT task name=Sensor prio=7 run_us=799657 cpu_pm=16 stack=512 peak=376
+STAT task name=Control prio=6 run_us=561409 cpu_pm=11 stack=544 peak=408
+STAT task name=Bus prio=5 run_us=775145 cpu_pm=16 stack=496 peak=356
+STAT task name=Uart prio=4 run_us=1321561 cpu_pm=27 stack=400 peak=260
+STAT task name=Logger prio=2 run_us=244738 cpu_pm=5 stack=544 peak=416
+STAT task name=Capture prio=1 run_us=0 cpu_pm=0 stack=464 peak=116
+STAT task name=Console prio=3 run_us=163032 cpu_pm=3 stack=864 peak=672
+STAT task name=IDLE prio=0 run_us=43672181 cpu_pm=918 stack=256 peak=72
+STAT os tick_hz=1000 ticks=47537 switches=4404 log_dropped=0
+CMD tasks OK count=8
+QUEUE Sensor max_used=1/8
+QUEUE Control max_used=2/16
+QUEUE Bus max_used=1/8
+QUEUE Uart max_used=2/8
+QUEUE Logger max_used=8/16
+QUEUE Capture max_used=0/8
+QUEUE Console max_used=3/16
+DEFER Bus min_free=5/5
+DEFER Uart min_free=4/5
+DEFER Console min_free=3/3
+DEFER Logger min_free=6/9
+POOL 1 min_free=6/12
+POOL 2 min_free=3/4
+POOL 3 min_free=2/4
+LOST lines=0 logs=0
+CMD qstat OK count=14

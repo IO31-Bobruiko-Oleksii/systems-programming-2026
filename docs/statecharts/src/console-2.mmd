@@ -1,0 +1,9 @@
+stateDiagram-v2
+    direction LR
+    [*] --> AdcCheck
+    AdcCheck --> SpiCheck : PRINT_DONE or CONSOLE_TMO
+    SpiCheck --> SdCheck : BUS_DONE, PRINT spi line
+    SdCheck --> Servo1Check : 2nd BUS_DONE, PRINT sd line
+    Servo1Check --> Servo2Check : PRINT_DONE or CONSOLE_TMO
+    Servo2Check --> Summary : PRINT_DONE or CONSOLE_TMO
+    Summary --> [*] : PRINT_DONE last

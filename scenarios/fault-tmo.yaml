@@ -1,0 +1,16 @@
+name: 'fault-tmo: command timeout 5 ms (shorter than an SD write of 11 ms); late replies arrive in idle or in the wait for the next command'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "sd init\n"
+  - delay: 300ms
+  - write-serial: "sd write 16000\n"
+  - delay: 200ms
+  - write-serial: "track\n"
+  - delay: 200ms
+  - write-serial: "sd write 16000\nsd read 0\n"
+  - delay: 400ms
+  - write-serial: "sd read 0\n"
+  - delay: 400ms
+  - write-serial: "track\n"
+  - delay: 300ms

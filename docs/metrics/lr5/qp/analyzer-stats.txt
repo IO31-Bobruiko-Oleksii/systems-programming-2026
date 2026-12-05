@@ -1,0 +1,32 @@
+capture docs/captures/lr5/qp/stats.vcd: 3191.134 ms
+edges per channel: D0=128  D1=126  D2=0  D3=1  D4=6391  D5=318  D6=5  D7=512
+
+window 89.447 .. 3091.876 ms (3002.4 ms)
+
+LOOP PASS (D0: rising edge to rising edge = one pass; high width = work of one pass outside the UART wait)
+  pass period      n=60    min=   24004.0  avg=   49561.9  max=   50042.8 us
+  pass work P      no data   (passes without a T2 run and up to 300 us)
+  longer passes without a T2 run: 1 (commands, log flushes), 97253 .. 97253 us
+
+TASK T2 (D1)
+  start to start   n=59    min=   49949.1  avg=   49995.0  max=   50042.8 us
+  pulse width      n=60    min=     940.9  avg=     946.0  max=     949.9 us
+  start jitter (largest minus smallest offset from the ideal 50 ms grid): 292.1 us
+T1 SENSE (D7: from the start of the first to the end of the fourth conversion)
+  burst length     n=60    min=     464.9  avg=     464.9  max=     464.9 us   (conversions per run: [4])
+
+CPU TIME
+  T2 pulses add up to 56.76 ms = 18.9 permille of the window
+  loop-busy pin high  94.32 ms = 31.4 permille (all work outside the UART wait, the per-pass cost P included)
+
+COMPARISON with the firmware (STAT lines, cycle counter), all in us unless noted: min / avg / max
+  metric                     firmware (cycle counter)           logic analyzer                     difference
+  loop pass period           0.0 / 0.0 / 0.0                    24004.0 / 49561.9 / 50042.8        avg +49561.9, max +50042.8  the firmware counts passes with tracking on
+  T2 duration                926.0 / 930.0 / 934.0              940.9 / 946.0 / 949.9              avg +16.0, max +15.9  analyzer pulse starts after the time stamp
+  T2 start to start          49953.0 / 50001.0 / 50049.0        49949.1 / 49995.0 / 50042.8        avg -6.0, max -6.2
+  T1 sense                   483.0 / 483.0 / 483.0              464.9 / 464.9 / 464.9              avg -18.1, max -18.1  analyzer: first start to last end only, firmware: whole call
+  passes counted             0                                  61                                 
+  T2 start jitter (us)       47.0                               292.1                              difference +245.1
+  T2 runs                    61                                 60                                 
+  busy time (ms)             92                                 56.8 (T2 only)                     firmware busy = T2 + commands + log flushes
+  load (permille)            30                                 18.9 (T2 only)                     

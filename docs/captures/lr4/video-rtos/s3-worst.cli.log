@@ -1,0 +1,100 @@
+   0.151 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.386 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   5.037 Starting simulation...
+   7.250 Heliostat boot OK
+   7.252 SELFTEST BEGIN version=1
+   7.253 SELFTEST adc OK raw=1025,2050,3074,4095
+   7.255 SELFTEST spi OK
+   7.352 SELFTEST sd OK type=V2HC sig=55AA
+   7.354 SELFTEST servo1 OK pulse_us=1500
+   7.358 SELFTEST servo2 OK pulse_us=1500
+   7.360 SELFTEST END total=5 passed=5 failed=0
+   7.363 [s3-worst: 36 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+   8.528 [s3-worst: 36 s (LR3)] delay 100ms
+   9.345 RTOS up tick_hz=1000 core_hz=12000000 heap_free=1432 tasks=5
+   9.347 CMD stow OK az=90 tilt=90
+   9.348 CMD resume OK
+   9.349 CMD log OK on=1
+   9.876 [s3-worst: 36 s (LR3)] delay 50ms
+  10.167 CMD stats-reset OK
+  10.753 [s3-worst: 36 s (LR3)] delay 100ms
+  11.092 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2 missed=0 errors=0
+  11.094 CMD adc OK raw=2048,3686,2048,2048
+  11.095 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  11.130 CMD button OK edges=0 accepted=0 ignored=0
+  11.359 [s3-worst: 36 s (LR3)] delay 100ms
+  11.757 CMD sd-write OK block=16000 us=15254
+  12.040 [s3-worst: 36 s (LR3)] delay 3ms
+  12.597 [s3-worst: 36 s (LR3)] delay 10ms
+  12.910 EVT stow t_us=396217 lat_us=356
+  13.193 [s3-worst: 36 s (LR3)] delay 250ms
+  13.528 CMD sd-write OK block=16000 us=21031
+  14.036 [s3-worst: 36 s (LR3)] delay 5ms
+  14.584 [s3-worst: 36 s (LR3)] delay 10ms
+  14.932 EVT stow t_us=661177 lat_us=325
+  15.194 [s3-worst: 36 s (LR3)] delay 250ms
+  15.543 CMD sd-write OK block=16000 us=20326
+  16.084 [s3-worst: 36 s (LR3)] delay 7ms
+  16.643 [s3-worst: 36 s (LR3)] delay 10ms
+  16.953 EVT stow t_us=928300 lat_us=295
+  17.602 [s3-worst: 36 s (LR3)] delay 250ms
+  18.275 CMD sd-write OK block=16000 us=20227
+  19.141 [s3-worst: 36 s (LR3)] delay 4000ms
+  19.814 CMD resume OK
+  24.467 [s3-worst: 36 s (LR3)] delay 100ms
+  24.661 CMD log OK on=1 seq=87 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=14149
+  24.662 CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=102 missed=0 errors=0
+  24.664 CMD adc OK raw=2048,2048,2048,2048
+  24.689 CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+  24.734 [s3-worst: 36 s (LR3)] delay 121ms
+  25.236 [s3-worst: 36 s (LR3)] delay 10ms
+  25.543 EVT stow t_us=5409579 lat_us=322
+  25.837 [s3-worst: 36 s (LR3)] delay 250ms
+  26.673 [s3-worst: 36 s (LR3)] delay 9ms
+  27.264 [s3-worst: 36 s (LR3)] delay 10ms
+  27.428 EVT stow t_us=5678593 lat_us=343
+  27.753 [s3-worst: 36 s (LR3)] delay 250ms
+  28.077 CMD sd-write OK block=16000 us=20632
+  28.597 [s3-worst: 36 s (LR3)] delay 11ms
+  29.039 [s3-worst: 36 s (LR3)] delay 10ms
+  29.353 EVT stow t_us=5949612 lat_us=325
+  29.646 [s3-worst: 36 s (LR3)] delay 250ms
+  29.970 CMD sd-write OK block=16000 us=21822
+  30.491 [s3-worst: 36 s (LR3)] delay 13ms
+  31.085 [s3-worst: 36 s (LR3)] delay 10ms
+  31.400 EVT stow t_us=6222759 lat_us=320
+  32.047 CMD sd-write
+  32.049 [s3-worst: 36 s (LR3)] delay 250ms
+  32.718  OK block=16000 us=18410
+  33.581 [s3-worst: 36 s (LR3)] delay 4000ms
+  34.252 CMD resume OK
+  38.930 [s3-worst: 36 s (LR3)] delay 100ms
+  39.111 CMD button OK edges=562 accepted=7 ignored=555
+  39.113 CMD log OK on=1 seq=91 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=14149
+  39.116 CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=208 missed=0 errors=0
+  39.122 CMD adc OK raw=2048,410,2048,2048
+  39.328 [s3-worst: 36 s (LR3)] delay 300ms
+  39.664 CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=210 missed=0 errors=0
+  39.665 CMD track OK az=88 tilt=88 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=210 missed=0 errors=0
+  39.699 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  39.703 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  39.705 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  39.740 CMD track OK az=87 tilt=87 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=211 missed=0 errors=0
+  39.742 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  39.762 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  39.763 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  39.765 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  39.787 CMD track OK az=86 tilt=86 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=212 missed=0 errors=0
+  39.793 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  39.840 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  39.841 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  39.874 CMD track OK az=85 tilt=85 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=213 missed=0 errors=0
+  39.876 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  39.881 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  39.893 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  39.895 CMD track OK az=84 tilt=84 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=214 missed=0 errors=0
+  39.938 CMD track OK az=83 tilt=83 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=215 missed=0 errors=0
+  40.154 [s3-worst: 36 s (LR3)] delay 15ms
+  40.630 [s3-worst: 36 s (LR3)] delay 10ms
+  40.953 EVT stow t_us=10898023 lat_us=331
+  41.039 API Error: Simulation stopped: Error: [CortexM0] read from address 1, which is not 32 bit aligned

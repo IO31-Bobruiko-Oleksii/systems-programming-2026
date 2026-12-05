@@ -1,0 +1,16 @@
+stateDiagram-v2
+    direction LR
+    [*] --> Active
+    state Active {
+        [*] --> SelfTest
+        SelfTest --> Idle : done
+        Idle --> SelfTest : RX_NOTIFY selftest
+        Idle --> WaitReply : RX_NOTIFY owner command
+        WaitReply --> Idle : PRINT_DONE last
+        WaitReply --> Idle : CONSOLE_TMO
+        WaitReply --> WaitReply : RX_NOTIFY defer
+        Idle --> Reporting : RX_NOTIFY report, LOAD_DONE
+        Reporting --> Reporting : PRINT_DONE more lines
+        Reporting --> Idle : PRINT_DONE last line
+        Reporting --> Reporting : RX_NOTIFY defer
+    }

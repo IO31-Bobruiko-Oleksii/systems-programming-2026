@@ -1,0 +1,172 @@
+   0.112 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   2.384 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   5.915 Starting simulation...
+   9.083 Heliostat boot OK
+   9.084 SELFTEST BEGIN version=1
+   9.086 SELFTEST adc OK raw=1025,2050,3074,4095
+   9.087 SELFTEST spi OK
+   9.168 SELFTEST sd OK type=V2HC sig=55AA
+   9.170 SELFTEST servo1 OK pulse_us=1500
+   9.172 SELFTEST servo2 OK pulse_us=1500
+   9.173 SELFTEST END total=5 passed=5 failed=0
+   9.174 [e1-idle: 18 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=5 failed=0"
+   9.175 [e1-idle: 18 s (LR3)] delay 6025ms
+  17.188 [e1-idle: 18 s (LR3)] delay 50ms
+  17.888 CMD stats-reset OK
+  17.893 [e1-idle: 18 s (LR3)] delay 16ms
+  19.241 [e1-idle: 18 s (LR3)] delay 10ms
+  19.920 EVT stow t_us=6135581 lat_us=2530
+  20.576 [e1-idle: 18 s (LR3)] delay 291ms
+  22.191 [e1-idle: 18 s (LR3)] delay 10ms
+  22.867 EVT stow t_us=6436550 lat_us=5587
+  23.525 [e1-idle: 18 s (LR3)] delay 315ms
+  25.148 [e1-idle: 18 s (LR3)] delay 10ms
+  25.821 EVT stow t_us=6761549 lat_us=3591
+  26.485 [e1-idle: 18 s (LR3)] delay 316ms
+  28.109 [e1-idle: 18 s (LR3)] delay 10ms
+  28.818 EVT stow t_us=7087571 lat_us=5569
+  29.475 [e1-idle: 18 s (LR3)] delay 333ms
+  30.907 [e1-idle: 18 s (LR3)] delay 10ms
+  31.575 EVT stow t_us=7430631 lat_us=3509
+  32.232 [e1-idle: 18 s (LR3)] delay 264ms
+  33.813 [e1-idle: 18 s (LR3)] delay 10ms
+  34.479 EVT stow t_us=7704666 lat_us=3470
+  35.154 [e1-idle: 18 s (LR3)] delay 279ms
+  36.741 [e1-idle: 18 s (LR3)] delay 10ms
+  37.410 EVT stow t_us=7993671 lat_us=501
+  38.068 [e1-idle: 18 s (LR3)] delay 327ms
+  39.706 [e1-idle: 18 s (LR3)] delay 10ms
+  40.378 EVT stow t_us=8330675 lat_us=4461
+  41.036 [e1-idle: 18 s (LR3)] delay 330ms
+  42.678 [e1-idle: 18 s (LR3)] delay 10ms
+  43.351 EVT stow t_us=8670726 lat_us=4414
+  44.008 [e1-idle: 18 s (LR3)] delay 322ms
+  45.639 [e1-idle: 18 s (LR3)] delay 10ms
+  46.307 EVT stow t_us=9002761 lat_us=405
+  46.976 [e1-idle: 18 s (LR3)] delay 304ms
+  48.618 [e1-idle: 18 s (LR3)] delay 10ms
+  49.288 EVT stow t_us=9316751 lat_us=2384
+  49.945 [e1-idle: 18 s (LR3)] delay 324ms
+  51.587 [e1-idle: 18 s (LR3)] delay 10ms
+  52.257 EVT stow t_us=9650856 lat_us=2295
+  52.915 [e1-idle: 18 s (LR3)] delay 321ms
+  54.570 [e1-idle: 18 s (LR3)] delay 10ms
+  55.239 EVT stow t_us=9981844 lat_us=5293
+  55.894 [e1-idle: 18 s (LR3)] delay 344ms
+  57.539 [e1-idle: 18 s (LR3)] delay 10ms
+  58.209 EVT stow t_us=10335841 lat_us=3296
+  58.863 [e1-idle: 18 s (LR3)] delay 349ms
+  60.530 [e1-idle: 18 s (LR3)] delay 10ms
+  61.204 EVT stow t_us=10694879 lat_us=2261
+  61.862 [e1-idle: 18 s (LR3)] delay 313ms
+  63.479 [e1-idle: 18 s (LR3)] delay 10ms
+  64.150 EVT stow t_us=11017895 lat_us=2261
+  64.806 [e1-idle: 18 s (LR3)] delay 347ms
+  66.450 [e1-idle: 18 s (LR3)] delay 10ms
+  67.117 EVT stow t_us=11374001 lat_us=4139
+  67.773 [e1-idle: 18 s (LR3)] delay 349ms
+  69.424 [e1-idle: 18 s (LR3)] delay 10ms
+  70.094 EVT stow t_us=11734013 lat_us=2126
+  70.749 [e1-idle: 18 s (LR3)] delay 326ms
+  72.373 [e1-idle: 18 s (LR3)] delay 10ms
+  73.066 EVT stow t_us=12069003 lat_us=1156
+  73.721 [e1-idle: 18 s (LR3)] delay 307ms
+  75.465 [e1-idle: 18 s (LR3)] delay 10ms
+  76.134 EVT stow t_us=12387109 lat_us=5030
+  76.791 [e1-idle: 18 s (LR3)] delay 281ms
+  78.498 [e1-idle: 18 s (LR3)] delay 10ms
+  79.164 EVT stow t_us=12678054 lat_us=1102
+  79.820 [e1-idle: 18 s (LR3)] delay 251ms
+  81.446 [e1-idle: 18 s (LR3)] delay 10ms
+  82.174 EVT stow t_us=12939057 lat_us=2100
+  82.829 [e1-idle: 18 s (LR3)] delay 329ms
+  84.460 [e1-idle: 18 s (LR3)] delay 10ms
+  85.130 EVT stow t_us=13278087 lat_us=4051
+  85.788 [e1-idle: 18 s (LR3)] delay 261ms
+  87.357 [e1-idle: 18 s (LR3)] delay 10ms
+  88.034 EVT stow t_us=13549104 lat_us=1044
+  88.694 [e1-idle: 18 s (LR3)] delay 265ms
+  90.255 [e1-idle: 18 s (LR3)] delay 10ms
+  90.924 EVT stow t_us=13824134 lat_us=1039
+  91.583 [e1-idle: 18 s (LR3)] delay 287ms
+  93.171 [e1-idle: 18 s (LR3)] delay 10ms
+  93.840 EVT stow t_us=14121169 lat_us=1993
+  94.497 [e1-idle: 18 s (LR3)] delay 263ms
+  96.066 [e1-idle: 18 s (LR3)] delay 10ms
+  96.738 EVT stow t_us=14394183 lat_us=2951
+  97.393 [e1-idle: 18 s (LR3)] delay 308ms
+  99.025 [e1-idle: 18 s (LR3)] delay 10ms
+  99.691 EVT stow t_us=14712475 lat_us=1660
+ 100.346 [e1-idle: 18 s (LR3)] delay 252ms
+ 101.913 [e1-idle: 18 s (LR3)] delay 10ms
+ 102.580 EVT stow t_us=14974232 lat_us=1926
+ 103.244 [e1-idle: 18 s (LR3)] delay 338ms
+ 104.886 [e1-idle: 18 s (LR3)] delay 10ms
+ 106.213 EVT stow t_us=15322303 lat_us=5832
+ 106.214 [e1-idle: 18 s (LR3)] delay 313ms
+ 107.843 [e1-idle: 18 s (LR3)] delay 10ms
+ 108.567 EVT stow t_us=15645883 lat_us=4252
+ 109.221 [e1-idle: 18 s (LR3)] delay 337ms
+ 110.859 [e1-idle: 18 s (LR3)] delay 10ms
+ 111.527 EVT stow t_us=15992314 lat_us=4822
+ 112.184 [e1-idle: 18 s (LR3)] delay 291ms
+ 113.793 [e1-idle: 18 s (LR3)] delay 10ms
+ 114.465 EVT stow t_us=16293350 lat_us=2785
+ 115.120 [e1-idle: 18 s (LR3)] delay 277ms
+ 116.719 [e1-idle: 18 s (LR3)] delay 10ms
+ 117.388 EVT stow t_us=16580362 lat_us=2777
+ 118.044 [e1-idle: 18 s (LR3)] delay 301ms
+ 119.640 [e1-idle: 18 s (LR3)] delay 10ms
+ 120.309 EVT stow t_us=16891411 lat_us=1738
+ 120.965 [e1-idle: 18 s (LR3)] delay 283ms
+ 122.563 [e1-idle: 18 s (LR3)] delay 10ms
+ 123.230 EVT stow t_us=17184416 lat_us=1738
+ 123.887 [e1-idle: 18 s (LR3)] delay 295ms
+ 125.499 [e1-idle: 18 s (LR3)] delay 10ms
+ 126.171 EVT stow t_us=17489439 lat_us=721
+ 126.828 [e1-idle: 18 s (LR3)] delay 296ms
+ 128.421 [e1-idle: 18 s (LR3)] delay 10ms
+ 129.098 EVT stow t_us=17795455 lat_us=5681
+ 129.753 [e1-idle: 18 s (LR3)] delay 299ms
+ 131.351 [e1-idle: 18 s (LR3)] delay 10ms
+ 132.025 EVT stow t_us=18104541 lat_us=608
+ 132.682 [e1-idle: 18 s (LR3)] delay 346ms
+ 134.329 [e1-idle: 18 s (LR3)] delay 10ms
+ 134.999 EVT stow t_us=18460519 lat_us=2616
+ 135.657 [e1-idle: 18 s (LR3)] delay 50ms
+ 137.714 CMD resume OK
+ 137.715 STAT name=loop n=2058 min_us=36 avg_us=6051 max_us=10509
+ 137.717 STAT name=sense n=249 min_us=629 avg_us=630 max_us=685
+ 137.718 STAT name=track n=249 min_us=808 avg_us=815 max_us=879
+ 137.719 STAT name=late n=249 min_us=245 avg_us=3408 max_us=10271
+ 137.754 STAT name=period n=249 min_us=42623 avg_us=49988 max_us=58375
+ 137.756 STAT name=cmd n=2 min_us=1611 avg_us=1962 max_us=2313
+ 137.757 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+ 137.758 STAT name=stow n=40 min_us=405 avg_us=2893 max_us=5832
+ 137.760 STAT load window_ms=12453 busy_ms=206 load_pm=16
+ 137.788 STAT count runs=249 missed=0 rx_bytes=13 rx_errors=0 passes=2058
+ 137.790 STAT rx init=0 dropped=0 ring_max=40 errors=0 isr_n=53 isr_avg=113 isr_max=118
+ 137.791 STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=1184 stack_res=1024 stack_free=8504
+ 137.792 CMD stats OK
+ 137.845 CMD stats-reset OK
+ 138.220 CMD time OK hz=12000000 read_cycles=91 backsteps=0
+ 138.632 CMD time OK hz=12000000 read_cycles=91 backsteps=0
+ 139.064 CMD time OK hz=12000000 read_cycles=91 backsteps=0
+ 139.066 STAT name=loop n=21 min_us=36 avg_us=49810 max_us=346669
+ 139.067 STAT name=sense n=3 min_us=629 avg_us=631 max_us=632
+ 139.069 STAT name=track n=3 min_us=845 avg_us=846 max_us=848
+ 139.104 STAT name=late n=3 min_us=318969 avg_us=321296 max_us=323622
+ 139.105 STAT name=period n=3 min_us=347672 avg_us=348594 max_us=350436
+ 139.106 STAT name=cmd n=4 min_us=2303 avg_us=260533 max_us=346612
+ 139.108 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+ 139.109 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+ 139.143 STAT load window_ms=1046 busy_ms=1044 load_pm=998
+ 139.147 STAT count runs=3 missed=18 rx_bytes=21 rx_errors=0 passes=21
+ 139.149 STAT rx init=0 dropped=0 ring_max=28 errors=0 isr_n=0 isr_avg=0 isr_max=0
+ 139.154 STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=1184 stack_res=1024 stack_free=8504
+ 139.156 CMD stats OK
+ 139.158 CMD button OK edges=
+ 139.159 [e1-idle: 18 s (LR3)] Expected text matched: "CMD button OK edges="
+ 139.160 [e1-idle: 18 s (LR3)] delay 5ms
+ 139.814 3610 accepted=40 ignored=3570
+ 139.816 [e1-idle: 18 s (LR3)] Scenario completed successfully

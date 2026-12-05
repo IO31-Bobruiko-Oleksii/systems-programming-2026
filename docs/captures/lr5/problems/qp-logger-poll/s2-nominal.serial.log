@@ -1,0 +1,167 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd OK type=V2HC sig=55AA
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=5 failed=0CMD stow OK az=90 tilt=90
+CMD resume OK
+CMD log OK on=1
+CMD stats-reset OK
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=3 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=0 accepted=0 ignored=0
+CMD log OK on=1 seq=80 stored=64 blocks=4 dropped=0 errors=0 flushes=4 flush_max_us=12690
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=84 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=0 accepted=0 ignored=0
+CMD log OK on=1 seq=81 stored=80 blocks=5 dropped=0 errors=0 flushes=5 flush_max_us=13851
+CMD track OK az=169 tilt=169 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=164 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+EVT stow t_us=12207327 lat_us=322
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=160 stored=144 blocks=9 dropped=1 errors=0 flushes=9 flush_max_us=13851
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=244 missed=0 errors=0
+CMD resume OK
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=160 stored=160 blocks=10 dropped=1 errors=0 flushes=10 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=409 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=240 stored=240 blocks=15 dropped=1 errors=0 flushes=15 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=489 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=320 stored=304 blocks=19 dropped=1 errors=0 flushes=19 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=569 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=320 stored=320 blocks=20 dropped=1 errors=0 flushes=20 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=649 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+CMD log OK on=1 seq=400 stored=384 blocks=24 dropped=1 errors=0 flushes=24 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=809 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=53 accepted=1 ignored=52
+EVT stow t_us=44470049 lat_us=387
+CMD log OK on=1 seq=480 stored=464 blocks=29 dropped=2 errors=0 flushes=29 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=889 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD resume OK
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=480 stored=480 blocks=30 dropped=2 errors=0 flushes=30 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=974 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=559 stored=544 blocks=34 dropped=3 errors=0 flushes=34 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1055 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=559 stored=544 blocks=34 dropped=3 errors=0 flushes=34 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1214 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=639 stored=624 blocks=39 dropped=3 errors=0 flushes=39 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1294 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=719 stored=704 blocks=44 dropped=3 errors=0 flushes=44 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1374 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=117 accepted=2 ignored=115
+CMD log OK on=1 seq=719 stored=704 blocks=44 dropped=3 errors=0 flushes=44 flush_max_us=37581
+CMD track OK az=169 tilt=169 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1455 missed=0 errors=0
+EVT stow t_us=76732725 lat_us=472
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=800 stored=784 blocks=49 dropped=3 errors=0 flushes=49 flush_max_us=37581
+CMD resume OK
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1619 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=880 stored=864 blocks=54 dropped=3 errors=0 flushes=54 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1699 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=880 stored=880 blocks=55 dropped=3 errors=0 flushes=55 flush_max_us=37581
+CMD track OK az=169 tilt=169 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1780 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=960 stored=944 blocks=59 dropped=3 errors=0 flushes=59 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=1860 missed=0 errors=0
+CMD adc OK raw=2048,3686,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=961 stored=960 blocks=60 dropped=3 errors=0 flushes=60 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2019 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=206 accepted=3 ignored=203
+CMD log OK on=1 seq=1040 stored=1040 blocks=65 dropped=3 errors=0 flushes=65 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2099 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+EVT stow t_us=108995397 lat_us=396
+CMD button OK edges=283 accepted=4 ignored=279
+CMD log OK on=1 seq=1120 stored=1104 blocks=69 dropped=4 errors=0 flushes=69 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=1 dark=0 runs=2180 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD resume OK
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=293 accepted=4 ignored=289
+CMD log OK on=1 seq=1121 stored=1120 blocks=70 dropped=4 errors=0 flushes=70 flush_max_us=37581
+CMD track OK az=91 tilt=91 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2265 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=293 accepted=4 ignored=289
+CMD log OK on=1 seq=1199 stored=1184 blocks=74 dropped=5 errors=0 flushes=74 flush_max_us=37581
+CMD track OK az=170 tilt=170 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2424 missed=0 errors=0
+CMD adc OK raw=2048,410,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+CMD button OK edges=293 accepted=4 ignored=289
+CMD log OK on=1 seq=1279 stored=1264 blocks=79 dropped=5 errors=0 flushes=79 flush_max_us=37581
+CMD track OK az=90 tilt=90 band=100 zero=90,90 parked=0 stowed=0 dark=0 runs=2505 missed=0 errors=0
+CMD adc OK raw=2048,2048,2048,2048
+CMD help OK commands=help,selftest,adc,servo,sd,time,track,deadband,zero,stow,resume,button,log,stats,load
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=2583 min_us=483 avg_us=483 max_us=594
+STAT name=track n=2583 min_us=904 avg_us=931 max_us=1442
+STAT name=late n=2583 min_us=177 avg_us=204 max_us=229
+STAT name=period n=2583 min_us=49950 avg_us=50000 max_us=50051
+STAT name=cmd n=133 min_us=2811 avg_us=9905 max_us=24436
+STAT name=logflush n=79 min_us=12570 avg_us=13316 max_us=37581
+STAT name=stow n=4 min_us=322 avg_us=394 max_us=472
+STAT load window_ms=129099 busy_ms=6037 load_pm=46
+STAT count runs=2584 missed=0 rx_bytes=699 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=55 errors=0 isr_n=754 isr_avg=160 isr_max=691
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD log-flush OK stored=1279 blocks=79 us=11880
+CMD log OK on=1 seq=1279 stored=1279 blocks=79 dropped=5 errors=0 flushes=80 flush_max_us=37581
+CMD log-get OK n=0 t_ms=201 raw=2048,3686,2048,2048 az=91 tilt=91 flags=3 ok=1
+CMD log-get OK n=320 t_ms=32501 raw=2048,3686,2048,2048 az=91 tilt=91 flags=3 ok=1
+CMD log-get OK n=640 t_ms=64801 raw=2048,3686,2048,2048 az=92 tilt=92 flags=3 ok=1
+CMD button OK edges=293 accepted=4 ignored=289

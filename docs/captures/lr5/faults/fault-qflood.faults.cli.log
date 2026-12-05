@@ -1,0 +1,11 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-qflood: 20 static events into the 16-deep Logger queue with QACTIVE_POST (expect FATAL qf_port 130)] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-qflood: 20 static events into the 16-deep Logger queue with QACTIVE_POST (expect FATAL qf_port 130)] delay 300ms
+FATAL QP error module=qf_port id=130
+FATAL QP error module=qf_port id=630
+[fault-qflood: 20 static events into the 16-deep Logger queue with QACTIVE_POST (expect FATAL qf_port 130)] Scenario completed successfully

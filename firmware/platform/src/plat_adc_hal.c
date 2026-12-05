@@ -70,8 +70,12 @@ plat_status_t plat_adc_read(uint8_t channel, uint16_t *raw)
 {
     plat_status_t status;
 
+#ifndef QPF_TRACEPINS
     HAL_GPIO_WritePin(ADC_MARKER_PORT, ADC_MARKER_PIN, GPIO_PIN_SET);
+#endif
     status = convert(channel, raw);
+#ifndef QPF_TRACEPINS
     HAL_GPIO_WritePin(ADC_MARKER_PORT, ADC_MARKER_PIN, GPIO_PIN_RESET);
+#endif
     return status;
 }

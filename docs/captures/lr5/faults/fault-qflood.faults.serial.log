@@ -1,0 +1,4 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+FATAL QP error module=qf_port id=130
+FATAL QP error module=qf_port id=630

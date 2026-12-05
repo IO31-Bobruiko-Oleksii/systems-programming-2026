@@ -1,0 +1,17 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Idle
+        state Loading {
+            [*] --> Burning
+            Burning --> Burning : LOAD_SLICE [quota left] / burn 0.5 ms, LOAD_SLICE
+            Burning --> Resting : LOAD_SLICE [pass done, run not over]
+            Resting --> Burning : LOAD_PASS
+        }
+        Idle --> Loading : LOAD_REQ load / meter_reset, SENSOR_RESYNC, answer CMD load OK
+        Loading --> Loading : LOAD_REQ load / restart the run
+        Loading --> Idle : LOAD_SLICE [run over] / LOAD_DONE to Console
+        Idle --> Timing : LOAD_REQ time / pairs = 0
+        Timing --> Timing : LOAD_SLICE [pairs left] / 100 read pairs, LOAD_SLICE
+        Timing --> Idle : LOAD_SLICE [pairs done] / PRINT CMD time OK
+    }

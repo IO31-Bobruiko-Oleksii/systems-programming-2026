@@ -1,0 +1,57 @@
+   0.111 Wokwi CLI v0.27.1 (ffde06bde1ae)
+   1.213 Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+   6.766 Starting simulation...
+   9.309 Heliostat boot OK
+   9.312 SELFTEST BEGIN version=1
+   9.315 SELFTEST adc OK raw=1025,2050,3074,4095
+   9.316 SELFTEST spi OK
+   9.317 SELFTEST sd FAIL step=init status=3
+   9.319 SELFTEST servo1 OK pulse_us=1500
+   9.320 SELFTEST servo2 OK pulse_us=1500
+   9.321 SELFTEST END total=5 passed=4 failed=1
+   9.323 [nosd-log: 18 s (LR3)] Expected text matched: "SELFTEST END total=5 passed=4 failed=1"
+   9.324 [nosd-log: 18 s (LR3)] delay 6025ms
+  19.650 [nosd-log: 18 s (LR3)] delay 100ms
+  20.345 CMD stow OK az=90 tilt=90
+  20.347 CMD resume OK
+  21.739 [nosd-log: 18 s (LR3)] delay 4000ms
+  22.437 CMD stats-reset OK
+  22.438 CMD log OK on=1
+  27.536 [nosd-log: 18 s (LR3)] delay 4000ms
+  33.055 [nosd-log: 18 s (LR3)] delay 4000ms
+  39.286 CMD log OK on=1 seq=16 stored=0 blocks=0 dropped=144 errors=12 flushes=0 flush_max_us=0
+  39.287 STAT name=loop n=2008 min_us=36 avg_us=5982 max_us=10243
+  39.288 STAT name=sense n=240 min_us=629 avg_us=629 max_us=629
+  39.290 STAT name=track n=240 min_us=832 avg_us=850 max_us=942
+  39.335 STAT name=late n=240 min_us=197 avg_us=2200 max_us=4203
+  39.336 STAT name=period n=240 min_us=45995 avg_us=49992 max_us=54005
+  39.338 STAT name=cmd n=3 min_us=1789 avg_us=4768 max_us=10137
+  39.339 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+  39.340 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+  39.423 STAT load window_ms=12011 busy_ms=256 load_pm=21
+  39.425 STAT count runs=240 missed=0 rx_bytes=17 rx_errors=0 passes=2008
+  39.426 STAT rx init=0 dropped=0 ring_max=76 errors=0 isr_n=82 isr_avg=113 isr_max=117
+  39.492 STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=1116 stack_res=1024 stack_free=8572
+  39.494 CMD stats OK
+  39.495 CMD stats-reset OK
+  39.496 CMD sd-write FAIL step=init status=3
+  39.498 CMD sd-write FAIL step=init status=3
+  39.499 CMD sd-write FAIL step=init status=3
+  39.533 STAT name=loop n=51 min_us=36 avg_us=529 max_us=7409
+  39.535 STAT name=sense n=1 min_us=629 avg_us=629 max_us=629
+  39.536 STAT name=track n=1 min_us=847 avg_us=847 max_us=847
+  39.538 STAT name=late n=1 min_us=7256 avg_us=7256 max_us=7256
+  39.539 STAT name=period n=1 min_us=27428 avg_us=27428 max_us=27428
+  39.571 STAT name=cmd n=4 min_us=2306 avg_us=6090 max_us=7352
+  39.572 STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+  39.573 STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+  39.575 STAT load window_ms=27 busy_ms=25 load_pm=933
+  39.576 STAT count runs=1 missed=0 rx_bytes=51 rx_errors=0 passes=51
+  39.615 STAT rx init=0 dropped=0 ring_max=58 errors=0 isr_n=0 isr_avg=0 isr_max=0
+  39.616 STAT mem ram=12288 static=2600 heap_used=0 heap_res=512 stack_used=1120 stack_res=1024 stack_free=8568
+  39.617 CMD stats OK
+  39.619 CMD button OK edges=
+  39.620 [nosd-log: 18 s (LR3)] Expected text matched: "CMD button OK edges="
+  39.621 [nosd-log: 18 s (LR3)] delay 5ms
+  40.290 0 accepted=0 ignored=0
+  40.291 [nosd-log: 18 s (LR3)] Scenario completed successfully

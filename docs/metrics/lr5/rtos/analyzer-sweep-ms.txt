@@ -1,0 +1,38 @@
+capture docs/captures/lr5/rtos/sweep-ms.vcd: 9349.950 ms, load windows on D4: 7, in the serial log: 7
+bytes sent per window: counted by the receive interrupt (isr_n); bytes lost: counted by the ring (dropped); byte time 86.7 us
+
+UART AND LOAD (P = work of one loop pass outside the UART wait, pin PB6; margin = byte time - largest P)
+    X us   P avg   P max  margin  fw pm  pin pm    rx  lost  err  ok  bad  T2 in burst
+    1000   756.8  1121.4 -1034.8    271   255.0     -     -    -   -    -            -
+    2000  1328.8  2120.3 -2033.7    362   361.9     -     -    -   -    -            -
+    4000  2405.0  4213.4 -4126.7    513   503.5     -     -    -   -    -            -
+    6000  3553.2  6120.4 -6033.7    607   591.7     -     -    -   -    -            -
+   10000  5855.1 10118.4 -10031.8    712   706.5     -     -    -   -    -            -
+   20000  9950.4 20117.3 -20030.7    828   822.8     -     -    -   -    -            -
+   30000 10695.1 30115.8 -30029.1    880   876.6     -     -    -   -    -            -
+
+RECEIVE BUFFER (STAT rx; arrived = bytes the interrupt took, read = bytes the console took from the ring,
+left = still in the ring at the end of the window; isr times in CPU cycles of the 12 MHz clock)
+    X us  arrived   read  dropped  left  ring max  errors  isr avg  isr max
+    1000        0      0        0     0         0       0        0        0
+    2000        0      0        0     0         0       0        0        0
+    4000        0      0        0     0         0       0        0        0
+    6000        0      0        0     0         0       0        0        0
+   10000        0      0        0     0         0       0        0        0
+   20000        0      0        0     0         0       0        0        0
+   30000        0      0        0     0         0       0        0        0
+
+DEADLINES (T2: late + duration within 25 ms; E1: firmware reaction within 10 ms)
+    X us  period avg  period max  T2 runs  late max  missed      T2  presses  lat fw max  lat pin max      E1
+    1000        4033       10007       24       354       0      ok        3         334          351      ok
+    2000        4606        8008       24       354       0      ok        3         359          372      ok
+    4000        6296       10015       24       339       0      ok        3        3065         3077      ok
+    6000        7181       17006       24      3739       0      ok        3         344          361      ok
+   10000        9727       19006       24        90       0      ok        3         391          404      ok
+   20000       16110       29998       25      3678       0      ok        3        1208         1221      ok
+   30000       21443       36997       25      4615       0      ok        3       21965        21976  MISSED
+
+BREAKING POINTS (control and named windows left out, rows in order of growing X)
+  console bytes lost: no console traffic in this sweep
+  E1 reaction above 10 ms: first at X = 30000 us (period max 36997 us), last good X = 20000 us (period max 29998 us)
+  T2 deadline missed: not reached in this sweep

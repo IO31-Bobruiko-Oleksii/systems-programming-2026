@@ -3,7 +3,7 @@
 The FreeRTOS firmware implements the same product as the LR3 super loop: same functional
 requirements (FR-01 to FR-08), same command interface, same `STAT`/`EVT`/`CMD` line formats, same
 measurement code. This document explains how the work is divided into tasks and why. The
-measurements that justify the choices are in [comparison.md](comparison.md); the requirements and
+measurements that justify the choices are in [comparison.md](comparison-lab4.md); the requirements and
 deadlines are in [tasks.md](tasks.md); the limits of the loop that this design answers are in
 [limitations.md](limitations.md).
 
@@ -89,7 +89,7 @@ lowest.
 (10 ms), but T1 is a part of the `track` job and the job as a whole has a 25 ms deadline. In the
 current code `event` also prints the `EVT stow` line itself: with the polled UART at 86.7 us per
 byte that print takes about 3.3 ms at priority 5, during which `track` cannot run (analyzer record,
-[comparison.md](comparison.md) section 4). The cost shows as T1 up to 3.1 ms in S3 and, in
+[comparison.md](comparison-lab4.md) section 4). The cost shows as T1 up to 3.1 ms in S3 and, in
 three other runs (e1-idle on ELF 76905721e8a1, two S3 runs at 100 Hz), 5.2, 5.3 and 5.5 ms against
 the 5 ms deadline. The fix is to hand the print to `cmd` or
 `logger` through the queue; it was not made because it changes the measured firmware.

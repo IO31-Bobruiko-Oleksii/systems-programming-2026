@@ -1,6 +1,8 @@
-# Геліостат — прошивка, стенд і тести (ЛР1–ЛР3)
+# Геліостат — прошивка, стенд і тести (ЛР1–ЛР5)
 
 Прошивка для STM32 NUCLEO-C031C6 (STM32C031C6) системи стеження за Сонцем: чотири датчики освітленості (у симуляції — потенціометри), два сервоприводи, носій для журналу (у симуляції — мікро-SD), кнопка негайного паркування і консоль на USART2. З ЛР3 уся логіка працює в одній прошивці без операційної системи, у вигляді суперциклу: стеження кожні 50 мс із мертвою зоною, нічне паркування, кнопка `stow`, консоль калібрування й журнал подій на SD. Для цієї прошивки виміряно швидкодію і пам'ять та складено реєстр обмежень суперциклу. Стенд працює у симуляторі Wokwi; проєкт зібрано в Docker, логіку покрито хостовими тестами, а шини перевірено записами логічного аналізатора.
+
+У ЛР4 той самий продукт перенесено на FreeRTOS (`firmware/rtos`, тег `lab4`), у ЛР5 — на активні об'єкти QP/C поверх FreeRTOS (`firmware/qp`, тег `lab5`). Три прошивки збираються з одного репозиторію, мають однаковий командний інтерфейс і виміряні одними сценаріями; результат — у [docs/comparison.md](docs/comparison.md) і [docs/lab5-report.md](docs/lab5-report.md).
 
 ## Структура
 
@@ -11,11 +13,14 @@ firmware/            прошивка
   platform/inc,src   платформний інтерфейс (plat_*.h) і його реалізація над HAL (plat_*_hal.c); кільце приймача plat_ring.c
   devices/           servo, pots, sdcard; tracker (алгоритм стеження), logger (журнал на SD), perf (статистика часу)
   app/               суперцикл, задачі, самоперевірка, консоль
+  rtos/              ЛР4: FreeRTOS (inc/FreeRTOSConfig.h, src/rtos_app.c, kernel/tasks_lr4.c), збірка build_rtos.mk
+  qp/                ЛР5: QP/C: активні об'єкти (src/*.c), події (inc/events.h, signals.h), bsp.c, збірка build_qp.mk
+  Middlewares/       FreeRTOS-Kernel V11.1.0 і qpc (QP/C v8.1.6), git submodules
   build.mk           підключає шари до Makefile, згенерованого CubeMX
   firmware.ioc       проєкт CubeMX
 tests/               хостові тести, підробки (fakes/), вектори з записів (vectors/), soak.sh — довгий прогін на хості
 scripts/             перевірка залежностей, запис і декодування VCD, перевірка формату самоперевірки, аналіз пам'яті
-tools/               скрипти ЛР3: запуск сценаріїв, звіти вимірювань, перебудова звітів
+tools/               скрипти ЛР3–ЛР5: запуск сценаріїв, звіти вимірювань, перебудова звітів, проходи lr5_pass.sh, варіанти відмов lr5_variants.sh і lr5_fault*.sh
 scenarios/           сценарії Wokwi: ЛР2 (boot, console, adc, servo, sdread, nosd) і ЛР3 (s1-idle, s2-nominal, s3-worst, park, calibrate та інші)
 docs/                документація (див. нижче), звіти, docs/metrics (звіти вимірювань), docs/captures (записи аналізатора і логи)
 docker/Dockerfile    образ зі збірним інструментарієм
@@ -35,13 +40,15 @@ wokwi.toml           конфігурація запуску Wokwi
 
 | Команда | Дія |
 |---|---|
-| `make build` | збірка прошивки в контейнері (`-Wall -Wextra -Werror` для власного коду) |
+| `make build` | збірка прошивки суперциклу в контейнері (`-Wall -Wextra -Werror` для власного коду) |
+| `make build-rtos` | збірка прошивки ЛР4 (FreeRTOS), `firmware/build/rtos/firmware.elf` |
+| `make build-qp` | збірка прошивки ЛР5 (QP/C на FreeRTOS), `firmware/build/qp/firmware.elf`; змінні `QP_LTO` (за замовчуванням 1: без LTO прошивка не вміщується в 32 КБ), `QP_BUILD`, `QP_DEFS` (варіанти відмов, лише для експериментів 9.2 і 9.3) |
 | `make flash` | симуляція у Wokwi; успіх — рядок `SELFTEST END total=5 passed=5 failed=0` протягом 15 с |
 | `make monitor` | симуляція без обмеження за часом, вивід консолі |
-| `make test` | хостові тести (9 програм, 266 тестів, 2390 перевірок) |
-| `make check-deps` | перевірка правил залежностей між шарами (34 файли) |
+| `make test` | хостові тести, 13 запусків: 10 програм драйверів і застосунку (ЛР3–ЛР4), `test_perf` ще раз із `-DPERF_NO_INT64` (32-бітна арифметика збірки QP), `test_tinylibc` (рядкові функції збірки QP, 5529 перевірок) і `test_qp_ao` (49 сценаріїв активних об'єктів на POSIX-порту QP з підробками замість драйверів); у кінці `ALL TESTS PASSED` |
+| `make check-deps` | перевірка правил залежностей між шарами (39 файлів: платформа, драйвери, застосунок, `firmware/rtos`; файли `firmware/qp/src` перевіряє пошук із розділу 12 `docs/qp-design.md`) |
 | `make check` | `check-deps` і `test` |
-| `make coverage` | покриття рядків драйверів і застосунку (gcov), поріг 90 %; зараз 99,21 % (1130 із 1139 рядків, виміряно gcc 13.2) |
+| `make coverage` | покриття рядків драйверів і застосунку (gcov), поріг 90 %; зараз 99,33 % (1343 із 1352 рядків, виміряно gcc 13.3; активні об'єкти в цей показник не входять) |
 | `make capture NAME=boot` | запис логічного аналізатора за сценарієм `scenarios/boot.yaml` у `docs/captures/boot.vcd`; тайм-аут 5 с симуляції. `NAME=all` запускає кожен файл `scenarios/*.yaml` з цим тайм-аутом і перезаписує `docs/captures/<ім'я>.*`: це були шість сценаріїв ЛР2, а тепер і довгі сценарії ЛР3, яким 5 с не вистачає, тож для ЛР3 користуйтеся командами нижче |
 | `make clean` | видалення `firmware/build` |
 
@@ -58,6 +65,17 @@ wokwi.toml           конфігурація запуску Wokwi
 | `scripts/lr3_memory.sh` | збірка в Docker з `-fstack-usage` і аналіз пам'яті в `docs/metrics/memory.txt` |
 
 Функціональні сценарії без вимірювань (`track`, `calibrate`, `log`, `stow`, `adc`, `servo`, `console`, `boot`) виконуються напряму, наприклад: `wokwi-cli --timeout 20000 --scenario scenarios/calibrate.yaml --diagram-file scenarios/lr3.diagram.json --serial-log-file docs/captures/lr3/calibrate.serial.log` (перелік і призначення — у розділі «Functional scenarios» файла `docs/tasks.md`).
+
+## Прошивки ЛР4 і ЛР5
+
+| Команда | Дія |
+|---|---|
+| `bash tools/lr5_refs.sh` | відновлює еталонні збірки super loop і FreeRTOS з їхніх комітів у `firmware/build/ref/loop` і `firmware/build/ref/rtos` тим самим компілятором, що й прошивка ЛР5 (GCC 13.2.1, образ `ubuntu:24.04`) |
+| `bash tools/lr5_pass.sh <тег> <elf> [сценарій ...]` | прохід вимірювань (S1–S3, E1, `stow`, `stow-busy`, `flood`, `burst`, `sweep-*`, `load`, `nosd-log`, `park`) для одного ELF; логи в `docs/captures/lr5/<тег>`, звіти в `docs/metrics/lr5/<тег>` (`pass-summary.txt` — результат і хеш ELF) |
+| `bash tools/lr5_variants.sh` | збирає образи для сценаріїв 9.2 і 9.3 (м'ютекс замість Bus, блокувальний виклик, довгий RTC-крок, переповнення черги тощо; `tools/lr5_variants.tbl`), розміри в `docs/metrics/lr5/faults/sizes.txt` |
+| `bash tools/lr5_fault_set.sh must\|extra` | запускає ці сценарії у Wokwi; логи в `docs/captures/lr5/faults` |
+
+Проєктний документ ЛР5 — [docs/qp-design.md](docs/qp-design.md), діаграми станів, взаємодії і послідовності — [docs/statecharts/](docs/statecharts/README.md).
 
 ## Підключення
 
@@ -85,7 +103,7 @@ wokwi.toml           конфігурація запуску Wokwi
 
 ## Тести і покриття
 
-Хостові тести (`tests/`) збираються звичайним `cc` без плати й без симулятора: 266 тестів, 2390 перевірок. Драйвер SD додатково перевірено на байтах, записаних логічним аналізатором (`tests/vectors/`, `test_sd_replay`). Покриття — 99,21 % рядків (1130 із 1139) і 97,99 % гілок при порозі 90 % для рядків (gcc 13.2); код адаптерів над HAL і `Core/` у покриття не входить. Деталі — у розділі 8 звіту ЛР2 і в розділі 3 `docs/architecture.md`.
+Хостові тести (`tests/`) збираються звичайним `cc` без плати й без симулятора: 13 запусків (див. `make test`), 49 сценаріїв активних об'єктів у `test_qp_ao`. Драйвер SD додатково перевірено на байтах, записаних логічним аналізатором (`tests/vectors/`, `test_sd_replay`). Покриття — 99,33 % рядків (1343 із 1352) і 97,74 % гілок при порозі 90 % для рядків (gcc 13.3); код адаптерів над HAL, `Core/` і активних об'єктів (`firmware/qp/src`) у покриття не входить: їх перевіряє `test_qp_ao`. Деталі — у розділі 8 звіту ЛР2 і в розділі 3 `docs/architecture.md`.
 
 ## Вимірювання (ЛР3)
 
@@ -113,6 +131,12 @@ GitHub Actions виконує на кожен `push` і `pull_request` два з
 | [docs/report.md](docs/report.md) | звіт ЛР1 |
 | [docs/report_lr2.md](docs/report_lr2.md) | звіт ЛР2 |
 | [docs/lab3-report.md](docs/lab3-report.md) | звіт ЛР3 |
+| [docs/rtos-design.md](docs/rtos-design.md) | проєкт прошивки на FreeRTOS (ЛР4) |
+| [docs/lab4-report.md](docs/lab4-report.md) | звіт ЛР4 |
+| [docs/qp-design.md](docs/qp-design.md) | проєкт прошивки на QP/C: активні об'єкти, пріоритети, події, власники ресурсів, пам'ять |
+| [docs/statecharts/](docs/statecharts/README.md) | діаграми станів кожного AO, взаємодії і послідовності S3 (Mermaid і PNG) |
+| [docs/comparison.md](docs/comparison.md) | порівняння трьох підходів: super loop, FreeRTOS, QP/C (ЛР5); попереднє порівняння двох — [docs/comparison-lab4.md](docs/comparison-lab4.md) |
+| [docs/lab5-report.md](docs/lab5-report.md) | звіт ЛР5 |
 
 ## Відомі обмеження
 
@@ -120,3 +144,7 @@ GitHub Actions виконує на кожен `push` і `pull_request` два з
 - Симулятор не моделює перемички плати, кварц `PC14`/`PC15`, струми, ємність вибірки АЦП і якість фронтів. Що саме треба перевірити на обладнанні — у розділах 3.6 і 6.8 звіту ЛР2 і в розділі 6.3 `docs/pinout.md`.
 - Межі суперциклу (реакція на кнопку під час запису на SD, джитер задачі стеження, довгі команди, втрата байтів, відмова пристрою, пам'ять) виміряно і описано в [docs/limitations.md](docs/limitations.md); журнал на SD не циркулярний.
 - Часові числа ЛР3 — з симулятора; які з них достовірні і як їх перевірити на залізі, сказано в `docs/limitations.md` (розділ «What the simulator could not verify») і у звіті ЛР3.
+
+## Ліцензії
+
+QP/C (`firmware/Middlewares/qpc`, версія 8.1.6, Quantum Leaps) поширюється за подвійною ліцензією: GNU GPL версії 3 або комерційна ліцензія. Для цієї навчальної роботи використано GPLv3, а вихідний код прошивки ЛР5 відкритий. Продукт із закритим кодом потребував би комерційної ліцензії QP (https://www.state-machine.com/licensing). FreeRTOS-Kernel V11.1.0 — ліцензія MIT; HAL і CMSIS від ST — їхні власні ліцензії, файли `LICENSE.txt` лежать у `firmware/Drivers`. Прошивки ЛР3 і ЛР4 не містять коду QP/C.

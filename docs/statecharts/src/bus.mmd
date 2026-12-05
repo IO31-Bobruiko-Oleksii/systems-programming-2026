@@ -1,0 +1,19 @@
+stateDiagram-v2
+    [*] --> Active
+    state Active {
+        [*] --> Uninit
+        Uninit --> Ready : BUS_REQ [init step ok] / BUS_DONE ok, publish BUS_OK if it was down
+        Uninit --> Uninit : BUS_REQ [step failed, fails below 2] / BUS_DONE error, fails++
+        Uninit --> Fault : BUS_REQ [step failed, fails = 2] / BUS_DONE error, fails = 3
+        Ready --> Ready : BUS_REQ init, read, spi-status [step ok] / BUS_DONE
+        Ready --> Ready : BUS_REQ [step failed, fails below 2] / BUS_DONE error, fails++
+        Ready --> Fault : BUS_REQ [step failed, fails = 2] / BUS_DONE error, fails = 3
+        Ready --> Writing : BUS_REQ write [start step ok] / send block, BUS_POLL
+        Writing --> Writing : BUS_POLL [card busy] / poll 16 bytes, BUS_POLL
+        Writing --> Ready : BUS_POLL [card released] / BUS_DONE ok, fails = 0
+        Writing --> Ready : BUS_POLL [timeout or bad token] / BUS_DONE error, fails++
+        Writing --> Writing : BUS_REQ / defer
+        Fault --> Ready : BUS_RETRY [init step ok] / publish BUS_OK
+        Fault --> Fault : BUS_RETRY [init step failed] / arm BUS_RETRY
+        Fault --> Fault : BUS_REQ / BUS_DONE error at once
+    }

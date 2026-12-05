@@ -1,0 +1,45 @@
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+SELFTEST BEGIN version=1
+SELFTEST adc OK raw=1025,2050,3074,4095
+SELFTEST spi OK
+SELFTEST sd FAIL step=init status=3
+SELFTEST servo1 OK pulse_us=1500
+SELFTEST servo2 OK pulse_us=1500
+SELFTEST END total=5 passed=4 failed=1CMD stow OK az=90 tilt=90
+CMD resume OK
+CMD stats-reset OK
+CMD log OK on=1
+EVT bus fault
+CMD log OK on=1 seq=16 stored=0 blocks=0 dropped=144 errors=11 flushes=0 flush_max_us=0
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=240 min_us=483 avg_us=483 max_us=483
+STAT name=track n=240 min_us=928 avg_us=940 max_us=947
+STAT name=late n=240 min_us=181 avg_us=212 max_us=238
+STAT name=period n=241 min_us=49948 avg_us=50000 max_us=50047
+STAT name=cmd n=3 min_us=3102 avg_us=6153 max_us=12043
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=12013 busy_ms=414 load_pm=34
+STAT count runs=241 missed=0 rx_bytes=17 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=76 errors=0 isr_n=80 isr_avg=160 isr_max=171
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD stats-reset OK
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+CMD sd-write FAIL step=write status=3
+STAT name=loop n=0 min_us=0 avg_us=0 max_us=0
+STAT name=sense n=1 min_us=483 avg_us=483 max_us=483
+STAT name=track n=1 min_us=944 avg_us=944 max_us=944
+STAT name=late n=1 min_us=223 avg_us=223 max_us=223
+STAT name=period n=1 min_us=50027 avg_us=50027 max_us=50027
+STAT name=cmd n=4 min_us=3279 avg_us=5270 max_us=5969
+STAT name=logflush n=0 min_us=0 avg_us=0 max_us=0
+STAT name=stow n=0 min_us=0 avg_us=0 max_us=0
+STAT load window_ms=22 busy_ms=22 load_pm=1000
+STAT count runs=2 missed=0 rx_bytes=51 rx_errors=0 passes=0
+STAT rx init=0 dropped=0 ring_max=58 errors=0 isr_n=0 isr_avg=0 isr_max=0
+STAT mem ram=12288 static=10128 heap_used=0 heap_res=512 stack_used=536 stack_res=1024 stack_free=1624
+CMD stats OK
+CMD button OK edges=0 accepted=0 ignored=0

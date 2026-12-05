@@ -566,6 +566,157 @@ static void test_write_block_rejects_bad_arguments_without_bus_traffic(void)
     CHECK_EQ(fake_sd_transfer_calls(), 0);
 }
 
+static void test_write_steps_equal_write_block(void)
+{
+    sdcard_t sd;
+    sdcard_write_t w;
+    uint8_t data[SDCARD_BLOCK_SIZE];
+    unsigned before;
+    unsigned whole;
+    unsigned steps = 0U;
+
+    make_pattern(data, 41U);
+    fake_sd_reset();
+    fake_sd_set_write_busy_polls(10U);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    before = fake_sd_transfer_calls();
+    CHECK_EQ(sdcard_write_block(&sd, 7U, data), PLAT_OK);
+    whole = fake_sd_transfer_calls() - before;
+
+    fake_sd_reset();
+    fake_sd_set_write_busy_polls(10U);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    before = fake_sd_transfer_calls();
+    CHECK_EQ(sdcard_write_start(&sd, 7U, data, &w), PLAT_OK);
+    CHECK_EQ(fake_sd_cs_asserted(), 1);
+    CHECK_EQ(w.done, 0);
+    while (w.done == 0U) {
+        CHECK_EQ(sdcard_write_poll(&sd, &w, 1U), PLAT_OK);
+        steps++;
+        CHECK(steps < 100U);
+        CHECK_EQ(fake_sd_cs_asserted(), (w.done == 0U) ? 1 : 0);
+    }
+    CHECK_EQ(steps, 11U);
+    CHECK_EQ(w.polls, 11U);
+    CHECK_EQ(fake_sd_transfer_calls() - before, whole);
+    CHECK_EQ(fake_sd_write_count(), 1);
+    CHECK_EQ(fake_sd_stored_index(), 7);
+    CHECK(memcmp(fake_sd_stored_block(), data, SDCARD_BLOCK_SIZE) == 0);
+}
+
+static void test_write_poll_bursts_of_16(void)
+{
+    sdcard_t sd;
+    sdcard_write_t w;
+    uint8_t data[SDCARD_BLOCK_SIZE];
+
+    make_pattern(data, 3U);
+    fake_sd_reset();
+    fake_sd_set_write_busy_polls(40U);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    CHECK_EQ(sdcard_write_start(&sd, 9U, data, &w), PLAT_OK);
+    CHECK_EQ(sdcard_write_poll(&sd, &w, 16U), PLAT_OK);
+    CHECK_EQ(w.done, 0);
+    CHECK_EQ(w.polls, 16U);
+    CHECK_EQ(sdcard_write_poll(&sd, &w, 16U), PLAT_OK);
+    CHECK_EQ(w.done, 0);
+    CHECK_EQ(w.polls, 32U);
+    CHECK_EQ(fake_sd_cs_asserted(), 1);
+    CHECK_EQ(sdcard_write_poll(&sd, &w, 16U), PLAT_OK);
+    CHECK_EQ(w.done, 1);
+    CHECK_EQ(w.polls, 41U);
+    CHECK_EQ(fake_sd_cs_asserted(), 0);
+    CHECK_EQ(fake_sd_write_count(), 1);
+}
+
+static void test_write_poll_card_that_stays_busy_times_out_and_releases(void)
+{
+    sdcard_t sd;
+    sdcard_write_t w;
+    uint8_t data[SDCARD_BLOCK_SIZE];
+    plat_status_t st = PLAT_OK;
+    unsigned calls = 0U;
+
+    make_pattern(data, 5U);
+    fake_sd_reset();
+    fake_sd_set_write_busy_polls(SDCARD_BUSY_POLLS);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    CHECK_EQ(sdcard_write_start(&sd, 1U, data, &w), PLAT_OK);
+    while (st == PLAT_OK && w.done == 0U && calls < 100U) {
+        st = sdcard_write_poll(&sd, &w, 1000U);
+        calls++;
+    }
+    CHECK_EQ(st, PLAT_ERR_TIMEOUT);
+    CHECK_EQ(calls, 5U);
+    CHECK_EQ(w.polls, SDCARD_BUSY_POLLS);
+    CHECK_EQ(w.done, 0);
+    CHECK_EQ(fake_sd_cs_asserted(), 0);
+}
+
+static void test_write_start_failure_releases_chip_select(void)
+{
+    sdcard_t sd;
+    sdcard_write_t w;
+    uint8_t data[SDCARD_BLOCK_SIZE];
+
+    make_pattern(data, 0U);
+    fake_sd_reset();
+    fake_sd_set_write_r1(0x04U);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    CHECK_EQ(sdcard_write_start(&sd, 1U, data, &w), PLAT_ERR_BUS);
+    CHECK_EQ(fake_sd_cs_asserted(), 0);
+
+    fake_sd_reset();
+    fake_sd_set_write_response(0xFFU);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    CHECK_EQ(sdcard_write_start(&sd, 1U, data, &w), PLAT_ERR_TIMEOUT);
+    CHECK_EQ(fake_sd_cs_asserted(), 0);
+    CHECK_EQ(fake_sd_write_count(), 0);
+}
+
+static void test_write_poll_bus_error_releases_chip_select(void)
+{
+    sdcard_t sd;
+    sdcard_write_t w;
+    uint8_t data[SDCARD_BLOCK_SIZE];
+
+    make_pattern(data, 0U);
+    fake_sd_reset();
+    fake_sd_set_write_busy_polls(5U);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+    CHECK_EQ(sdcard_write_start(&sd, 1U, data, &w), PLAT_OK);
+    fake_sd_fail_transfer(fake_sd_transfer_calls() + 1U, PLAT_ERR_TIMEOUT);
+    CHECK_EQ(sdcard_write_poll(&sd, &w, 1U), PLAT_OK);
+    CHECK_EQ(fake_sd_cs_asserted(), 1);
+    CHECK_EQ(sdcard_write_poll(&sd, &w, 1U), PLAT_ERR_TIMEOUT);
+    CHECK_EQ(fake_sd_cs_asserted(), 0);
+    CHECK_EQ(w.done, 0);
+}
+
+static void test_write_start_and_poll_reject_bad_arguments(void)
+{
+    sdcard_t ready = { SD_TYPE_V2 };
+    sdcard_t none = { SD_TYPE_NONE };
+    sdcard_t sd;
+    sdcard_write_t w = { 0U, 0U };
+    sdcard_write_t finished = { 3U, 1U };
+    uint8_t data[SDCARD_BLOCK_SIZE];
+
+    make_pattern(data, 0U);
+    fake_sd_reset();
+    CHECK_EQ(sdcard_write_start(NULL, 0U, data, &w), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_start(&ready, 0U, NULL, &w), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_start(&ready, 0U, data, NULL), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_start(&none, 0U, data, &w), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_start(&ready, 0x00800000U, data, &w), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_poll(NULL, &w, 1U), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_poll(&ready, NULL, 1U), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_poll(&ready, &w, 0U), PLAT_ERR_ARG);
+    CHECK_EQ(sdcard_write_poll(&ready, &finished, 1U), PLAT_ERR_ARG);
+    CHECK_EQ(fake_sd_transfer_calls(), 0);
+    CHECK_EQ(sdcard_init(&sd), PLAT_OK);
+}
+
 static void test_boot_signature_vectors(void)
 {
     uint8_t b[SDCARD_BLOCK_SIZE];
@@ -617,6 +768,12 @@ int main(void)
     RUN(test_write_block_card_that_stays_busy_times_out);
     RUN(test_write_block_bus_error_at_every_transfer_is_reported);
     RUN(test_write_block_rejects_bad_arguments_without_bus_traffic);
+    RUN(test_write_steps_equal_write_block);
+    RUN(test_write_poll_bursts_of_16);
+    RUN(test_write_poll_card_that_stays_busy_times_out_and_releases);
+    RUN(test_write_start_failure_releases_chip_select);
+    RUN(test_write_poll_bus_error_releases_chip_select);
+    RUN(test_write_start_and_poll_reject_bad_arguments);
     RUN(test_boot_signature_vectors);
     return REPORT();
 }

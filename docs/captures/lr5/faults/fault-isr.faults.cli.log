@@ -1,0 +1,10 @@
+Wokwi CLI v0.27.1 (ffde06bde1ae)
+Connected to Wokwi Simulation API 1.0.0-20261126-gb061761c
+Starting simulation...
+
+[fault-isr: 20 static events from the tick hook with QACTIVE_POST_FROM_ISR (expect FATAL qf_port 630)] delay 900ms
+Heliostat boot OK
+QP up tick_hz=1000 core_hz=12000000 active=7
+[fault-isr: 20 static events from the tick hook with QACTIVE_POST_FROM_ISR (expect FATAL qf_port 630)] delay 300ms
+FATAL QP error module=qf_port id=630
+[fault-isr: 20 static events from the tick hook with QACTIVE_POST_FROM_ISR (expect FATAL qf_port 630)] Scenario completed successfully

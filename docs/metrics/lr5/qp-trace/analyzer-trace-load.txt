@@ -1,0 +1,11 @@
+capture docs/captures/lr5/qp-trace/trace-load.vcd: 946.682 ms
+edges per channel: D0=128  D1=102  D2=2  D3=13  D4=7039  D5=92  D6=5  D7=88
+
+button presses found: 1 (falling edges on PB5: 6), EVENT pulses (accepted presses): 1, EVT lines in the serial log: 1
+
+press 1: first falling edge at 230.531 ms, 6 falling edge(s) in the bounce, loop BUSY at the edge
+  the busy stretch that contained the edge: 229.297 .. 230.627 ms (1329.8 us), edge 1233.8 us after its start
+  EVENT pulse: starts 165.0 us after the edge, ends 237.2 us after the edge (handler 72.2 us)
+  firmware EVT line: lat_us=227 (cycle counter, from the interrupt time stamp to the end of the handler)
+  difference analyzer - firmware: +10.2 us (the analyzer starts at the pin edge, the firmware at the time stamp taken in the interrupt)
+  servo 1 pulse: 1522 us before, 1500 us after; the new pulse starts 17758.8 us and ends 19258.8 us after the edge (task deadline: 30000 us)

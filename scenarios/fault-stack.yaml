@@ -1,0 +1,12 @@
+name: 'fault-stack: Console stack 120 words (peak measured 680 B of 864 B); stats, tasks and qstat commands'
+version: 1
+steps:
+  - delay: 900ms
+  - write-serial: "track\n"
+  - delay: 500ms
+  - write-serial: "stats\n"
+  - delay: 1500ms
+  - write-serial: "tasks\n"
+  - delay: 1500ms
+  - write-serial: "qstat\n"
+  - delay: 1500ms

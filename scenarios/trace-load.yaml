@@ -1,0 +1,22 @@
+name: 'trace-load: the Capture AO burns 30 ms per pass (one long RTC step at priority 1) while the 50 ms tick and a button press arrive; for the AO timeline of the trace image'
+version: 1
+steps:
+  - wait-serial: 'SELFTEST END total=5 passed=5 failed=0'
+  - delay: 25ms
+  - write-serial: "load 30000 700\n"
+  - wait-serial: 'CMD load OK us=30000 ms=700'
+  - delay: 135ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 1
+  - delay: 28ms
+  - set-control:
+      part-id: btn1
+      control: pressed
+      value: 0
+  - wait-serial: 'EVT load done us=30000 ms='
+  - delay: 30ms
+  - write-serial: "button\n"
+  - wait-serial: 'accepted=1 ignored='
+  - delay: 5ms

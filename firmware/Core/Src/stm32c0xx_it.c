@@ -22,7 +22,9 @@
 #include "stm32c0xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#ifdef USE_FREERTOS
+#if defined(USE_QP)
+#include "qp_boot.h"
+#elif defined(USE_FREERTOS)
 #include "rtos_app.h"
 #endif
 /* USER CODE END Includes */
@@ -135,7 +137,9 @@ void SysTick_Handler(void)
 
   /* USER CODE END SysTick_IRQn 0 */
   HAL_IncTick();
-  #ifdef USE_FREERTOS
+  #if defined(USE_QP)
+    qp_systick();
+  #elif defined(USE_FREERTOS)
     rtos_systick();
   #endif
   /* USER CODE BEGIN SysTick_IRQn 1 */
